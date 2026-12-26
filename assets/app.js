@@ -236,7 +236,7 @@
     ['click', 'keydown', 'wheel', 'touchmove'].forEach(function (ev) { window.addEventListener(ev, finish, { passive: true }); });
   } catch (e) { done(); }
 })();
-/* Art Works cube: six faces, one series per face. Drag (mouse or finger) to rotate in any direction; a tap on a work opens the shared card viewer. */
+/* Art Works cube: six faces, one series per face. Drag or swipe (mouse, finger, trackpad) to spin it in any direction; a flick keeps it spinning. A tap on a work opens the shared card viewer. */
 (function () {
   'use strict';
   var grids = Array.prototype.slice.call(document.querySelectorAll('.grid--works[role=tabpanel]'));
@@ -246,7 +246,8 @@
   var wrap = document.createElement('div'); wrap.className = 'cube-wrap';
   var cube = document.createElement('div'); cube.className = 'cube'; wrap.appendChild(cube);
   grids[0].parentNode.insertBefore(wrap, grids[0]);
-  var FACE = [[-6, -8], [-6, -98], [-6, 172], [-6, 82], [-80, -8], [80, -8]];   /* cube rotation that brings each face forward */
+  var FACE = [[-6, -8], [-6, -98], [-6, 172], [-6, 82], [-80, -8], [80, -8]];   /* rotateX, rotateY that bring each face forward */
+  var NORMAL = [[0, 0, 1], [1, 0, 0], [0, 0, -1], [-1, 0, 0], [0, -1, 0], [0, 1, 0]];
   grids.forEach(function (g, i) {
     var tab = document.getElementById(g.getAttribute('aria-labelledby'));
     g.hidden = false; g.removeAttribute('role'); g.classList.remove('pop'); g.classList.add('cube__face'); g.setAttribute('data-f', i);
@@ -258,7 +259,7 @@
     cube.appendChild(g);
   });
   var hint = document.createElement('p'); hint.className = 'cube-hint';
-  hint.textContent = ja ? 'ドラッグで上下左右に回せます。作品をタップすると拡大します。' : 'Drag to rotate in any direction. Tap a work to enlarge it.';
+  hint.textContent = ja ? '上下左右にスワイプ・ドラッグすると、くるくる回ります。作品をタップすると拡大します。' : 'Swipe or drag in any direction to spin the cube. Tap a work to enlarge it.';
   wrap.parentNode.insertBefore(hint, wrap.nextSibling);
 
   var tabsEl = document.querySelector('.tabs'), tabs = [];
@@ -271,21 +272,36 @@
     });
   }
 
-  var rx = -16, ry = -26, vx = 0, vy = 0, drag = null, moved = false, auto = !reduce, raf = 0, visible = false;
-  function clamp(v) { return Math.max(-90, Math.min(90, v)); }
-  function apply() { cube.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)'; }
+  /* rotation is kept as a 3x3 matrix so the cube can tumble freely in every direction (rows: m[0..2], m[3..5], m[6..8]) */
+  var D = Math.PI / 180;
+  function RX(a) { var c = Math.cos(a * D), s = Math.sin(a * D); return [1, 0, 0, 0, c, -s, 0, s, c]; }
+  function RY(a) { var c = Math.cos(a * D), s = Math.sin(a * D); return [c, 0, s, 0, 1, 0, -s, 0, c]; }
+  function mul(a, b) {
+    var r = [], i, j;
+    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) r[i * 3 + j] = a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j];
+    return r;
+  }
+  function ortho(m) {   /* remove rounding drift */
+    var x = [m[0], m[3], m[6]], y = [m[1], m[4], m[7]], l, d, z;
+    l = Math.sqrt(x[0] * x[0] + x[1] * x[1] + x[2] * x[2]); x = [x[0] / l, x[1] / l, x[2] / l];
+    d = x[0] * y[0] + x[1] * y[1] + x[2] * y[2]; y = [y[0] - d * x[0], y[1] - d * x[1], y[2] - d * x[2]];
+    l = Math.sqrt(y[0] * y[0] + y[1] * y[1] + y[2] * y[2]); y = [y[0] / l, y[1] / l, y[2] / l];
+    z = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]];
+    return [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]];
+  }
+  var m = mul(RX(-16), RY(-26)), vx = 0, vy = 0, drag = null, moved = false, auto = !reduce, raf = 0, visible = false;
+  function turn(ax, ay) { m = mul(mul(RY(ay), RX(ax)), m); }      /* rotate in screen space */
+  function apply() {
+    cube.style.transform = 'matrix3d(' + [m[0], m[3], m[6], 0, m[1], m[4], m[7], 0, m[2], m[5], m[8], 0, 0, 0, 0, 1].map(function (v) { return v.toFixed(5); }).join(',') + ')';
+  }
   function mark() {
-    var best = 0, bd = 1e9;
-    FACE.forEach(function (f, i) {
-      var dx = f[0] - rx, dy = ((f[1] - ry) % 360 + 540) % 360 - 180;
-      var d = Math.abs(f[0]) > 45 ? dx * dx : dx * dx + dy * dy;
-      if (d < bd) { bd = d; best = i; }
-    });
+    var best = 0, bz = -2;
+    NORMAL.forEach(function (n, i) { var z = m[6] * n[0] + m[7] * n[1] + m[8] * n[2]; if (z > bz) { bz = z; best = i; } });
     tabs.forEach(function (t, i) { t.setAttribute('aria-pressed', i === best ? 'true' : 'false'); });
   }
   function goFace(i) {
     auto = false; vx = vy = 0;
-    var f = FACE[i]; ry += ((f[1] - ry) % 360 + 540) % 360 - 180; rx = f[0];
+    m = mul(RX(FACE[i][0]), RY(FACE[i][1]));
     cube.style.transition = reduce ? '' : 'transform .85s cubic-bezier(.3,1.25,.45,1)';
     apply(); mark();
     setTimeout(function () { cube.style.transition = ''; }, 900);
@@ -293,27 +309,38 @@
   function tick() {
     raf = 0;
     if (drag) return;
-    if (auto) { if (visible) { ry -= .14; apply(); raf = requestAnimationFrame(tick); } return; }
-    if (Math.abs(vx) > .05 || Math.abs(vy) > .05) { ry += vx; rx = clamp(rx + vy); vx *= .94; vy *= .94; apply(); raf = requestAnimationFrame(tick); }
-    else mark();
+    if (auto) { if (visible) { turn(0, -.14); apply(); raf = requestAnimationFrame(tick); } return; }
+    if (Math.abs(vx) > .04 || Math.abs(vy) > .04) { turn(vy, vx); vx *= .975; vy *= .975; apply(); raf = requestAnimationFrame(tick); }
+    else { m = ortho(m); mark(); }
   }
   function run() { if (!raf) raf = requestAnimationFrame(tick); }
+  function cap(v) { return Math.max(-16, Math.min(16, v)); }
 
   cube.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
-    drag = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY }; moved = false; auto = false; vx = vy = 0; cube.style.transition = '';
+    drag = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: 0 }; moved = false; auto = false; vx = vy = 0; cube.style.transition = '';
   });
   window.addEventListener('pointermove', function (e) {
     if (!drag) return;
     if (!moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
     moved = true;
     var dx = (e.clientX - drag.lx) * .45, dy = (e.clientY - drag.ly) * .45;
-    ry += dx; rx = clamp(rx - dy); vx = dx; vy = -dy; drag.lx = e.clientX; drag.ly = e.clientY; apply();
+    turn(-dy, dx); vx = cap(vx * .4 + dx * .6); vy = cap(vy * .4 - dy * .6);
+    drag.lx = e.clientX; drag.ly = e.clientY; drag.t = Date.now(); apply();
   });
-  function up() { if (!drag) return; drag = null; if (moved) run(); }
+  function up() {
+    if (!drag) return;
+    var held = Date.now() - drag.t; drag = null;
+    if (moved) { if (held > 90) vx = vy = 0; run(); }      /* a flick keeps spinning, a slow release stops */
+  }
   window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
   cube.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
   cube.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  cube.addEventListener('touchmove', function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });   /* keep the page still while the cube is being swiped */
+  cube.addEventListener('wheel', function (e) {     /* trackpad: a sideways two finger swipe spins the cube; vertical scrolling stays with the page */
+    if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+    e.preventDefault(); auto = false; vx = vy = 0; turn(0, -e.deltaX * .3); apply(); mark();
+  }, { passive: false });
   cube.addEventListener('focusin', function (e) {
     var g = e.target.closest && e.target.closest('.cube__face');
     if (g && e.target.matches(':focus-visible') && document.getElementById('modal').hidden) goFace(+g.getAttribute('data-f'));
