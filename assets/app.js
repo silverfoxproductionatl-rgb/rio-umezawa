@@ -376,16 +376,17 @@
     EV.forEach(function (ev) { window.addEventListener(ev, finish, { passive: true }); });
   } catch (e) { coverDone(); }
 })();
-/* About Art / About Voice cards: pop toward the viewer and tilt left and right with the pointer or a sideways swipe; they spring back on release. */
+/* About Art / About Voice cards: the two cards meet at a center spine that stands out toward the viewer (set in CSS). With the pointer or a sideways swipe a card comes further forward and swings left and right around the spine; it springs back on release. */
 (function () {
   'use strict';
   var cards = Array.prototype.slice.call(document.querySelectorAll('.face'));
   if (!cards.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   function lim(v) { return Math.max(-1, Math.min(1, v)); }
   cards.forEach(function (el) {
+    var base = el.classList.contains('face--voice') ? 17 : -17;      /* resting angle, same as the CSS */
     var sx = 0, moved = false, touching = false;
     function set(px, py, on) {
-      el.style.transform = on ? 'translateZ(54px) rotateY(' + (px * 20).toFixed(2) + 'deg) rotateX(' + (-py * 6).toFixed(2) + 'deg)' : '';
+      el.style.transform = on ? 'translateZ(84px) rotateY(' + (base + px * 15).toFixed(2) + 'deg) rotateX(' + (-py * 5).toFixed(2) + 'deg)' : '';
       el.classList.toggle('is-tilt', on);
     }
     el.addEventListener('pointermove', function (e) {
