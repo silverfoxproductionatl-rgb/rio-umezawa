@@ -464,3 +464,12 @@ html:not(.cover-done) body::before{content:"";position:fixed;inset:0;background:
 @supports (height:1svh){.cube-wrap{--s:min(540px,80vw,62svh)}}
 @media (max-width:640px){.cube-wrap{--s:min(62vw,54vh)}.cube .cube__face{border-radius:14px}}
 @supports (height:1svh){@media (max-width:640px){.cube-wrap{--s:min(62vw,54svh)}}}
+/* ================= Revision 7 (2026-12-26): cover shows the tumbling cube; swipes on the cube never scroll the page ================= */
+.cube-wrap .cube,.cube-wrap .cube *{touch-action:none}
+.cover .cube-wrap{--s:min(44vh,52vw,400px);height:auto;margin-top:-7vh;animation:coverfade .7s ease;transition:transform .9s cubic-bezier(.5,0,.15,1),opacity .7s ease}
+.cover .cube{cursor:pointer}
+.cover .cube .cube__face{border-color:#fff}
+.cover.out{transform:none}
+.cover.out .cube-wrap{transform:scale(2.4);opacity:0}
+.cover.out .cover__logo,.cover.out .cover__skip{opacity:0;transition:opacity .4s}
+@supports (height:1svh){.cover .cube-wrap{--s:min(44svh,52vw,400px)}}
