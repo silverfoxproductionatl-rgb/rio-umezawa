@@ -376,3 +376,33 @@
     EV.forEach(function (ev) { window.addEventListener(ev, finish, { passive: true }); });
   } catch (e) { coverDone(); }
 })();
+/* About Art / About Voice cards: pop toward the viewer and tilt left and right with the pointer or a sideways swipe; they spring back on release. */
+(function () {
+  'use strict';
+  var cards = Array.prototype.slice.call(document.querySelectorAll('.face'));
+  if (!cards.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function lim(v) { return Math.max(-1, Math.min(1, v)); }
+  cards.forEach(function (el) {
+    var sx = 0, moved = false, touching = false;
+    function set(px, py, on) {
+      el.style.transform = on ? 'translateZ(54px) rotateY(' + (px * 20).toFixed(2) + 'deg) rotateX(' + (-py * 6).toFixed(2) + 'deg)' : '';
+      el.classList.toggle('is-tilt', on);
+    }
+    el.addEventListener('pointermove', function (e) {
+      if (e.pointerType === 'touch') return;
+      var r = el.getBoundingClientRect();
+      set(lim(((e.clientX - r.left) / r.width - .5) * 2), lim(((e.clientY - r.top) / r.height - .5) * 2), true);
+    });
+    el.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') set(0, 0, false); });
+    el.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; moved = false; touching = true; set(0, 0, true); }, { passive: true });
+    el.addEventListener('touchmove', function (e) {
+      if (!touching) return;
+      var dx = e.touches[0].clientX - sx;
+      if (Math.abs(dx) > 8) moved = true;
+      set(lim(dx / (el.offsetWidth * .45)), 0, true);
+    }, { passive: true });
+    function end() { if (!touching) return; touching = false; set(0, 0, false); }
+    el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
+    el.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } });
+  });
+})();
