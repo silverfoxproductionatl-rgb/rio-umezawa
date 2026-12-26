@@ -500,3 +500,18 @@ html:not(.cover-done) body::before{content:"";position:fixed;inset:0;background:
 .face{will-change:transform;touch-action:pan-y;transition:transform .55s cubic-bezier(.3,1.5,.5,1),box-shadow .3s,border-color .2s}
 .face.is-tilt{transition:transform .12s ease-out,box-shadow .3s,border-color .2s;box-shadow:0 34px 60px -22px rgba(0,0,0,.5);border-color:var(--ink);z-index:3}
 .face:hover{transform:none}
+/* ================= Revision 9 (2026-12-26): DJ RIO card in monochrome; the two About cards meet at a center spine that stands out toward the viewer ================= */
+.face--voice img{-webkit-filter:grayscale(1);filter:grayscale(1)}
+.faces{gap:3px;perspective:1000px}
+.faces .face{box-shadow:0 34px 54px -28px rgba(0,0,0,.5)}
+.faces .face--art{transform-origin:right center;transform:translateZ(44px) rotateY(-17deg)}
+.faces .face--voice{transform-origin:left center;transform:translateZ(44px) rotateY(17deg)}
+@media (max-width:640px){
+  .faces .face--art{transform:translateZ(22px) rotateY(-13deg)}
+  .faces .face--voice{transform:translateZ(22px) rotateY(13deg)}
+}
+/* a face with five works (Etching / Lithograph): the two works in the lower row sit centered */
+.cube .cube__face{grid-template-columns:repeat(6,minmax(0,1fr))}
+.cube .cube__face>*{grid-column:span 2}
+.cube .cube__face>.cube__name{grid-column:1/-1}
+.cube .cube__face>:nth-child(5):nth-last-child(2){grid-column:2/span 2}
