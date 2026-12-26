@@ -541,3 +541,31 @@ a.cube__name:hover .cube__more,a.cube__name:focus-visible .cube__more{color:var(
 .series__foot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(28px,4vw,44px)}
 @media (max-width:900px){.grid--series{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
 @media (max-width:640px){.grid--series{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.series-links a,.tabs a{font-size:12px;padding:6px 12px}}
+/* ================= Revision 11 (2026-12-26): series page thumbnails load from the right place; smaller, quieter "view all" label on the cube; an entrance of its own for every series ================= */
+.grid--series[style*="sp-acrylics"] .tile__img i{background-image:url(img/sp-acrylics.webp)}
+.grid--series[style*="sp-abstract"] .tile__img i{background-image:url(img/sp-abstract.webp)}
+.grid--series[style*="sp-miniature"] .tile__img i{background-image:url(img/sp-miniature.webp)}
+.grid--series[style*="sp-wooden-board"] .tile__img i{background-image:url(img/sp-wooden-board.webp)}
+.grid--series[style*="sp-etching-lithograph"] .tile__img i{background-image:url(img/sp-etching-lithograph.webp)}
+.grid--series[style*="sp-grid"] .tile__img i{background-image:url(img/sp-grid.webp)}
+.cube__more{font-size:max(7.5px,calc(var(--s)*.0155));font-weight:500;letter-spacing:.24em;color:var(--ink3);margin-top:1em;padding-left:.24em}
+.cube__more::before{content:"";display:block;width:calc(var(--s)*.05);height:1px;background:currentColor;opacity:.6;margin:0 auto 1em}
+a.cube__name:hover .cube__more,a.cube__name:focus-visible .cube__more{text-decoration:none;color:var(--ink)}
+@media (prefers-reduced-motion:no-preference){
+  .grid--series{perspective:1400px}
+  .grid--series:not(.fx):not(.fx-done) .card{animation:fxwait .01s 1.5s backwards}
+  .grid--series.fx .card{animation-duration:.95s;animation-delay:var(--d,0s);animation-fill-mode:backwards;animation-timing-function:cubic-bezier(.2,.9,.3,1.12)}
+  .grid--series.fx-rain .card{animation-name:fxrain}
+  .grid--series.fx-deal .card{animation-name:fxdeal;animation-duration:1.05s;animation-timing-function:cubic-bezier(.25,.8,.3,1)}
+  .grid--series.fx-burst .card{animation-name:fxburst;animation-timing-function:cubic-bezier(.2,1.1,.3,1.2)}
+  .grid--series.fx-fan .card{animation-name:fxfan;animation-duration:.8s}
+  .grid--series.fx-rise .card{animation-name:fxrise}
+  .grid--series.fx-sweep .card{animation-name:fxsweep}
+}
+@keyframes fxwait{from{opacity:0}}
+@keyframes fxrain{from{opacity:0;transform:translateY(-105vh) rotate(var(--r,0deg))}15%{opacity:1}}
+@keyframes fxdeal{from{opacity:0;transform:translateX(105vw) rotate(12deg) rotateY(-84deg)}12%{opacity:1}55%{opacity:1;transform:translateX(0) rotate(0deg) rotateY(-84deg)}}
+@keyframes fxburst{from{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) scale(.04) rotate(var(--r,0deg))}25%{opacity:1}}
+@keyframes fxfan{from{transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--r,0deg))}}
+@keyframes fxrise{from{opacity:0;transform:translateY(70vh) rotateX(-80deg)}20%{opacity:1}}
+@keyframes fxsweep{from{opacity:0;transform:translateX(-105vw) rotate(-16deg)}15%{opacity:1}}
