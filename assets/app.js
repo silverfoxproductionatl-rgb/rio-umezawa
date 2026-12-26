@@ -245,7 +245,7 @@
   var wrap = document.createElement('div'); wrap.className = 'cube-wrap';
   var cube = document.createElement('div'); cube.className = 'cube'; wrap.appendChild(cube);
   grids[0].parentNode.insertBefore(wrap, grids[0]);
-  var FACE = [[-6, -8], [-6, -98], [-6, 172], [-6, 82], [-80, -8], [80, -8]];   /* rotateX, rotateY that bring each face forward */
+  var FACE = [[-6, -8], [-6, -98], [-6, 172], [-6, 82], [-80, -0], [80, -0]];   /* rotateX, rotateY that bring each face forward */
   var NORMAL = [[0, 0, 1], [1, 0, 0], [0, 0, -1], [-1, 0, 0], [0, -1, 0], [0, 1, 0]];
   grids.forEach(function (g, i) {
     var tab = document.getElementById(g.getAttribute('aria-labelledby'));
