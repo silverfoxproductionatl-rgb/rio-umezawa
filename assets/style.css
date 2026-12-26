@@ -515,3 +515,29 @@ html:not(.cover-done) body::before{content:"";position:fixed;inset:0;background:
 .cube .cube__face>*{grid-column:span 2}
 .cube .cube__face>.cube__name{grid-column:1/-1}
 .cube .cube__face>:nth-child(5):nth-last-child(2){grid-column:2/span 2}
+/* ================= Revision 10 (2026-12-26): both About cards in monochrome; work titles appear only in the enlarged card; a page for every series with all works as cards ================= */
+.face img{-webkit-filter:grayscale(1);filter:grayscale(1)}
+.cube .card--tile h3{display:none}
+a.cube__name{display:block;text-decoration:none;color:var(--ink);cursor:pointer}
+.cube__more{display:block;font-size:max(10px,calc(var(--s)*.03));font-weight:500;letter-spacing:.02em;color:var(--ink2);margin-top:.45em}
+a.cube__name:hover .cube__more,a.cube__name:focus-visible .cube__more{color:var(--ink);text-decoration:underline}
+.cover .cube__more{display:none}
+.series-links{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:14px}
+.series-links a,.tabs a{font-size:13px;padding:7px 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);text-decoration:none;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.series-links a span{color:var(--ink2);margin-left:4px;font-size:12px}
+.series-links a::after{content:" \203A"}
+.series-links a:hover,.tabs a:hover{border-color:var(--ink)}
+.tabs a[aria-current=page]{background:var(--ink);color:#fff;border-color:var(--ink)}
+/* series pages */
+.series{padding-top:calc(var(--navh) + clamp(18px,3vw,34px));padding-bottom:clamp(40px,6vw,80px)}
+.series__head{text-align:center}
+.series__back{font-size:13px}.series__back a{text-decoration:none;color:var(--ink2)}.series__back a:hover{color:var(--ink)}
+.series h1{font-size:clamp(32px,4.6vw,56px);font-weight:600;letter-spacing:-.02em;line-height:1.07;margin-top:10px}
+.series__count{font-size:clamp(15px,1.6vw,19px);color:var(--ink2);margin-top:6px}
+.series__hint{font-size:12.5px;color:var(--ink2);margin-top:16px}
+.grid--series{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:clamp(20px,3vw,32px)}
+.grid--series .tile__img i{display:block;width:100%;height:100%;background-image:var(--sp);background-size:calc(var(--cols)*100%) calc(var(--rows)*100%);background-repeat:no-repeat;transition:transform .8s var(--out)}
+.grid--series .card--tile:hover i{transform:scale(1.04)}
+.series__foot{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:clamp(28px,4vw,44px)}
+@media (max-width:900px){.grid--series{grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}}
+@media (max-width:640px){.grid--series{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.series-links a,.tabs a{font-size:12px;padding:6px 12px}}

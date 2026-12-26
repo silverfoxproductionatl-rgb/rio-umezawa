@@ -250,15 +250,17 @@
   grids.forEach(function (g, i) {
     var tab = document.getElementById(g.getAttribute('aria-labelledby'));
     g.hidden = false; g.removeAttribute('role'); g.classList.remove('pop'); g.classList.add('cube__face'); g.setAttribute('data-f', i);
-    var h = document.createElement('div'); h.className = 'cube__name';
-    h.innerHTML = '<small>Series</small>' + (tab ? tab.textContent : '');
+    var href = g.getAttribute('data-href');      /* the series name in the middle of a face opens that series' page with every work */
+    var h = document.createElement(href ? 'a' : 'div'); h.className = 'cube__name';
+    if (href) { h.href = href; h.draggable = false; }
+    h.innerHTML = (tab ? tab.textContent : '') + (href ? '<span class="cube__more">' + (ja ? 'もっと見る' : 'View all') + ' ›</span>' : '');
     g.insertBefore(h, g.firstChild);
     Array.prototype.forEach.call(g.querySelectorAll('.card'), function (c) { c.classList.remove('rv', 'in'); c.style.transitionDelay = ''; });
     Array.prototype.forEach.call(g.querySelectorAll('img'), function (im) { im.draggable = false; im.loading = 'eager'; });
     cube.appendChild(g);
   });
   var hint = document.createElement('p'); hint.className = 'cube-hint';
-  hint.textContent = ja ? '上下左右にスワイプ・ドラッグすると、くるくる回ります。作品をタップすると拡大します。' : 'Swipe or drag in any direction to spin the cube. Tap a work to enlarge it.';
+  hint.textContent = ja ? '上下左右にスワイプ・ドラッグすると、くるくる回ります。作品をタップすると拡大し、タイトルが表示されます。' : 'Swipe or drag in any direction to spin the cube. Tap a work to enlarge it and see its title.';
   wrap.parentNode.insertBefore(hint, wrap.nextSibling);
 
   var tabsEl = document.querySelector('.tabs'), tabs = [];

@@ -2,6 +2,7 @@
 import json, html, os, sys, hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import *
+import series
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SIZES = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'sizes.json')))
 BASE_URL = 'https://silverfoxproductionatl-rgb.github.io/rio-umezawa/'
@@ -105,7 +106,7 @@ def page(L):
     <span class="glass face__panel"><span class="lbl">About Voice</span><strong>%(vh)s</strong><span class="p">%(vp)s</span><span class="go">%(vgo)s <i>›</i></span></span></a>
 </section>
 ''' % dict(a=img('portrait-art'), awh=wh('portrait-art'), ah=t['art_h'], ap=e(t['art_p']), ago=t['art_go'],
-           v=img('portrait-voice'), vwh=wh('portrait-voice'), vh=t['voice_h'], vp=e(t['voice_p']), vgo=t['voice_go']))
+           v=img('portrait-bw2'), vwh=wh('portrait-bw2'), vh=t['voice_h'], vp=e(t['voice_p']), vgo=t['voice_go']))
 
     def head(i, h, sub, extra=''):
         return '<div class="sec__head"><h2 id="%s-h">%s</h2><p>%s</p>%s</div>' % (i, h, e(sub), extra)
@@ -131,7 +132,7 @@ def page(L):
              '<div class="tabs" role="tablist" aria-label="%s">%s</div>' % (t['series'], tabs)))
     o.append('<div class="sec__body">')
     for i, (c, cn, items) in enumerate(WORKS):
-        o.append('<div class="grid grid--works" role="tabpanel" id="wp-%s" aria-labelledby="wt-%s"%s>' % (c, c, '' if i == 0 else ' hidden'))
+        o.append('<div class="grid grid--works" role="tabpanel" id="wp-%s" aria-labelledby="wt-%s" data-href="works/%s/" data-count="%d"%s>' % (c, c, c, len(series.ALL[c]), '' if i == 0 else ' hidden'))
         for (f, en, ja, size, mj, me) in items:
             t1, t2 = (ja, en) if L == 'ja' else (en, ja)
             o.append('''<article class="card card--tile" data-card data-group="works-%(c)s" data-layout="media" tabindex="0" role="button" aria-haspopup="dialog">
@@ -144,7 +145,8 @@ def page(L):
 </article>''' % dict(c=c, th=img('w-' + f + '-t'), full=img('w-' + f), alt=e('%s %s (%s)' % (en, ja, cn)), t1=e(t1), t2=e(t2),
                      l2='en' if L == 'ja' else 'ja', cn=cn, sz=t['size'], size=size, md=t['medium'], med=e(mj if L == 'ja' else me)))
         o.append('</div>')
-    o.append('<p class="note">%s <a href="%s/art-works" target="_blank" rel="noopener" title="%s">%s ↗</a></p></div></section>' % (t['works_note'], OLD, t['ext'], t['works_all']))
+    more = ''.join('<a href="works/%s/">%s <span>%d</span></a>' % (c, n, len(series.ALL[c])) for c, n, _ in WORKS)
+    o.append('<p class="note">%s</p><nav class="series-links" aria-label="%s">%s</nav></div></section>' % (t['works_note'], t['works_all'], more))
 
     # ---------- profile ----------
     o.append('<section class="sec sec--l wrap" id="profile" aria-labelledby="profile-h">' + head('profile', t['profile_h'], t['profile_sub']))
@@ -258,4 +260,5 @@ open(ROOT + '/en/index.html', 'w').write(page('en'))
 open(ROOT + '/assets/favicon.svg', 'w').write('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#111"/><circle cx="16" cy="16" r="5" fill="#fff"/></svg>')
 open(ROOT + '/.nojekyll', 'w').write('')
 open(ROOT + '/robots.txt', 'w').write('User-agent: *\nDisallow: /\n')
+series.build_series(ROOT, BASE_URL, ver)
 print('built')
