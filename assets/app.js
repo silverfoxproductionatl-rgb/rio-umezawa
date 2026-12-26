@@ -41,7 +41,7 @@
   });
 
   /* ----- reveal ----- */
-  var rv = $$('.card, .face, .sec__head, .prof, .voice__head, .therapy__info');
+  var rv = $$('.card, .face, .sec__head, .prof, .voice__head, .therapy__info').filter(function (el) { return !el.closest('.grid--series'); });
   if ('IntersectionObserver' in window && !reduce) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (en) {
@@ -408,4 +408,40 @@
     el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
     el.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } });
   });
+})();
+/* Series pages: every series opens with its own entrance. Acrylics rain down from above, Abstract is dealt in from the right and swings open, Miniature bursts out from the center, Wooden board fans out from a stacked deck, Etching / Lithograph rises from below, Grid sweeps in from the left. */
+(function () {
+  'use strict';
+  var grid = document.querySelector('.grid--series');
+  if (!grid || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var m = location.pathname.match(/works[/]([a-z-]+)[/]?(index[.]html)?$/);
+  var FX = { 'acrylics': 'rain', 'abstract': 'deal', 'miniature': 'burst', 'wooden-board': 'fan', 'etching-lithograph': 'rise', 'grid': 'sweep' };
+  var fx = FX[m ? m[1] : ''] || 'rain';
+  var cards = Array.prototype.slice.call(grid.children);
+  if (!cards.length) return;
+  var g = grid.getBoundingClientRect(), cx = window.innerWidth / 2, cy = Math.min(window.innerHeight * .62, g.top + g.height / 2);
+  var first = cards[0].getBoundingClientRect(), seed = 7, last = 0;
+  function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  cards.forEach(function (c, i) {
+    var r = c.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2, d = 0, s = c.style;
+    if (fx === 'rain') { d = rnd() * .95; s.setProperty('--r', (rnd() * 56 - 28).toFixed(1) + 'deg'); }
+    else if (fx === 'deal') { d = i * .07; }
+    else if (fx === 'burst') {
+      s.setProperty('--dx', (cx - x).toFixed(0) + 'px'); s.setProperty('--dy', (cy - y).toFixed(0) + 'px'); s.setProperty('--r', (rnd() * 300 - 150).toFixed(0) + 'deg');
+      d = .2 + Math.sqrt((cx - x) * (cx - x) + (cy - y) * (cy - y)) / 3000;
+    }
+    else if (fx === 'fan') {
+      s.setProperty('--dx', (first.left - r.left).toFixed(0) + 'px'); s.setProperty('--dy', (first.top - r.top).toFixed(0) + 'px'); s.setProperty('--r', ((i % 9) * 8 - 32) + 'deg');
+      s.zIndex = String(cards.length - i); d = .5 + i * .05;
+    }
+    else if (fx === 'rise') { d = i * .12; }
+    else { d = i * .06; }
+    d = Math.min(d, 2.4); if (d > last) last = d;
+    s.setProperty('--d', d.toFixed(2) + 's');
+  });
+  grid.classList.add('fx', 'fx-' + fx);
+  setTimeout(function () {
+    grid.classList.add('fx-done'); grid.classList.remove('fx', 'fx-' + fx);
+    cards.forEach(function (c) { ['--d', '--r', '--dx', '--dy'].forEach(function (k) { c.style.removeProperty(k); }); c.style.zIndex = ''; });
+  }, (last + 1.3) * 1000);
 })();
