@@ -207,3 +207,32 @@
 
   /* deep link: #c-<index within page> is not needed for the sample; hash navigation keeps headings clear of the nav via scroll-padding */
 })();
+/* Opening cover: a rotating triangular tower covered with the artworks. Shown on every load for about 3.5 seconds; tap, click, key or scroll skips it. */
+(function () {
+  'use strict';
+  var root = document.documentElement;
+  function done() { root.classList.add('cover-done'); }
+  try {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
+    var srcs = Array.prototype.map.call(document.querySelectorAll('.grid--works .tile__img img'), function (i) { return i.getAttribute('src'); });
+    var logo = document.querySelector('.foot__logo img');
+    if (srcs.length < 6) { done(); return; }
+    var c = document.createElement('div'); c.className = 'cover'; c.setAttribute('aria-hidden', 'true');
+    var h = '<div class="cover__scene"><div class="cover__lift"><div class="cover__tower">';
+    for (var f = 0; f < 3; f++) {
+      h += '<div class="cover__face" style="--i:' + f + '">';
+      for (var k = 0; k < 12; k++) h += '<img src="' + srcs[(k * 3 + f) % srcs.length] + '" alt="" decoding="async" draggable="false">';
+      h += '</div>';
+    }
+    h += '</div></div></div>' + (logo ? '<img class="cover__logo" src="' + logo.getAttribute('src') + '" alt="">' : '') + '<button class="cover__skip" type="button" tabindex="-1">SKIP</button>';
+    c.innerHTML = h; document.body.appendChild(c);
+    var closed = false, timer = setTimeout(finish, 3600);
+    function finish() {
+      if (closed) return; closed = true; clearTimeout(timer);
+      c.classList.add('out'); done();
+      ['click', 'keydown', 'wheel', 'touchmove'].forEach(function (ev) { window.removeEventListener(ev, finish); });
+      setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 900);
+    }
+    ['click', 'keydown', 'wheel', 'touchmove'].forEach(function (ev) { window.addEventListener(ev, finish, { passive: true }); });
+  } catch (e) { done(); }
+})();
