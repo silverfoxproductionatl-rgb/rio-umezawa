@@ -236,3 +236,89 @@
     ['click', 'keydown', 'wheel', 'touchmove'].forEach(function (ev) { window.addEventListener(ev, finish, { passive: true }); });
   } catch (e) { done(); }
 })();
+/* Art Works cube: six faces, one series per face. Drag (mouse or finger) to rotate in any direction; a tap on a work opens the shared card viewer. */
+(function () {
+  'use strict';
+  var grids = Array.prototype.slice.call(document.querySelectorAll('.grid--works[role=tabpanel]'));
+  if (grids.length !== 6 || !('PointerEvent' in window)) return;
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var ja = document.documentElement.lang === 'ja';
+  var wrap = document.createElement('div'); wrap.className = 'cube-wrap';
+  var cube = document.createElement('div'); cube.className = 'cube'; wrap.appendChild(cube);
+  grids[0].parentNode.insertBefore(wrap, grids[0]);
+  var FACE = [[-6, -8], [-6, -98], [-6, 172], [-6, 82], [-80, -8], [80, -8]];   /* cube rotation that brings each face forward */
+  grids.forEach(function (g, i) {
+    var tab = document.getElementById(g.getAttribute('aria-labelledby'));
+    g.hidden = false; g.removeAttribute('role'); g.classList.remove('pop'); g.classList.add('cube__face'); g.setAttribute('data-f', i);
+    var h = document.createElement('div'); h.className = 'cube__name';
+    h.innerHTML = '<small>Series</small>' + (tab ? tab.textContent : '');
+    g.insertBefore(h, g.firstChild);
+    Array.prototype.forEach.call(g.querySelectorAll('.card'), function (c) { c.classList.remove('rv', 'in'); c.style.transitionDelay = ''; });
+    Array.prototype.forEach.call(g.querySelectorAll('img'), function (im) { im.draggable = false; im.loading = 'eager'; });
+    cube.appendChild(g);
+  });
+  var hint = document.createElement('p'); hint.className = 'cube-hint';
+  hint.textContent = ja ? 'ドラッグで上下左右に回せます。作品をタップすると拡大します。' : 'Drag to rotate in any direction. Tap a work to enlarge it.';
+  wrap.parentNode.insertBefore(hint, wrap.nextSibling);
+
+  var tabsEl = document.querySelector('.tabs'), tabs = [];
+  if (tabsEl) {
+    tabsEl.removeAttribute('role');
+    Array.prototype.slice.call(tabsEl.children).forEach(function (b, i) {
+      var n = b.cloneNode(true); n.removeAttribute('role'); n.removeAttribute('aria-controls'); n.removeAttribute('aria-selected'); n.tabIndex = 0;
+      b.parentNode.replaceChild(n, b); tabs.push(n);
+      n.addEventListener('click', function () { goFace(i); });
+    });
+  }
+
+  var rx = -16, ry = -26, vx = 0, vy = 0, drag = null, moved = false, auto = !reduce, raf = 0, visible = false;
+  function clamp(v) { return Math.max(-90, Math.min(90, v)); }
+  function apply() { cube.style.transform = 'rotateX(' + rx.toFixed(2) + 'deg) rotateY(' + ry.toFixed(2) + 'deg)'; }
+  function mark() {
+    var best = 0, bd = 1e9;
+    FACE.forEach(function (f, i) {
+      var dx = f[0] - rx, dy = ((f[1] - ry) % 360 + 540) % 360 - 180;
+      var d = Math.abs(f[0]) > 45 ? dx * dx : dx * dx + dy * dy;
+      if (d < bd) { bd = d; best = i; }
+    });
+    tabs.forEach(function (t, i) { t.setAttribute('aria-pressed', i === best ? 'true' : 'false'); });
+  }
+  function goFace(i) {
+    auto = false; vx = vy = 0;
+    var f = FACE[i]; ry += ((f[1] - ry) % 360 + 540) % 360 - 180; rx = f[0];
+    cube.style.transition = reduce ? '' : 'transform .85s cubic-bezier(.3,1.25,.45,1)';
+    apply(); mark();
+    setTimeout(function () { cube.style.transition = ''; }, 900);
+  }
+  function tick() {
+    raf = 0;
+    if (drag) return;
+    if (auto) { if (visible) { ry -= .14; apply(); raf = requestAnimationFrame(tick); } return; }
+    if (Math.abs(vx) > .05 || Math.abs(vy) > .05) { ry += vx; rx = clamp(rx + vy); vx *= .94; vy *= .94; apply(); raf = requestAnimationFrame(tick); }
+    else mark();
+  }
+  function run() { if (!raf) raf = requestAnimationFrame(tick); }
+
+  cube.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY }; moved = false; auto = false; vx = vy = 0; cube.style.transition = '';
+  });
+  window.addEventListener('pointermove', function (e) {
+    if (!drag) return;
+    if (!moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+    moved = true;
+    var dx = (e.clientX - drag.lx) * .45, dy = (e.clientY - drag.ly) * .45;
+    ry += dx; rx = clamp(rx - dy); vx = dx; vy = -dy; drag.lx = e.clientX; drag.ly = e.clientY; apply();
+  });
+  function up() { if (!drag) return; drag = null; if (moved) run(); }
+  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  cube.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
+  cube.addEventListener('dragstart', function (e) { e.preventDefault(); });
+  cube.addEventListener('focusin', function (e) {
+    var g = e.target.closest && e.target.closest('.cube__face');
+    if (g && e.target.matches(':focus-visible') && document.getElementById('modal').hidden) goFace(+g.getAttribute('data-f'));
+  });
+  apply(); mark();
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && auto) run(); }).observe(wrap);
+  else { visible = true; run(); }
+})();
