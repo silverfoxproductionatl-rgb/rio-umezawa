@@ -396,3 +396,34 @@ body{color:var(--ink);font-size:16px;line-height:1.7;letter-spacing:-.003em}
   .card--dark{min-height:96px;padding:14px}.card--dark h3{font-size:14.5px}.card--dark p{font-size:11px}
   .card--tile:hover{transform:none}
 }
+/* ================= Revision 3 (2026-12-26): C05 Outlined / Flat, profile portrait centered ================= */
+.prof__img{object-position:0 50%}
+.glass{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none;border:1px solid var(--line);box-shadow:none}
+.card,.face,.tile__img,.card--raised,.hero__glass{box-shadow:none}
+.card:hover,.face:hover{box-shadow:none}
+.hero__glass{border-color:#fff}
+/* photo cards: photo on top, text below, one outline */
+.face,.grid--4 .card--photo{display:flex;flex-direction:column;aspect-ratio:auto;background:#fff;border:1px solid var(--line);overflow:hidden}
+.face img{aspect-ratio:16/10;height:auto;flex:none}
+.grid--4 .card--photo>img{position:static;aspect-ratio:4/3;height:auto;flex:none}
+.face__panel,.grid--4 .card__panel{position:static;width:auto;border:0;border-top:1px solid var(--line);border-radius:0;flex:1}
+.face__panel{padding:16px 18px 18px}
+.grid--4 .card__panel{padding:12px 14px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.grid--4 .card__panel .go{margin:0;color:var(--ink2)}
+.face:hover,.grid--4 .card--photo:hover,.card--row:hover,.card--mini:hover{border-color:var(--ink)}
+/* flat outlined tiles and small cards */
+.tile__img{border:1px solid var(--line);background:#fff}
+.card--tile:hover .tile__img{box-shadow:none;border-color:var(--ink)}
+.card--row,.card--mini,.card--line,.card--raised{background:#fff;border:1px solid var(--line)}
+.card--row:hover,.card--mini:hover{background:#fff}
+.tabs button{background:#fff;border-color:var(--line)}
+.tabs button[aria-selected=true]{background:var(--ink);border-color:var(--ink)}
+.card--dark{background:transparent;border:1px solid #424245}
+.card--dark:hover{background:transparent;border-color:#f5f5f7}
+.btn--light{box-shadow:none}
+@media (max-width:640px){
+  .face--art,.face--voice{aspect-ratio:auto}
+  .face img{aspect-ratio:4/3}
+  .face__panel{padding:10px 11px 12px;left:auto;bottom:auto;width:auto}
+  .grid--4 .card__panel{left:auto;right:auto;bottom:auto;padding:9px 10px}
+}
