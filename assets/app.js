@@ -207,42 +207,41 @@
 
   /* deep link: #c-<index within page> is not needed for the sample; hash navigation keeps headings clear of the nav via scroll-padding */
 })();
-/* Opening cover: a rotating triangular tower covered with the artworks. Shown on every load for about 3.5 seconds; tap, click, key or scroll skips it. */
+/* Art Works cube and opening cover.
+   Cube: six faces, one series per face. Swipe or drag (finger, mouse, trackpad) in any direction to spin it; a flick keeps it spinning. A tap on a work opens the shared card viewer.
+   Cover: on every load the same cube tumbles irregularly on a black screen for about 4 seconds, then opens into the site; tap, click, key or scroll skips it. */
 (function () {
   'use strict';
   var root = document.documentElement;
-  function done() { root.classList.add('cover-done'); }
-  try {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { done(); return; }
-    var srcs = Array.prototype.map.call(document.querySelectorAll('.grid--works .tile__img img'), function (i) { return i.getAttribute('src'); });
-    var logo = document.querySelector('.foot__logo img');
-    if (srcs.length < 6) { done(); return; }
-    var c = document.createElement('div'); c.className = 'cover'; c.setAttribute('aria-hidden', 'true');
-    var h = '<div class="cover__scene"><div class="cover__lift"><div class="cover__tower">';
-    for (var f = 0; f < 3; f++) {
-      h += '<div class="cover__face" style="--i:' + f + '">';
-      for (var k = 0; k < 12; k++) h += '<img src="' + srcs[(k * 3 + f) % srcs.length] + '" alt="" decoding="async" draggable="false">';
-      h += '</div>';
-    }
-    h += '</div></div></div>' + (logo ? '<img class="cover__logo" src="' + logo.getAttribute('src') + '" alt="">' : '') + '<button class="cover__skip" type="button" tabindex="-1">SKIP</button>';
-    c.innerHTML = h; document.body.appendChild(c);
-    var closed = false, timer = setTimeout(finish, 3600);
-    function finish() {
-      if (closed) return; closed = true; clearTimeout(timer);
-      c.classList.add('out'); done();
-      ['click', 'keydown', 'wheel', 'touchmove'].forEach(function (ev) { window.removeEventListener(ev, finish); });
-      setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 900);
-    }
-    ['click', 'keydown', 'wheel', 'touchmove'].forEach(function (ev) { window.addEventListener(ev, finish, { passive: true }); });
-  } catch (e) { done(); }
-})();
-/* Art Works cube: six faces, one series per face. Drag or swipe (mouse, finger, trackpad) to spin it in any direction; a flick keeps it spinning. A tap on a work opens the shared card viewer. */
-(function () {
-  'use strict';
+  function coverDone() { root.classList.add('cover-done'); }
   var grids = Array.prototype.slice.call(document.querySelectorAll('.grid--works[role=tabpanel]'));
-  if (grids.length !== 6 || !('PointerEvent' in window)) return;
+  if (grids.length !== 6 || !('PointerEvent' in window)) { coverDone(); return; }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var ja = document.documentElement.lang === 'ja';
+  var ja = root.lang === 'ja';
+
+  /* rotations are kept as 3x3 matrices so a cube can tumble freely in every direction (rows: m[0..2], m[3..5], m[6..8]) */
+  var D = Math.PI / 180;
+  function RX(a) { var c = Math.cos(a * D), s = Math.sin(a * D); return [1, 0, 0, 0, c, -s, 0, s, c]; }
+  function RY(a) { var c = Math.cos(a * D), s = Math.sin(a * D); return [c, 0, s, 0, 1, 0, -s, 0, c]; }
+  function RZ(a) { var c = Math.cos(a * D), s = Math.sin(a * D); return [c, -s, 0, s, c, 0, 0, 0, 1]; }
+  function mul(a, b) {
+    var r = [], i, j;
+    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) r[i * 3 + j] = a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j];
+    return r;
+  }
+  function ortho(m) {   /* remove rounding drift */
+    var x = [m[0], m[3], m[6]], y = [m[1], m[4], m[7]], l, d, z;
+    l = Math.sqrt(x[0] * x[0] + x[1] * x[1] + x[2] * x[2]); x = [x[0] / l, x[1] / l, x[2] / l];
+    d = x[0] * y[0] + x[1] * y[1] + x[2] * y[2]; y = [y[0] - d * x[0], y[1] - d * x[1], y[2] - d * x[2]];
+    l = Math.sqrt(y[0] * y[0] + y[1] * y[1] + y[2] * y[2]); y = [y[0] / l, y[1] / l, y[2] / l];
+    z = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]];
+    return [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]];
+  }
+  function css(m) {
+    return 'matrix3d(' + [m[0], m[3], m[6], 0, m[1], m[4], m[7], 0, m[2], m[5], m[8], 0, 0, 0, 0, 1].map(function (v) { return v.toFixed(5); }).join(',') + ')';
+  }
+
+  /* ---------- the cube in the Art Works section ---------- */
   var wrap = document.createElement('div'); wrap.className = 'cube-wrap';
   var cube = document.createElement('div'); cube.className = 'cube'; wrap.appendChild(cube);
   grids[0].parentNode.insertBefore(wrap, grids[0]);
@@ -272,28 +271,9 @@
     });
   }
 
-  /* rotation is kept as a 3x3 matrix so the cube can tumble freely in every direction (rows: m[0..2], m[3..5], m[6..8]) */
-  var D = Math.PI / 180;
-  function RX(a) { var c = Math.cos(a * D), s = Math.sin(a * D); return [1, 0, 0, 0, c, -s, 0, s, c]; }
-  function RY(a) { var c = Math.cos(a * D), s = Math.sin(a * D); return [c, 0, s, 0, 1, 0, -s, 0, c]; }
-  function mul(a, b) {
-    var r = [], i, j;
-    for (i = 0; i < 3; i++) for (j = 0; j < 3; j++) r[i * 3 + j] = a[i * 3] * b[j] + a[i * 3 + 1] * b[3 + j] + a[i * 3 + 2] * b[6 + j];
-    return r;
-  }
-  function ortho(m) {   /* remove rounding drift */
-    var x = [m[0], m[3], m[6]], y = [m[1], m[4], m[7]], l, d, z;
-    l = Math.sqrt(x[0] * x[0] + x[1] * x[1] + x[2] * x[2]); x = [x[0] / l, x[1] / l, x[2] / l];
-    d = x[0] * y[0] + x[1] * y[1] + x[2] * y[2]; y = [y[0] - d * x[0], y[1] - d * x[1], y[2] - d * x[2]];
-    l = Math.sqrt(y[0] * y[0] + y[1] * y[1] + y[2] * y[2]); y = [y[0] / l, y[1] / l, y[2] / l];
-    z = [x[1] * y[2] - x[2] * y[1], x[2] * y[0] - x[0] * y[2], x[0] * y[1] - x[1] * y[0]];
-    return [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]];
-  }
   var m = mul(RX(-16), RY(-26)), vx = 0, vy = 0, drag = null, moved = false, auto = !reduce, raf = 0, visible = false;
   function turn(ax, ay) { m = mul(mul(RY(ay), RX(ax)), m); }      /* rotate in screen space */
-  function apply() {
-    cube.style.transform = 'matrix3d(' + [m[0], m[3], m[6], 0, m[1], m[4], m[7], 0, m[2], m[5], m[8], 0, 0, 0, 0, 1].map(function (v) { return v.toFixed(5); }).join(',') + ')';
-  }
+  function apply() { cube.style.transform = css(m); }
   function mark() {
     var best = 0, bz = -2;
     NORMAL.forEach(function (n, i) { var z = m[6] * n[0] + m[7] * n[1] + m[8] * n[2]; if (z > bz) { bz = z; best = i; } });
@@ -316,27 +296,34 @@
   function run() { if (!raf) raf = requestAnimationFrame(tick); }
   function cap(v) { return Math.max(-16, Math.min(16, v)); }
 
-  cube.addEventListener('pointerdown', function (e) {
-    if (e.pointerType === 'mouse' && e.button !== 0) return;
-    drag = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, t: 0 }; moved = false; auto = false; vx = vy = 0; cube.style.transition = '';
-  });
-  window.addEventListener('pointermove', function (e) {
-    if (!drag) return;
-    if (!moved && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 6) return;
+  function start(x, y) { drag = { x: x, y: y, lx: x, ly: y, t: 0 }; moved = false; auto = false; vx = vy = 0; cube.style.transition = ''; }
+  function move(x, y) {
+    if (!moved && Math.abs(x - drag.x) + Math.abs(y - drag.y) < 6) return;
     moved = true;
-    var dx = (e.clientX - drag.lx) * .45, dy = (e.clientY - drag.ly) * .45;
+    var dx = (x - drag.lx) * .45, dy = (y - drag.ly) * .45;
     turn(-dy, dx); vx = cap(vx * .4 + dx * .6); vy = cap(vy * .4 - dy * .6);
-    drag.lx = e.clientX; drag.ly = e.clientY; drag.t = Date.now(); apply();
-  });
+    drag.lx = x; drag.ly = y; drag.t = Date.now(); apply();
+  }
   function up() {
     if (!drag) return;
     var held = Date.now() - drag.t; drag = null;
     if (moved) { if (held > 90) vx = vy = 0; run(); }      /* a flick keeps spinning, a slow release stops */
   }
-  window.addEventListener('pointerup', up); window.addEventListener('pointercancel', up);
+  /* fingers: touch events, so a vertical swipe turns the cube instead of scrolling the page */
+  cube.addEventListener('touchstart', function (e) { if (e.touches.length === 1) start(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+  window.addEventListener('touchmove', function (e) {
+    if (!drag || !e.touches.length) return;
+    if (e.cancelable) e.preventDefault();
+    move(e.touches[0].clientX, e.touches[0].clientY);
+  }, { passive: false });
+  window.addEventListener('touchend', up); window.addEventListener('touchcancel', up);
+  /* mouse and pen: pointer events */
+  cube.addEventListener('pointerdown', function (e) { if (e.pointerType === 'touch' || (e.pointerType === 'mouse' && e.button !== 0)) return; start(e.clientX, e.clientY); });
+  window.addEventListener('pointermove', function (e) { if (drag && e.pointerType !== 'touch') move(e.clientX, e.clientY); });
+  window.addEventListener('pointerup', function (e) { if (e.pointerType !== 'touch') up(); });
+  window.addEventListener('pointercancel', function (e) { if (e.pointerType !== 'touch') up(); });
   cube.addEventListener('click', function (e) { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
   cube.addEventListener('dragstart', function (e) { e.preventDefault(); });
-  cube.addEventListener('touchmove', function (e) { if (e.cancelable) e.preventDefault(); }, { passive: false });   /* keep the page still while the cube is being swiped */
   cube.addEventListener('wheel', function (e) {     /* trackpad: a sideways two finger swipe spins the cube; vertical scrolling stays with the page */
     if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
     e.preventDefault(); auto = false; vx = vy = 0; turn(0, -e.deltaX * .3); apply(); mark();
@@ -348,4 +335,44 @@
   apply(); mark();
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && auto) run(); }).observe(wrap);
   else { visible = true; run(); }
+
+  /* ---------- opening cover: a copy of the cube tumbling irregularly ---------- */
+  try {
+    if (reduce) { coverDone(); return; }
+    var c = document.createElement('div'); c.className = 'cover'; c.setAttribute('aria-hidden', 'true');
+    var cw = document.createElement('div'); cw.className = 'cube-wrap';
+    var cb = document.createElement('div'); cb.className = 'cube'; cw.appendChild(cb); c.appendChild(cw);
+    grids.forEach(function (g, i) {
+      var f = document.createElement('div'); f.className = 'grid grid--works cube__face'; f.setAttribute('data-f', i);
+      var h = '<div class="cube__name">' + g.querySelector('.cube__name').innerHTML + '</div>';
+      Array.prototype.forEach.call(g.querySelectorAll('.tile__img img'), function (im) {
+        h += '<div class="card--tile"><div class="tile__img"><img src="' + im.getAttribute('src') + '" alt="" draggable="false"></div></div>';
+      });
+      f.innerHTML = h; cb.appendChild(f);
+    });
+    var logo = document.querySelector('.foot__logo img');
+    if (logo) { var li = document.createElement('img'); li.className = 'cover__logo'; li.src = logo.getAttribute('src'); li.alt = ''; c.appendChild(li); }
+    var sk = document.createElement('button'); sk.className = 'cover__skip'; sk.type = 'button'; sk.tabIndex = -1; sk.textContent = 'SKIP'; c.appendChild(sk);
+    document.body.appendChild(c);
+    var cm = mul(RX(-22), RY(32)), t0 = 0, last = 0, craf = 0, closed = false, timer = setTimeout(finish, 4000);
+    cb.style.transform = css(cm);
+    var spin = function (now) {
+      if (!t0) { t0 = last = now; }
+      var t = (now - t0) / 1000, k = Math.min(3, (now - last) / 16.7); last = now;
+      /* the speed around each axis keeps changing, so the tumble never repeats the same way */
+      var ay = (3.4 + 2.6 * Math.sin(t * 2.3 + .5)) * k, ax = (2.8 * Math.sin(t * 1.7) + 1.7 * Math.sin(t * 3.9 + 1.1)) * k, az = 1.5 * Math.sin(t * 1.2 + 2) * k;
+      cm = mul(mul(mul(RZ(az), RY(ay)), RX(ax)), cm);
+      cb.style.transform = css(cm);
+      craf = requestAnimationFrame(spin);
+    };
+    craf = requestAnimationFrame(spin);
+    var EV = ['click', 'keydown', 'wheel', 'touchmove'];
+    function finish() {
+      if (closed) return; closed = true; clearTimeout(timer);
+      c.classList.add('out'); coverDone();
+      EV.forEach(function (ev) { window.removeEventListener(ev, finish); });
+      setTimeout(function () { cancelAnimationFrame(craf); if (c.parentNode) c.parentNode.removeChild(c); }, 950);
+    }
+    EV.forEach(function (ev) { window.addEventListener(ev, finish, { passive: true }); });
+  } catch (e) { coverDone(); }
 })();
