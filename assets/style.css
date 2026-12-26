@@ -443,3 +443,24 @@ html:not(.cover-done) body::before{content:"";position:fixed;inset:0;background:
 @keyframes coverrise{from{opacity:0;transform:translateY(9vh) scale(.82)}to{opacity:1;transform:none}}
 @keyframes coverfade{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){html body::before{display:none}.cover{display:none}}
+/* ================= Revision 5 (2026-12-26): Art Works as a six sided cube, one series per face, drag to rotate ================= */
+.cube-wrap{--s:min(540px,80vw,62vh);display:grid;place-items:center;height:calc(var(--s)*1.5);perspective:calc(var(--s)*3.4)}
+.cube{position:relative;width:var(--s);height:var(--s);transform-style:preserve-3d;will-change:transform;cursor:grab;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.cube:active{cursor:grabbing}
+.cube .cube__face{position:absolute;inset:0;max-width:none;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr auto auto;gap:calc(var(--s)*.02);padding:calc(var(--s)*.04);background:#fff;border:1px solid var(--line);border-radius:22px;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.cube__face[data-f="0"]{transform:translateZ(calc(var(--s)/2))}
+.cube__face[data-f="1"]{transform:rotateY(90deg) translateZ(calc(var(--s)/2))}
+.cube__face[data-f="2"]{transform:rotateY(180deg) translateZ(calc(var(--s)/2))}
+.cube__face[data-f="3"]{transform:rotateY(-90deg) translateZ(calc(var(--s)/2))}
+.cube__face[data-f="4"]{transform:rotateX(90deg) translateZ(calc(var(--s)/2))}
+.cube__face[data-f="5"]{transform:rotateX(-90deg) translateZ(calc(var(--s)/2))}
+.cube__name{grid-column:1/-1;align-self:start;text-align:left;font-size:calc(var(--s)*.085);font-weight:600;letter-spacing:-.02em;line-height:1.08;color:var(--ink)}
+.cube__name small{display:block;font-size:max(9px,calc(var(--s)*.022));font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink3);margin-bottom:.5em}
+.cube .card{opacity:1!important;transform:none!important;animation:none!important}
+.cube .tile__img{border-radius:calc(var(--s)*.026)}
+.cube .card--tile h3{font-size:max(8.5px,calc(var(--s)*.022));margin-top:calc(var(--s)*.008);font-weight:500}
+.cube-hint{text-align:center;font-size:12.5px;color:var(--ink2);margin-top:4px}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+@supports (height:1svh){.cube-wrap{--s:min(540px,80vw,62svh)}}
+@media (max-width:640px){.cube-wrap{--s:min(62vw,54vh)}.cube .cube__face{border-radius:14px}}
+@supports (height:1svh){@media (max-width:640px){.cube-wrap{--s:min(62vw,54svh)}}}
