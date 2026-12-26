@@ -473,3 +473,30 @@ html:not(.cover-done) body::before{content:"";position:fixed;inset:0;background:
 .cover.out .cube-wrap{transform:scale(2.4);opacity:0}
 .cover.out .cover__logo,.cover.out .cover__skip{opacity:0;transition:opacity .4s}
 @supports (height:1svh){.cover .cube-wrap{--s:min(44svh,52vw,400px)}}
+/* ================= Revision 8 (2026-12-26): cube faces with the series name in the middle and square corners; mirror ball cover cube; About cards tilt in 3D ================= */
+.cube .cube__face{border-radius:0;grid-template-rows:auto 1fr auto}
+.cube .tile__img{border-radius:0}
+.cube__name{grid-row:2;grid-column:1/-1;align-self:center;text-align:center;font-size:calc(var(--s)*.082)}
+.cube__name small{display:none}
+/* cover: mirror ball faces on black */
+.cover .cube .cube__face{border:1px solid #000;background-color:#b9bcc2;
+  background-image:linear-gradient(115deg,rgba(255,255,255,0) 30%,rgba(255,255,255,.95) 48%,rgba(255,255,255,0) 62%),
+    repeating-linear-gradient(0deg,rgba(0,0,0,.72) 0 1.5px,rgba(0,0,0,0) 1.5px calc(var(--s)/12)),
+    repeating-linear-gradient(90deg,rgba(0,0,0,.72) 0 1.5px,rgba(0,0,0,0) 1.5px calc(var(--s)/12)),
+    radial-gradient(circle at 22% 18%,#fff 0,rgba(255,255,255,0) 22%),
+    radial-gradient(circle at 78% 70%,rgba(255,255,255,.85) 0,rgba(255,255,255,0) 26%),
+    radial-gradient(circle at 60% 30%,rgba(20,20,22,.75) 0,rgba(20,20,22,0) 34%),
+    radial-gradient(circle at 25% 80%,rgba(20,20,22,.7) 0,rgba(20,20,22,0) 30%),
+    linear-gradient(135deg,#f5f5f7,#8e8e93 28%,#e5e5ea 46%,#48484a 68%,#d1d1d6 86%,#1d1d1f);
+  background-size:260% 100%,auto,auto,auto,auto,auto,auto,auto;background-position:120% 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0;
+  animation:mirrorsheen 2.2s linear infinite}
+.cover .cube__face[data-f="1"],.cover .cube__face[data-f="4"]{animation-delay:-.7s}
+.cover .cube__face[data-f="2"],.cover .cube__face[data-f="5"]{animation-delay:-1.4s}
+@keyframes mirrorsheen{from{background-position:140% 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0}to{background-position:-60% 0,0 0,0 0,0 0,0 0,0 0,0 0,0 0}}
+.cover .cube .tile__img{border:1.5px solid #000;background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.5)}
+.cover .cube__name{color:#fff;font-weight:700;text-shadow:0 0 calc(var(--s)*.03) #000,0 0 calc(var(--s)*.015) #000,0 2px 3px rgba(0,0,0,.9)}
+/* About Art / About Voice: pop forward and tilt left and right */
+.faces{perspective:1100px}
+.face{will-change:transform;touch-action:pan-y;transition:transform .55s cubic-bezier(.3,1.5,.5,1),box-shadow .3s,border-color .2s}
+.face.is-tilt{transition:transform .12s ease-out,box-shadow .3s,border-color .2s;box-shadow:0 34px 60px -22px rgba(0,0,0,.5);border-color:var(--ink);z-index:3}
+.face:hover{transform:none}
