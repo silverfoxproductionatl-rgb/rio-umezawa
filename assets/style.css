@@ -603,3 +603,11 @@ a.cube__name:hover .cube__more,a.cube__name:focus-visible .cube__more{text-decor
 .prof__sec h2{font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.01em;line-height:1.3;margin-bottom:14px}
 .prof__sec p{font-size:clamp(15px,1.5vw,16.5px);line-height:1.95;color:var(--ink)}
 .prof__sec p+p{margin-top:.75em}
+/* ================= Revision 20 (2026-12-27): each Exhibition card opens a page of its own (exhibition/<type>/) with the list as plain text ================= */
+a.card{display:block;color:inherit;text-decoration:none}
+.grid--4 a.card--photo{display:flex}
+.ex{max-width:44em;margin:clamp(22px,3.4vw,38px) auto 0}
+.ex__img{display:block;width:100%;height:auto;max-height:min(62vh,520px);object-fit:cover;border-radius:var(--r);border:1px solid var(--line)}
+.ex__list{margin-top:clamp(20px,3vw,32px);text-align:left}
+.ex__list li{font-size:clamp(15px,1.5vw,16.5px);line-height:1.8;color:var(--ink);padding:.8em 0;border-top:1px solid var(--line)}
+.ex__list li:last-child{border-bottom:1px solid var(--line)}
