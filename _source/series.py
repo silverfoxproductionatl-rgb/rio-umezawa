@@ -136,7 +136,13 @@ PX = {'profile': {'og': 'portrait-bw1', 'main': 'class="series"',
                   'en': dict(title='Profile | RIO UMEZAWA (Redesign Proposal Sample)', desc='Profile of Tokyo based artist and radio DJ RIO UMEZAWA, with her biography, awards, and exhibition history.', home='Back to home')},
       'voice': {'og': 'portrait-bw2', 'main': 'class="series"',
                 'ja': dict(title='Voice | DJ RIO 声の仕事(リニューアル提案サンプル)', desc='RIO UMEZAWA(梅澤リオ)の声の仕事。ラジオDJ、ナレーター、司会・MC、話し方講師としての経歴をご覧いただけます。', home='ホームに戻る'),
-                'en': dict(title='Voice | DJ RIO (Redesign Proposal Sample)', desc='Voice work by RIO UMEZAWA as a radio DJ, narrator, MC, and communication instructor.', home='Back to home')}}
+                'en': dict(title='Voice | DJ RIO (Redesign Proposal Sample)', desc='Voice work by RIO UMEZAWA as a radio DJ, narrator, MC, and communication instructor.', home='Back to home')},
+      'therapy': {'og': 'portrait-bw1', 'main': 'class="series"',
+                'ja': dict(title='Art Therapy | RIO UMEZAWA アートセラピー(リニューアル提案サンプル)', desc='RIO UMEZAWA(梅澤リオ)のアートセラピー。内容、スケジュール、メニュー、アクセスをご覧いただけます。', home='ホームに戻る'),
+                'en': dict(title='Art Therapy | RIO UMEZAWA (Redesign Proposal Sample)', desc='Art therapy sessions with RIO UMEZAWA: what it is, the schedule, the menu, and how to get there.', home='Back to home')},
+      'products': {'og': 'prod1', 'main': 'class="series"',
+                'ja': dict(title='Products | RIO UMEZAWA コラボレーションとデザイン(リニューアル提案サンプル)', desc='RIO UMEZAWA(梅澤リオ)のコラボレーション商品とデザインの仕事。', home='ホームに戻る'),
+                'en': dict(title='Products | RIO UMEZAWA (Redesign Proposal Sample)', desc='Collaborations and design work by RIO UMEZAWA.', home='Back to home')}}
 
 def sub_page(kind, L, section, BASE_URL, ver):
     x = PX[kind][L]
