@@ -571,3 +571,23 @@ Today she holds solo exhibitions and takes part in art fairs and group exhibitio
 As an art therapist she draws on the communication skills she developed by bringing out the best in musicians and personalities through interviews. She also draws on a spiritual sensitivity of her own. In her words, one day a great pillar of light came down from the universe onto her head, and she began to see many things.'''
 
 SNS = [('Instagram','https://www.instagram.com/artist_rio_umezawa/'),('X','https://twitter.com/RioArtist'),('Facebook','https://www.facebook.com/artistrioumezawa')]
+
+# ---------- VOICE PAGE (Revision 23): words taken from the profile and career texts above, nothing added ----------
+VOICE_PAGE = {
+ 'ja': dict(live='ON AIR', station='Inter FM', prog='「はなさく生命presents Bloom Your Life」', cast='梅宮アンナ＋梅澤リオ',
+            quote='歌は全然イケてないけど、歌と歌の間のMCが最高におもろいし、声がいい！', by='1998年、コミュニティーラジオ「YES-fm」のプロデューサー',
+            steps=[('1998', 'バンドで歌っていたところをスカウトされ、ラジオDJとしてデビュー。'),
+                   ('1999〜2000', '大阪のFM802で番組アシスタントを経験後、FM大阪でレギュラー番組。名古屋のZIP-FMのオーディションで優勝。'),
+                   ('15年以上', 'FM大阪、FM802、ZIP-FM、東京FM系列全国ネットなどでレギュラー番組を担当。テレビ出演、イベントMC、ナレーションへ。'),
+                   ('2014', '画家としての活動に専念するため上京。'),
+                   ('現在', '東京でラジオDJ、イベントMC、ナレーションの仕事を続けている。')],
+            int_h='Interviews', int_sub='番組内でインタビューした国内外のミュージシャン', car_h='Career', car_sub='項目をタップすると詳しい経歴が開きます'),
+ 'en': dict(live='ON AIR', station='Inter FM', prog='“はなさく生命 presents Bloom Your Life”', cast='with Anna Umemiya and Rio Umezawa',
+            quote='Her vocals were horrible, but her talk between songs was hilarious and I loved her voice.', by='The producer of community radio station YES-fm, 1998',
+            steps=[('1998', 'Discovered while singing in a band, she made a sudden debut as a radio DJ.'),
+                   ('1999 to 2000', 'Assistant on a musician’s program on FM802, then regular programs on FM Osaka and ZIP-FM after winning an audition.'),
+                   ('15+ years', 'Regular programs on FM Osaka, FM802, ZIP-FM, and the nationwide JFN network, along with TV appearances, event MC work, and narration.'),
+                   ('2014', 'Moved to Tokyo to commit to her career as an artist.'),
+                   ('Now', 'Continues to work in Tokyo as a radio DJ, event MC, and narrator.')],
+            int_h='Interviews', int_sub='Musicians from Japan and abroad she has interviewed on air', car_h='Career', car_sub='Tap an item to open the full list'),
+}
