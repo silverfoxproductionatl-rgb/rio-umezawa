@@ -293,7 +293,12 @@ def page(L):
                                   % (img('therapy-bg'), PAGE_SECTION['therapy'][L])).replace('="%sassets/' % A, '="../%sassets/' % A)
 
     # ---------- contact ----------
-    sns = ''.join('<a class="btn btn--line" href="%s" target="_blank" rel="noopener">%s ↗</a>' % (u, n) for n, u in SNS)
+    # small round icons instead of text buttons (Revision 34)
+    SNS_ICON = {'Instagram': '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5"/><circle cx="12" cy="12" r="4.1"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor" stroke="none"/></svg>',
+                'X': '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.19L2 3h6.33l4.37 5.78L17.75 3zm-1.08 16.17h1.7L7.4 4.74H5.58l11.09 14.43z"/></svg>',
+                'Facebook': '<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M13.6 21v-7.9h2.65l.4-3.08H13.6V8.05c0-.89.25-1.5 1.53-1.5h1.63V3.8c-.28-.04-1.25-.12-2.38-.12-2.35 0-3.96 1.44-3.96 4.07v2.27H7.75v3.08h2.67V21h3.18z"/></svg>'}
+    sns = ('<style>.sns{gap:10px}.sns a{display:inline-grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1px solid var(--ink3);color:var(--ink);transition:background .2s,color .2s}.sns a:hover,.sns a:focus-visible{background:var(--ink);color:#fff}</style>'
+           + ''.join('<a href="%s" target="_blank" rel="noopener" aria-label="%s" title="%s">%s</a>' % (u, n, n, SNS_ICON[n]) for n, u in SNS))
     o.append('''<section class="contact" id="contact" aria-labelledby="contact-h">
   <div class="wrap contact__in">
     <div><h2 id="contact-h">%(h)s</h2><p class="s">%(sub)s</p></div>
