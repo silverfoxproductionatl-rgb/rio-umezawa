@@ -12,7 +12,7 @@ TX = {
             desc='画家 RIO UMEZAWA(梅澤リオ)の「%s」シリーズ全%d点。作品をタップすると、タイトル、サイズ、素材・技法をご覧いただけます。',
             ask='作品についてのお問い合わせ', series='シリーズ', title='%s | RIO UMEZAWA 作品一覧(リニューアル提案サンプル)'),
  'en': dict(count='%d works', back='Back to Art Works', hint='Tap a work to enlarge it and see its title and details. Swipe left or right for the next work, and swipe down to close.',
-            desc='All %d works in the %s series by Tokyo based artist RIO UMEZAWA. Tap a work to see its title, size, and medium.',
+            desc='All %d works in the %s series by RIO UMEZAWA, an artist based in Tokyo. Tap a work to see its title, size, and medium.',
             ask='Ask about a work', series='Series', title='%s | Works by RIO UMEZAWA (Redesign Proposal Sample)'),
 }
 
@@ -134,10 +134,10 @@ def series_page(L, slug, name, BASE_URL, ver):
 # Pages that used to be sections of the home page (JP: profile/, voice/; EN: en/profile/, en/voice/)
 PX = {'profile': {'og': 'portrait-bw1', 'main': 'class="series"',
                   'ja': dict(title='Profile | RIO UMEZAWA プロフィール(リニューアル提案サンプル)', desc='画家・ラジオDJ RIO UMEZAWA(梅澤リオ)のプロフィール。経歴、受賞歴、展覧会歴をご覧いただけます。', home='ホームに戻る'),
-                  'en': dict(title='Profile | RIO UMEZAWA (Redesign Proposal Sample)', desc='Profile of Tokyo based artist and radio DJ RIO UMEZAWA, with her biography, awards, and exhibition history.', home='Back to home')},
+                  'en': dict(title='Profile | RIO UMEZAWA (Redesign Proposal Sample)', desc='Profile of RIO UMEZAWA, an artist and radio DJ based in Tokyo: her biography, awards, and exhibition history.', home='Back to home')},
       'voice': {'og': 'portrait-bw2', 'main': 'class="series"',
                 'ja': dict(title='Voice | DJ RIO 声の仕事(リニューアル提案サンプル)', desc='RIO UMEZAWA(梅澤リオ)の声の仕事。ラジオDJ、ナレーター、司会・MC、話し方講師としての経歴をご覧いただけます。', home='ホームに戻る'),
-                'en': dict(title='Voice | DJ RIO (Redesign Proposal Sample)', desc='Voice work by RIO UMEZAWA as a radio DJ, narrator, MC, and communication instructor.', home='Back to home')},
+                'en': dict(title='Voice | DJ RIO (Redesign Proposal Sample)', desc='Voice work by RIO UMEZAWA as a radio DJ, narrator, event host, and communication instructor.', home='Back to home')},
       'news': {'og': 'nw33358-0', 'main': 'class="series"',
                'ja': dict(title='News | RIO UMEZAWA お知らせ(リニューアル提案サンプル)', desc='RIO UMEZAWA(梅澤リオ)のお知らせ。展覧会、アートフェア、声の仕事のニュース一覧。', home='ホームに戻る'),
                'en': dict(title='News | RIO UMEZAWA (Redesign Proposal Sample)', desc='News from RIO UMEZAWA: exhibitions, art fairs, and voice work.', home='Back to home')},
@@ -146,7 +146,7 @@ PX = {'profile': {'og': 'portrait-bw1', 'main': 'class="series"',
                      'en': dict(title='Exhibition | RIO UMEZAWA (Redesign Proposal Sample)', desc='Exhibition history of RIO UMEZAWA: solo exhibitions, group exhibitions, art fairs, and workshops.', home='Back to home')},
       'therapy': {'og': 'portrait-bw1', 'main': 'class="series"',
                 'ja': dict(title='Art Therapy | RIO UMEZAWA アートセラピー(リニューアル提案サンプル)', desc='RIO UMEZAWA(梅澤リオ)のアートセラピー。内容、スケジュール、メニュー、アクセスをご覧いただけます。', home='ホームに戻る'),
-                'en': dict(title='Art Therapy | RIO UMEZAWA (Redesign Proposal Sample)', desc='Art therapy sessions with RIO UMEZAWA: what it is, the schedule, the menu, and how to get there.', home='Back to home')},
+                'en': dict(title='Art Therapy | RIO UMEZAWA (Redesign Proposal Sample)', desc='Art therapy sessions with RIO UMEZAWA: what it is, the schedule, session fees, and how to get there.', home='Back to home')},
       'products': {'og': 'prod1', 'main': 'class="series"',
                 'ja': dict(title='Products | RIO UMEZAWA コラボレーションとデザイン(リニューアル提案サンプル)', desc='RIO UMEZAWA(梅澤リオ)のコラボレーション商品とデザインの仕事。', home='ホームに戻る'),
                 'en': dict(title='Products | RIO UMEZAWA (Redesign Proposal Sample)', desc='Collaborations and design work by RIO UMEZAWA.', home='Back to home')}}
@@ -177,7 +177,7 @@ def build_series(ROOT, BASE_URL, ver):
 # One page per exhibition type (JP: exhibition/<id>/, EN: en/exhibition/<id>/): the list as plain text, no cards (Revision 20)
 EXT = {
  'ja': dict(back='Exhibition に戻る', types='展覧会の種類', title='%s | RIO UMEZAWA 展覧会の記録(リニューアル提案サンプル)', desc='画家 RIO UMEZAWA(梅澤リオ)の展覧会の記録、%sの一覧。'),
- 'en': dict(back='Back to Exhibition', types='Exhibition types', title='%s | RIO UMEZAWA Exhibition History (Redesign Proposal Sample)', desc='Exhibition history of Tokyo based artist RIO UMEZAWA: %s.'),
+ 'en': dict(back='Back to Exhibition', types='Exhibition types', title='%s | RIO UMEZAWA Exhibition History (Redesign Proposal Sample)', desc='Exhibition history of RIO UMEZAWA, an artist based in Tokyo: %s.'),
 }
 def ex_page(L, x, BASE_URL, ver):
     t = T[L]; tx = EXT[L]; name = x[L]; eid = x['id']
