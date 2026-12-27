@@ -140,7 +140,7 @@ def page(L):
     # ---------- works ----------
     tabs = ''.join('<button role="tab" aria-selected="%s" aria-controls="wp-%s" id="wt-%s" data-tab="%s">%s</button>' % ('true' if i == 0 else 'false', c, c, c, n) for i, (c, n, _) in enumerate(WORKS))
     i_works = len(o)
-    o.append('<section class="sec sec--r sec--cube wrap" id="works" aria-labelledby="works-h">' + head('works', t['works_h'], t['works_sub'],
+    o.append('<section class="sec sec--r sec--cube wrap" id="works" aria-labelledby="works-h">' + head('works', 'RIO&nbsp;UMEZAWA ' + t['works_h'].replace(' ', '&nbsp;'), t['works_sub'],
              '<div class="tabs" role="tablist" aria-label="%s">%s</div>' % (t['series'], tabs)))
     o.append('<div class="sec__body">')
     for i, (c, cn, items) in enumerate(WORKS):
