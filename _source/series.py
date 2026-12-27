@@ -16,17 +16,15 @@ TX = {
             ask='Ask about a work', series='Series', title='%s | Works by RIO UMEZAWA (Redesign Proposal Sample)'),
 }
 
-def series_page(L, slug, name, BASE_URL, ver):
-    t = T[L]; x = TX[L]; items = ALL[slug]; n = len(items)
-    A = '../../' if L == 'ja' else '../../../'      # to the site root (assets)
-    H = '../../'                                    # to this language's home page
-    other = ('../../en/works/%s/' if L == 'ja' else '../../../works/%s/') % slug
-    path = ('' if L == 'ja' else 'en/') + 'works/%s/' % slug
-    desc = x['desc'] % ((name, n) if L == 'ja' else (n, name))
-    title = x['title'] % name
-    sp = SP[slug]; cols, rows = sp['cols'], sp['rows']
-    o = []
-    o.append('''<!DOCTYPE html>
+def navlinks(t, H, here=None):
+    def href(i):
+        if i == 'profile': return './' if here == 'profile' else H + 'profile/'
+        return '%s#%s' % (H, i)
+    return ''.join('<a href="%s"%s>%s</a>' % (href(i), ' aria-current="page"' if i == here else '', nm) for i, nm in t['nav'])
+
+def top(L, A, H, other, path, alt, title, desc, ogimg, preload, cls, mainattr, here, BASE_URL, ver):
+    t = T[L]
+    return ('''<!DOCTYPE html>
 <html lang="%(lang)s" class="cover-done">
 <head>
 <meta charset="utf-8">
@@ -35,29 +33,26 @@ def series_page(L, slug, name, BASE_URL, ver):
 <title>%(title)s</title>
 <meta name="description" content="%(desc)s">
 <link rel="canonical" href="%(base)s%(path)s">
-<link rel="alternate" hreflang="ja" href="%(base)sworks/%(slug)s/">
-<link rel="alternate" hreflang="en" href="%(base)sen/works/%(slug)s/">
-<link rel="alternate" hreflang="x-default" href="%(base)sworks/%(slug)s/">
+<link rel="alternate" hreflang="ja" href="%(base)s%(alt)s">
+<link rel="alternate" hreflang="en" href="%(base)sen/%(alt)s">
+<link rel="alternate" hreflang="x-default" href="%(base)s%(alt)s">
 <meta property="og:type" content="website">
 <meta property="og:title" content="%(title)s">
 <meta property="og:description" content="%(desc)s">
 <meta property="og:url" content="%(base)s%(path)s">
-<meta property="og:image" content="%(base)sassets/img/w-%(first)s.webp">
+<meta property="og:image" content="%(base)sassets/img/%(og)s.webp">
 <meta property="og:locale" content="%(loc)s">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#161617">
 <link rel="icon" href="%(A)sassets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="%(A)sassets/img/sp-%(slug)s.webp">
+<link rel="preload" as="image" href="%(A)sassets/img/%(pre)s.webp">
 <link rel="stylesheet" href="%(A)sassets/style.css?v=%(cv)s">
 </head>
-<body class="page-series">
+<body class="%(cls)s">
 <a class="skip" href="#main">%(skip)s</a>
-''' % dict(lang=L, title=e(title), desc=e(desc), base=BASE_URL, path=path, slug=slug, first=items[0]['key'], A=A, cv=ver('assets/style.css'),
-           loc='ja_JP' if L == 'ja' else 'en_US', skip='本文へ' if L == 'ja' else 'Skip to content'))
-    navlinks = ''.join('<a href="%s#%s">%s</a>' % (H, i, nm) for i, nm in t['nav'])
-    o.append('''<header class="nav" id="nav">
+<header class="nav" id="nav">
   <a class="nav__logo" href="%(H)s" aria-label="RIO UMEZAWA"><img src="%(A)sassets/img/logo-w.png" alt="RIO UMEZAWA" width="800" height="84"><span class="tag">%(tag)s</span></a>
   <nav class="nav__links" aria-label="%(menu)s">%(links)s</nav>
   <div class="nav__right">
@@ -69,9 +64,44 @@ def series_page(L, slug, name, BASE_URL, ver):
 <div class="drawer" id="drawer" hidden>
   <nav aria-label="%(menu)s">%(links)s<a href="%(H)s#contact">%(contact)s</a></nav>
 </div>
-<main id="main" class="series wrap">
-''' % dict(H=H, A=A, tag=t['sample_tag'], menu=t['menu'], links=navlinks, other=other, ol='en' if L == 'ja' else 'ja',
-           this=t['this_label'], olab=t['other_label'], contact=t['contact']))
+<main id="main" %(mainattr)s>
+''' % dict(lang=L, title=e(title), desc=e(desc), base=BASE_URL, path=path, alt=alt, og=ogimg, pre=preload, A=A, cv=ver('assets/style.css'),
+           loc='ja_JP' if L == 'ja' else 'en_US', skip='本文へ' if L == 'ja' else 'Skip to content', cls=cls, H=H, tag=t['sample_tag'], menu=t['menu'],
+           links=navlinks(t, H, here), other=other, ol='en' if L == 'ja' else 'ja', this=t['this_label'], olab=t['other_label'], contact=t['contact'], mainattr=mainattr))
+
+def bottom(L, A, H, ver, here=None):
+    t = T[L]
+    return ('''</main>
+<footer class="foot">
+  <div class="wrap foot__in">
+    <a href="%(H)s" class="foot__logo"><img src="%(A)sassets/img/logo-w.png" alt="RIO UMEZAWA" width="800" height="84" loading="lazy"></a>
+    <nav aria-label="footer">%(links)s<a href="%(H)s#contact">%(contact)s</a></nav>
+    <p class="foot__sample">%(sample)s <a href="%(old)s/" target="_blank" rel="noopener">art-rio.net ↗</a></p>
+    <div class="foot__bottom"><p>© 2021 Rio Umezawa</p><p class="credit">Website designed by <a href="%(cu)s" target="_blank" rel="noopener"><strong>Silver Fox Production ATL, Inc.</strong></a></p></div>
+  </div>
+</footer>
+<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="detail">
+  <div class="modal__bg" data-close></div>
+  <button class="modal__arrow modal__arrow--prev" aria-label="%(prev)s">‹</button>
+  <div class="modal__stage"><div class="modal__track"></div></div>
+  <button class="modal__arrow modal__arrow--next" aria-label="%(next)s">›</button>
+  <p class="modal__count" aria-live="polite"></p>
+</div>
+<script>window.I18N={close:"%(close)s"}</script>
+<script src="%(A)sassets/app.js?v=%(jv)s" defer></script>
+</body></html>
+''' % dict(H=H, A=A, links=navlinks(t, H, here), contact=t['contact'], sample=e(t['sample']), old=OLD, cu=t['credit_url'],
+           prev=t['prev'], next=t['next'], close=t['close'], jv=ver('assets/app.js')))
+
+def series_page(L, slug, name, BASE_URL, ver):
+    t = T[L]; x = TX[L]; items = ALL[slug]; n = len(items)
+    A = '../../' if L == 'ja' else '../../../'      # to the site root (assets)
+    H = '../../'                                    # to this language's home page
+    other = ('../../en/works/%s/' if L == 'ja' else '../../../works/%s/') % slug
+    path = ('' if L == 'ja' else 'en/') + 'works/%s/' % slug
+    desc = x['desc'] % ((name, n) if L == 'ja' else (n, name))
+    sp = SP[slug]; cols, rows = sp['cols'], sp['rows']
+    o = [top(L, A, H, other, path, 'works/%s/' % slug, x['title'] % name, desc, 'w-' + items[0]['key'], 'sp-' + slug, 'page-series', 'class="series wrap"', None, BASE_URL, ver)]
     pills = ''.join('<a href="../%s/"%s>%s</a>' % (c, ' aria-current="page"' if c == slug else '', nm) for c, nm in NAMES)
     o.append('''<div class="series__head">
   <p class="series__back"><a href="%(H)s#works">‹ %(back)s</a></p>
@@ -96,28 +126,28 @@ def series_page(L, slug, name, BASE_URL, ver):
                      l2='en' if L == 'ja' else 'ja', sz=t['size'], size=e(w['size']), md=t['medium'], med=e(w['mj'] if L == 'ja' else w['me'])))
     o.append('''</div>
 <p class="series__foot"><a class="btn btn--line" href="%(H)s#works">‹ %(back)s</a><a class="btn btn--solid" href="%(H)s#contact">%(ask)s</a></p>
-</main>
-<footer class="foot">
-  <div class="wrap foot__in">
-    <a href="%(H)s" class="foot__logo"><img src="%(A)sassets/img/logo-w.png" alt="RIO UMEZAWA" width="800" height="84" loading="lazy"></a>
-    <nav aria-label="footer">%(links)s<a href="%(H)s#contact">%(contact)s</a></nav>
-    <p class="foot__sample">%(sample)s <a href="%(old)s/" target="_blank" rel="noopener">art-rio.net ↗</a></p>
-    <div class="foot__bottom"><p>© 2021 Rio Umezawa</p><p class="credit">Website designed by <a href="%(cu)s" target="_blank" rel="noopener"><strong>Silver Fox Production ATL, Inc.</strong></a></p></div>
-  </div>
-</footer>
-<div class="modal" id="modal" hidden role="dialog" aria-modal="true" aria-label="detail">
-  <div class="modal__bg" data-close></div>
-  <button class="modal__arrow modal__arrow--prev" aria-label="%(prev)s">‹</button>
-  <div class="modal__stage"><div class="modal__track"></div></div>
-  <button class="modal__arrow modal__arrow--next" aria-label="%(next)s">›</button>
-  <p class="modal__count" aria-live="polite"></p>
-</div>
-<script>window.I18N={close:"%(close)s"}</script>
-<script src="%(A)sassets/app.js?v=%(jv)s" defer></script>
-</body></html>
-''' % dict(H=H, A=A, back=x['back'], ask=x['ask'], links=navlinks, contact=t['contact'], sample=e(t['sample']), old=OLD, cu=t['credit_url'],
-           prev=t['prev'], next=t['next'], close=t['close'], jv=ver('assets/app.js')))
+''' % dict(H=H, back=x['back'], ask=x['ask']))
+    o.append(bottom(L, A, H, ver))
     return ''.join(o)
+
+# Profile page (JP: profile/, EN: en/profile/): the profile section that used to sit on the home page
+PX = {'ja': dict(title='Profile | RIO UMEZAWA プロフィール(リニューアル提案サンプル)', desc='画家・ラジオDJ RIO UMEZAWA(梅澤リオ)のプロフィール。経歴、受賞歴、展覧会歴をご覧いただけます。', home='ホームに戻る'),
+      'en': dict(title='Profile | RIO UMEZAWA (Redesign Proposal Sample)', desc='Profile of Tokyo based artist and radio DJ RIO UMEZAWA, with her biography, awards, and exhibition history.', home='Back to home')}
+
+def profile_page(L, section, BASE_URL, ver):
+    x = PX[L]
+    A = '../' if L == 'ja' else '../../'; H = '../'
+    other = '../en/profile/' if L == 'ja' else '../../profile/'
+    path = ('' if L == 'ja' else 'en/') + 'profile/'
+    return (top(L, A, H, other, path, 'profile/', x['title'], x['desc'], 'portrait-bw1', 'portrait-bw1', 'page-series page-profile', 'class="series"', 'profile', BASE_URL, ver)
+            + section + '\n<p class="series__foot wrap"><a class="btn btn--line" href="%s">‹ %s</a><a class="btn btn--solid" href="%s#contact">%s</a></p>\n' % (H, x['home'], H, T[L]['contact'])
+            + bottom(L, A, H, ver, 'profile'))
+
+def build_profile(ROOT, BASE_URL, ver, sections):
+    for L in ('ja', 'en'):
+        d = os.path.join(ROOT, '' if L == 'ja' else 'en', 'profile')
+        os.makedirs(d, exist_ok=True)
+        open(os.path.join(d, 'index.html'), 'w').write(profile_page(L, sections[L], BASE_URL, ver))
 
 def build_series(ROOT, BASE_URL, ver):
     for L in ('ja', 'en'):
