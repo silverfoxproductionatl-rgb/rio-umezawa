@@ -123,7 +123,7 @@ WORKS = [
   ('m5','Empress Jingu','神功皇后','310×218mm',M_J,M_E),
   ('m6','Dancing in the air','泳舞','310×218mm',M_J,M_E)]),
  ('wooden-board','Wooden board',[
-  ('w1-1','Bird of paradaise','極楽鳥花','400×140×100mm',W_J,W_E),
+  ('w1-1','Bird of paradise','極楽鳥花','400×140×100mm',W_J,W_E),
   ('w2-1','Dignified','凛','400×140×100mm',W_J,W_E),
   ('w3-1','Merriment','歓楽','400×140×100mm',W_J,W_E),
   ('w4','Flowing moon','流月','350×120×70mm',W_J,W_E),
