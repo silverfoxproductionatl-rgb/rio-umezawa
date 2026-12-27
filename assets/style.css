@@ -611,3 +611,21 @@ a.card{display:block;color:inherit;text-decoration:none}
 .ex__list{margin-top:clamp(20px,3vw,32px);text-align:left}
 .ex__list li{font-size:clamp(15px,1.5vw,16.5px);line-height:1.8;color:var(--ink);padding:.8em 0;border-top:1px solid var(--line)}
 .ex__list li:last-child{border-bottom:1px solid var(--line)}
+/* ================= Revision 21 (2026-12-27): Art Therapy tidied: two text columns, one line for the counselor, three equal boxes, note and buttons centered ================= */
+.th{max-width:980px;margin-inline:auto}
+.th h3{font-size:16px;font-weight:600;margin:0 0 8px}
+.th__text{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,3.4vw,40px)}
+.th__text p{font-size:15px;line-height:1.9}
+.th__who{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:clamp(20px,3vw,30px);padding:14px 18px}
+.th__who h3{margin:0;font-size:14.5px}.th__who .go{margin:0;white-space:nowrap;color:var(--ink2)}
+.th__boxes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.th__box{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:18px 18px 20px}
+.th__box p{font-size:13.5px;line-height:1.8}
+.th__box .price li:last-child{border-bottom:0;padding-bottom:0}
+.th__note{max-width:46em;margin:18px auto 0;text-align:center}
+.th__btns{justify-content:center;margin-top:18px}
+@media (max-width:820px){
+  .th__text,.th__boxes{grid-template-columns:1fr}
+  .th__who{flex-direction:column;align-items:flex-start;gap:6px}
+  .th__note{text-align:left}
+}
