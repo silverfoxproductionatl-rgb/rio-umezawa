@@ -133,7 +133,9 @@ def page(L):
                         cat=' / '.join(c for c in p['cats'] if c != 'News') or 'News', body=body)
     NEWS_CSS = '<style>.slide__body .nwb p{line-height:1.85;word-break:break-word}.slide__body .nwb a{text-decoration:underline;text-underline-offset:3px}.slide__body .nwi{display:grid;gap:10px;margin-top:18px}.slide__body .nwi img{display:block;width:100%;height:auto;border-radius:10px;background:#f1f1f2}</style>'
     i_news = len(o)
-    o.append('<section class="sec sec--l wrap" id="news" aria-labelledby="news-h">' + NEWS_CSS + head('news', t['news_h'], t['news_sub'],
+    # on the home page the news is a small strip under the works: one line per item (Revision 30)
+    NEWS_TOP_CSS = '<style>#news{padding-top:clamp(26px,4vw,46px)}#news .sec__head{display:flex;align-items:baseline;justify-content:center;gap:14px;margin-bottom:12px}#news .sec__head h2{font-size:18px;font-weight:600;letter-spacing:0;line-height:1.2}#news .sec__head p{display:none}#news .sec__head .more{font-size:12.5px;margin:0}#news .grid--news{max-width:860px;gap:8px}#news .card--row{grid-template-columns:34px minmax(0,1fr);gap:10px;padding:6px 10px 6px 6px;border-radius:12px}#news .card--row>img{width:34px;height:34px;border-radius:7px}#news .card--row time{display:block;font-size:10.5px;line-height:1.2}#news .card--row h3{font-size:12px;line-height:1.35;-webkit-line-clamp:1}</style>'
+    o.append('<section class="sec sec--l wrap" id="news" aria-labelledby="news-h">' + NEWS_CSS + NEWS_TOP_CSS + head('news', t['news_h'], t['news_sub'],
              '<a class="more" href="news/">%s ›</a>' % t['news_all']))
     o.append('<div class="grid grid--news">')
     for p in NEWSALL[:3]:
