@@ -98,20 +98,29 @@ def page(L):
 </section>
 ''' % dict(poster=img('hero-poster'), A=A, kicker=t['hero_kicker'], lw=img('logo-w', 'png'), lead=e(t['hero_lead']),
            c1=t['hero_cta1'], c2=t['hero_cta2'], latest=t['latest'], d=n0['date'], fd=fdate(n0['date'], L), nt=e(n0[L])))
-    # ---------- two faces ----------
-    o.append('''<section class="faces wrap">
-  <a class="face face--art" href="#works"><img src="%(a)s" alt="%(ah)s RIO UMEZAWA" loading="lazy" %(awh)s>
-    <span class="glass face__panel"><span class="lbl">About Art</span><strong>%(ah)s</strong><span class="p">%(ap)s</span><span class="go">%(ago)s <i>›</i></span></span></a>
-  <a class="face face--voice" href="#voice"><img src="%(v)s" alt="%(vh)s" loading="lazy" %(vwh)s>
-    <span class="glass face__panel"><span class="lbl">About Voice</span><strong>%(vh)s</strong><span class="p">%(vp)s</span><span class="go">%(vgo)s <i>›</i></span></span></a>
-</section>
-''' % dict(a=img('portrait-art'), awh=wh('portrait-art'), ah=t['art_h'], ap=e(t['art_p']), ago=t['art_go'],
-           v=img('portrait-bw2'), vwh=wh('portrait-bw2'), vh=t['voice_h'], vp=e(t['voice_p']), vgo=t['voice_go']))
+    # ---------- two faces (cards that open a floating card with a short introduction) ----------
+    i_faces = len(o)
+    bio = (BIO_JA if L == 'ja' else BIO_EN).split('\n'); vo = (VOICE_JA if L == 'ja' else VOICE_EN).split('\n')
+    atx = [bio[i] for i in ((2, 9, 17, 18) if L == 'ja' else (1, 8, 16, 17))]
+    vtx = [vo[i] for i in ((4, 6, 10) if L == 'ja' else (2, 4, 7))]
+    def face(kind, im, lbl, h, p, txt, href, go):
+        return '''  <article class="face face--%(k)s" data-card data-group="about" data-layout="media" tabindex="0" role="button" aria-haspopup="dialog">
+    <img src="%(im)s" alt="%(h)s RIO UMEZAWA" loading="lazy" %(wh)s>
+    <span class="glass face__panel"><span class="lbl">%(lbl)s</span><strong>%(h)s</strong><span class="p">%(p)s</span><span class="go">%(open)s <i>›</i></span></span>
+    <div class="card__detail" hidden data-img="%(im)s" data-fit="cover">
+      <p class="meta">%(lbl)s</p><h3>%(h)s</h3>%(txt)s
+      <p><a class="btn btn--solid" href="%(href)s">%(more)s ›</a> <span class="go-to">%(go)s</span></p>
+    </div>
+  </article>
+''' % dict(k=kind, im=img(im), wh=wh(im), lbl=lbl, h=h, p=e(p), open=t['face_open'], txt=''.join('<p>%s</p>' % e(x) for x in txt), href=href, more=t['face_more'], go=go)
+    o.append('<section class="faces wrap" aria-label="About">\n' + face('art', 'portrait-art', 'About Art', t['art_h'], t['art_p'], atx, '#works', t['art_go'])
+             + face('voice', 'portrait-bw2', 'About Voice', t['voice_h'], t['voice_p'], vtx, '#voice', t['voice_go']) + '</section>\n')
 
     def head(i, h, sub, extra=''):
         return '<div class="sec__head"><h2 id="%s-h">%s</h2><p>%s</p>%s</div>' % (i, h, e(sub), extra)
 
     # ---------- news ----------
+    i_news = len(o)
     o.append('<section class="sec sec--l wrap" id="news" aria-labelledby="news-h">' + head('news', t['news_h'], t['news_sub'],
              '<a class="more" href="%s/archives/category/news" target="_blank" rel="noopener" title="%s">%s ↗</a>' % (OLD, t['ext'], t['news_all'])))
     o.append('<div class="grid grid--news">')
@@ -128,8 +137,8 @@ def page(L):
 
     # ---------- works ----------
     tabs = ''.join('<button role="tab" aria-selected="%s" aria-controls="wp-%s" id="wt-%s" data-tab="%s">%s</button>' % ('true' if i == 0 else 'false', c, c, c, n) for i, (c, n, _) in enumerate(WORKS))
-    o.append('<section class="sec sec--r wrap" id="works" aria-labelledby="works-h">' + head('works', t['works_h'], t['works_sub'],
-             '<div class="tabs" role="tablist" aria-label="%s">%s</div>' % (t['series'], tabs)))
+    i_works = len(o)
+    o.append('<section class="sec sec--r sec--cube wrap" id="works" aria-labelledby="works-h">')
     o.append('<div class="sec__body">')
     for i, (c, cn, items) in enumerate(WORKS):
         o.append('<div class="grid grid--works" role="tabpanel" id="wp-%s" aria-labelledby="wt-%s" data-href="works/%s/" data-count="%d"%s>' % (c, c, c, len(series.ALL[c]), '' if i == 0 else ' hidden'))
@@ -145,8 +154,11 @@ def page(L):
 </article>''' % dict(c=c, th=img('w-' + f + '-t'), full=img('w-' + f), alt=e('%s %s (%s)' % (en, ja, cn)), t1=e(t1), t2=e(t2),
                      l2='en' if L == 'ja' else 'ja', cn=cn, sz=t['size'], size=size, md=t['medium'], med=e(mj if L == 'ja' else me)))
         o.append('</div>')
-    more = ''.join('<a href="works/%s/">%s <span>%d</span></a>' % (c, n, len(series.ALL[c])) for c, n, _ in WORKS)
-    o.append('<p class="note">%s</p><nav class="series-links" aria-label="%s">%s</nav></div></section>' % (t['works_note'], t['works_all'], more))
+    o.append('</div>' + head('works', t['works_h'], t['works_sub'],
+             '<div class="tabs" role="tablist" aria-label="%s">%s</div>' % (t['series'], tabs)) + '</section>')
+    # page order: hero, Art Works (cube), the two About cards, News
+    _f, _n, _w = o[i_faces:i_news], o[i_news:i_works], o[i_works:]
+    o[i_faces:] = _w + _f + _n
 
     # ---------- profile ----------
     o.append('<section class="sec sec--l wrap" id="profile" aria-labelledby="profile-h">' + head('profile', t['profile_h'], t['profile_sub']))
