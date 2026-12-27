@@ -19,8 +19,9 @@ def fdate(d, L):
     if L == 'ja': return '%s年%d月%d日' % (y, int(m), int(dd))
     return '%s %d, %s' % (['January','February','March','April','May','June','July','August','September','October','November','December'][int(m)-1], int(dd), y)
 
-PAGE_SECTION = {'profile': {}, 'voice': {}}
+PAGE_SECTION = {'profile': {}, 'voice': {}, 'therapy': {}, 'products': {}}      # pages of their own, not sections of the home page
 
+PROFILE_CSS = '<style>\n.pf{padding-bottom:clamp(40px,6vw,80px)}\n.pf__top{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4.5vw,64px);align-items:start;margin-top:clamp(20px,3vw,34px)}\n.pf__photo{margin:0;position:sticky;top:calc(var(--navh) + 20px)}\n.pf__photo img{display:block;width:100%;height:auto;border-radius:var(--r)}\n.pf__body,.pf__voice{text-align:left}\n.pf__lead{font-size:clamp(17px,1.9vw,22px);line-height:1.8;font-weight:500}\n.pf__sec h2{font-size:clamp(22px,2.4vw,30px);font-weight:600;letter-spacing:-.01em;line-height:1.3;margin-bottom:16px}\n.pf__sec p{font-size:clamp(15px,1.5vw,16.5px);line-height:1.95}\n.pf__sec p+p{margin-top:.75em}\n.pf__body .pf__sec{margin-top:clamp(26px,3.6vw,40px);padding-top:clamp(26px,3.6vw,40px);border-top:1px solid var(--line)}\n.pf__art{position:relative;margin-top:clamp(48px,7vw,96px);padding:clamp(40px,6vw,88px) 0;overflow:hidden;background:#fff}\n.pf__bg{position:absolute;inset:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));opacity:.4}\n.pf__bg img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}\n.pf__panel{position:relative;width:min(780px,100% - 48px);margin-inline:auto;background:rgba(255,255,255,.84);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-radius:var(--r);padding:clamp(24px,4vw,48px);text-align:left}\n.pf__voice{margin-top:clamp(48px,7vw,96px)}\n.pf__cols{columns:2;column-gap:clamp(28px,4.5vw,64px)}\n.pf__cols p{break-inside:avoid}\n@media (max-width:820px){\n  .pf__top{grid-template-columns:1fr}.pf__photo{position:static;max-width:420px;margin-inline:auto}\n  .pf__bg{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr))}.pf__cols{columns:1}\n}\n</style>\n'
 VOICE_CSS = '<style>\n.vp{padding:clamp(40px,6vw,80px) 0 clamp(56px,8vw,104px)}\n.vp__hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}\n.vp__kick{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.22em;color:#a1a1a6}\n.vp__eq{display:inline-flex;align-items:flex-end;gap:3px;height:18px}\n.vp__eq i{width:3px;height:100%;background:#f5f5f7;border-radius:2px;transform-origin:bottom;animation:vpeq 1.1s ease-in-out infinite}\n.vp__eq i:nth-child(2){animation-delay:-.35s}.vp__eq i:nth-child(3){animation-delay:-.7s}.vp__eq i:nth-child(4){animation-delay:-.2s}.vp__eq i:nth-child(5){animation-delay:-.55s}\n@keyframes vpeq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}\n.vp h1{font-size:clamp(64px,11vw,148px);font-weight:600;letter-spacing:-.04em;line-height:.95;margin:10px 0 0}\n.vp__hero .s{font-size:clamp(16px,1.8vw,21px);color:#a1a1a6;margin-top:14px}\n.vp__lead{font-size:15.5px;line-height:1.9;color:#d2d2d7;margin-top:16px;max-width:34em}\n.vp__now{display:flex;align-items:center;gap:14px;margin-top:26px;padding:14px 18px;border:1px solid #3a3a3c;border-radius:var(--r);max-width:34em}\n.vp__live{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.18em;white-space:nowrap}\n.vp__live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:vplive 1.6s ease-in-out infinite}\n@keyframes vplive{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,255,255,.55)}60%{opacity:.5;box-shadow:0 0 0 7px rgba(255,255,255,0)}}\n.vp__now span:last-child{font-size:13.5px;line-height:1.6;color:#d2d2d7}.vp__now b{color:#fff;font-weight:600}.vp__now small{display:block;font-size:12px;color:#a1a1a6}\n.vp__photo{border-radius:calc(var(--r) + 6px);overflow:hidden;aspect-ratio:5/4;background:#1d1d1f}\n.vp__photo img{width:100%;height:100%;object-fit:cover;object-position:35% 30%;filter:grayscale(1) contrast(1.05)}\n.vp__quote{margin:clamp(48px,7vw,96px) auto 0;max-width:900px;text-align:center}\n.vp__quote p{font-size:clamp(22px,3.3vw,40px);font-weight:600;line-height:1.5;letter-spacing:-.01em}\n.vp__quote cite{display:block;margin-top:16px;font-style:normal;font-size:13.5px;color:#a1a1a6}\n.vp__steps{list-style:none;padding:0;margin:clamp(40px,6vw,72px) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid #3a3a3c}\n.vp__steps li{position:relative;padding:22px 18px 0 0}\n.vp__steps li::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:#f5f5f7}\n.vp__steps b{display:block;font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:-.01em}\n.vp__steps span{display:block;margin-top:8px;font-size:13px;line-height:1.75;color:#a1a1a6}\n.vp__sec{margin-top:clamp(56px,8vw,104px);text-align:center}\n.vp__sec h2{font-size:clamp(28px,3.6vw,44px);font-weight:600;letter-spacing:-.02em;line-height:1.1}\n.vp__sec .s{font-size:14px;color:#a1a1a6;margin-top:8px}\n.vp__marq{margin-top:26px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}\n.vp__track{display:flex;width:max-content;animation:vpmarq 70s linear infinite}\n.vp__track--rev{animation-direction:reverse;animation-duration:95s}\n.vp__track span{flex:none;padding:8px 0;font-size:clamp(20px,2.6vw,34px);font-weight:600;letter-spacing:-.01em;white-space:nowrap}\n.vp__track span::after{content:"/";margin:0 .7em;color:#48484a;font-weight:300}\n.vp__track--rev span{color:#8e8e93;font-weight:500}\n@keyframes vpmarq{to{transform:translateX(-50%)}}\n.vp .grid--voice{margin-top:26px;text-align:left}\n@media (max-width:860px){\n  .vp__hero{grid-template-columns:1fr}.vp__photo{order:-1;aspect-ratio:16/10}\n  .vp__steps{grid-template-columns:1fr;border-top:0;border-left:1px solid #3a3a3c;margin-left:4px}\n  .vp__steps li{padding:0 0 22px 20px}.vp__steps li::before{left:-4px;top:8px}\n  .vp__now{flex-direction:column;align-items:flex-start;gap:8px}\n}\n@media (prefers-reduced-motion:reduce){.vp__eq i,.vp__live::before,.vp__track{animation:none}.vp__track{flex-wrap:wrap;width:auto;justify-content:center}.vp__track [aria-hidden]{display:none}}\n</style>\n'
 
 def page(L):
@@ -66,7 +67,7 @@ def page(L):
            loc='ja_JP' if L == 'ja' else 'en_US', ld=json.dumps(ld, ensure_ascii=False),
            skip='本文へ' if L == 'ja' else 'Skip to content'))
     # ---------- nav ----------
-    navlinks = ''.join('<a href="%s">%s</a>' % ((i + '/') if i in ('profile', 'voice') else '#' + i, n) for i, n in t['nav'])
+    navlinks = ''.join('<a href="%s">%s</a>' % ((i + '/') if i in PAGE_SECTION else '#' + i, n) for i, n in t['nav'])
     o.append('''<header class="nav" id="nav">
   <a class="nav__logo" href="#top" aria-label="RIO UMEZAWA"><img src="%(lg)s" alt="RIO UMEZAWA" width="800" height="84"><span class="tag">%(tag)s</span></a>
   <nav class="nav__links" aria-label="%(menu)s">%(links)s</nav>
@@ -156,17 +157,20 @@ def page(L):
     o[i_faces - 1:] = _w + _f + _n
 
     # ---------- profile (a page of its own: profile/) ----------
-    i_prof = len(o)
-    o.append('<section class="sec sec--l wrap" id="profile" aria-labelledby="profile-h">' + head('profile', t['profile_h'], t['profile_sub']))
-    o.append('<div class="sec__body"><div class="prof"><img class="prof__img" src="%s" alt="RIO UMEZAWA" loading="lazy" %s><p class="prof__lead">%s</p></div><div class="prof__text">' % (img('portrait-bw1'), wh('portrait-bw1'), e(t['profile_lead'])))
-    for p in PROFILE_CARDS:      # plain text sections, no cards (Revision 19)
-        h, sub, body = p[L]
-        o.append('<section class="prof__sec"><h2>%s</h2>%s</section>' % (e(h), paras(body)))
-    o.append('</div></div></section>')
-
-    _p = ''.join(o[i_prof:]); del o[i_prof:]
-    PAGE_SECTION['profile'][L] = (_p.replace(head('profile', t['profile_h'], t['profile_sub']), '<div class="series__head wrap"><h1 id="profile-h">%s</h1><p class="series__count">%s</p></div>' % (t['profile_h'], e(t['profile_sub'])))
-                          .replace('="%sassets/' % A, '="../%sassets/' % A))
+    # new portrait beside the text, the biography on the full width, artworks behind "Path as an artist" at 40 percent (Revision 24)
+    _c = [p[L] for p in PROFILE_CARDS]      # biography, path as an artist, path in voice work
+    _bgk = [series.ALL[s][i]['thumb'] for s, i in (('acrylics', 0), ('miniature', 0), ('abstract', 0), ('wooden-board', 0), ('grid', 0), ('acrylics', 5), ('etching-lithograph', 0), ('miniature', 3))]
+    _p = '<section class="pf" id="profile" aria-labelledby="profile-h">\n' + PROFILE_CSS + '''<div class="series__head wrap"><h1 id="profile-h">%(h)s</h1><p class="series__count">%(sub)s</p></div>
+<div class="wrap pf__top">
+  <figure class="pf__photo"><img src="%(im)s" alt="RIO UMEZAWA" %(wh)s></figure>
+  <div class="pf__body"><p class="pf__lead">%(lead)s</p><section class="pf__sec"><h2>%(h0)s</h2>%(b0)s</section></div>
+</div>
+<div class="pf__art"><div class="pf__bg" aria-hidden="true">%(bg)s</div><section class="pf__sec pf__panel"><h2>%(h1)s</h2>%(b1)s</section></div>
+<div class="wrap"><section class="pf__sec pf__voice"><h2>%(h2)s</h2><div class="pf__cols">%(b2)s</div></section></div>
+</section>''' % dict(h=t['profile_h'], sub=e(t['profile_sub']), im=img('portrait-profile'), wh='width="800" height="1200"', lead=e(t['profile_lead']),
+                 h0=e(_c[0][0]), b0=paras(_c[0][2]), h1=e(_c[1][0]), b1=paras(_c[1][2]), h2=e(_c[2][0]), b2=paras(_c[2][2]),
+                 bg=''.join('<img src="%s" alt="" loading="lazy" width="600" height="600">' % img(k) for k in _bgk))
+    PAGE_SECTION['profile'][L] = _p.replace('="%sassets/' % A, '="../%sassets/' % A)
 
     # ---------- exhibition ----------
     o.append('<section class="sec sec--r wrap" id="exhibition" aria-labelledby="exhibition-h">' + head('exhibition', t['ex_h'], t['ex_sub']))
@@ -179,16 +183,20 @@ def page(L):
   <div class="glass card__panel"><h3>%(h)s</h3><span class="go">%(n)d <i>›</i></span></div>
   <div class="card__detail" hidden data-img="%(im)s" data-fit="cover"><p class="meta">Exhibition</p><h3>%(h)s</h3>%(body)s<p class="ex__more" style="position:sticky;bottom:-30px;background:#fff;margin:0;padding:10px 0 30px"><a class="btn btn--solid" href="exhibition/%(id)s/">%(more)s ›</a></p></div>
 </article>''' % dict(id=x['id'], im=img(x['img']), wh=wh(x['img']), h=e(x[L]), n=n, body=lis('\n'.join(rows[:4])), more=t['ex_more']))
-    o.append('</div>')
-    o.append('<h3 class="subh" id="products">%s <span>%s</span></h3><div class="grid grid--prod">' % (t['prod_h'], e(t['prod_sub'])))
+    o.append('</div></div></section>')
+
+    # ---------- products (a page of its own: products/) ----------
+    _pr = ['<section class="wrap" id="products" aria-labelledby="products-h"><div class="series__head"><h1 id="products-h">%s</h1><p class="series__count">%s</p></div>'
+           '<div class="grid grid--prod" style="grid-template-columns:repeat(auto-fill,minmax(min(190px,44%%),1fr));gap:18px 14px;max-width:1040px;margin:clamp(22px,3.4vw,38px) auto 0">' % (t['prod_h'], e(t['prod_sub']))]
     for (f, nj, ne, yj, ye, dj, de) in PRODUCTS:
         nm, yr, ds = (nj, yj, dj) if L == 'ja' else (ne, ye, de)
-        o.append('''<article class="card card--tile" data-card data-group="prod" data-layout="media" tabindex="0" role="button" aria-haspopup="dialog">
+        _pr.append('''<article class="card card--tile" data-card data-group="prod" data-layout="media" tabindex="0" role="button" aria-haspopup="dialog">
   <div class="tile__img"><img src="%(im)s" alt="%(nm)s" loading="lazy" width="500" height="500"></div>
-  <h3>%(nm)s</h3>
+  <h3 style="font-size:13px">%(nm)s</h3>
   <div class="card__detail" hidden data-img="%(im)s" data-fit="contain"><p class="meta">Products ・ %(yr)s</p><h3>%(nm)s</h3><p>%(ds)s</p></div>
 </article>''' % dict(im=img(f), nm=e(nm), yr=yr, ds=e(ds)))
-    o.append('</div></div></section>')
+    _pr.append('</div></section>')
+    PAGE_SECTION['products'][L] = ''.join(_pr).replace('="%sassets/' % A, '="../%sassets/' % A)
 
     # ---------- voice (a page of its own: voice/) ----------
     i_voice = len(o)
@@ -229,9 +237,9 @@ def page(L):
     PAGE_SECTION['voice'][L] = (_v.replace('<h2 id="voice-h">', '<h1 id="voice-h">', 1).replace('</h2>', '</h1>', 1)
                                 .replace('="%sassets/' % A, '="../%sassets/' % A))
 
-    # ---------- therapy ----------
+    # ---------- therapy (a page of its own: therapy/) ----------
     menu = ''.join('<li><span>%s</span><b>%s</b></li>' % (e(a), e(b)) for a, b in t['th_menu'])
-    o.append('''<section class="sec sec--l wrap" id="therapy" aria-labelledby="therapy-h">%(head)s
+    _th = ('''<section class="sec sec--l wrap" id="therapy" aria-labelledby="therapy-h" style="padding-top:0">%(head)s
 <div class="sec__body th">
   <div class="th__text">
     <div><h3>%(wh)s</h3><p>%(w)s</p></div>
@@ -254,6 +262,8 @@ def page(L):
            cert=''.join('<li>%s</li>' % e(c) for c in t['th_cert']), sh=t['th_sched_h'], s=e(t['th_sched']), mh=t['th_menu_h'], menu=menu,
            note=e(t['th_note']), ah=t['th_access_h'], acc='<br>'.join(e(a) for a in t['th_access']), cta=t['th_cta'], map=t['th_map'],
            q='%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E4%B8%89%E8%BB%92%E8%8C%B6%E5%B1%8B2-34-1'))
+    PAGE_SECTION['therapy'][L] = (_th.replace(head('therapy', t['th_h'], t['th_sub']), '<div class="series__head" style="margin-bottom:clamp(20px,3vw,34px)"><h1 id="therapy-h">%s</h1><p class="series__count">%s</p></div>' % (t['th_h'], e(t['th_sub'])))
+                                  .replace('href="#contact"', 'href="../#contact"').replace('="%sassets/' % A, '="../%sassets/' % A))
 
     # ---------- contact ----------
     sns = ''.join('<a class="btn btn--line" href="%s" target="_blank" rel="noopener">%s ↗</a>' % (u, n) for n, u in SNS)
