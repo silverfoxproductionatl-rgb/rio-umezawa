@@ -314,7 +314,7 @@ def page(L):
     <a href="#top" class="foot__logo"><img src="%(lw)s" alt="RIO UMEZAWA" width="800" height="84" loading="lazy"></a>
     <nav aria-label="footer">%(links)s<a href="#contact">%(contact)s</a></nav>
     <p class="foot__sample">%(sample)s <a href="%(old)s/" target="_blank" rel="noopener">art-rio.net ↗</a></p>
-    <div class="foot__bottom"><p>© 2021 Rio Umezawa</p><p class="credit">Website designed by <a href="%(cu)s" target="_blank" rel="noopener"><strong>Silver Fox Production ATL, Inc.</strong></a></p></div>
+    <div class="foot__bottom"><p>© <span id="yr">2026</span> Rio Umezawa<script>document.getElementById("yr").textContent=Math.max(2026,new Date().getFullYear())</script></p><p class="credit">Website designed by <a href="%(cu)s" target="_blank" rel="noopener"><strong>Silver Fox Production ATL, Inc.</strong></a></p></div>
   </div>
 </footer>
 ''' % dict(h=t['c_h'], sub=e(t['c_sub']), p=e(t['c_p']), old=OLD, btn=t['c_btn'], note=e(t['c_note']), sns=sns, lw=img('logo-w', 'png'),
