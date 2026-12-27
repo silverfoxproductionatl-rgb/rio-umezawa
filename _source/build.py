@@ -337,3 +337,10 @@ series.build_series(ROOT, BASE_URL, ver)
 series.build_pages(ROOT, BASE_URL, ver, PAGE_SECTION)
 series.build_ex(ROOT, BASE_URL, ver)
 print('built')
+
+# Revision 32: the Acrylics page (where the Art Works menu button leads) shows a cover of all works spelling ART WORKS when the visitor pressed that button
+for _f in ('works/acrylics/index.html', 'en/works/acrylics/index.html'):
+    _p = os.path.join(ROOT, _f); _s = open(_p, encoding='utf-8').read()
+    _j = "<script>try{if(sessionStorage.getItem('awCover')){sessionStorage.removeItem('awCover');var h=document.documentElement;h.classList.remove('cover-done');h.setAttribute('data-cover','aw')}}catch(e){}</script>\n</head>"
+    assert _s.count('</head>') == 1
+    open(_p, 'w', encoding='utf-8').write(_s.replace('</head>', _j))

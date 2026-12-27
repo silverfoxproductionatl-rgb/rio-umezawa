@@ -223,7 +223,14 @@
   var root = document.documentElement;
   function coverDone() { root.classList.add('cover-done'); }
   var grids = Array.prototype.slice.call(document.querySelectorAll('.grid--works[role=tabpanel]'));
-  if (grids.length !== 6 || !('PointerEvent' in window)) { coverDone(); return; }
+  var AW = false;   /* Art Works cover (Revision 32): set by the inline script of works/acrylics/ when the visitor came through the Art Works menu button */
+  try { AW = root.getAttribute('data-cover') === 'aw'; } catch (e) {}
+  /* remember a press on the Art Works menu button, on every page */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a[href$="works/acrylics/"]') : null;
+    if (a && a.closest('.nav,.drawer,.foot,header,footer,nav')) { try { sessionStorage.setItem('awCover', '1'); } catch (e) {} }
+  }, true);
+  if (grids.length !== 6 || !('PointerEvent' in window)) { if (AW) antsCover(true); else coverDone(); return; }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ja = root.lang === 'ja';
 
@@ -348,8 +355,9 @@
   else { visible = true; run(); }
 
   /* ---------- opening cover: every work crawls in from the edges of the screen, like ants gathering, and together they spell RIO ---------- */
+  function antsCover(aw) {
   try {
-    if (reduce) { coverDone(); return; }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { coverDone(); return; }
     var N = 175, SC = 16, ST = 48;      /* cover sprite: 175 works, 16 columns, 48 px tiles (assets/img/cover-sprite.txt, WebP as base64 text) */
     var c = document.createElement('div'); c.className = 'cover cover--ants'; c.setAttribute('aria-hidden', 'true');
     var cv = document.createElement('canvas'); cv.className = 'cover__cv'; c.appendChild(cv);
@@ -369,6 +377,7 @@
 
     /* the cells of the letters R I O: side by side on a wide screen, stacked on a tall one, with at least N cells so that every work has a place */
     var letters = function (W, H) {
+      if (aw) return words(W, H);
       var vert = W < H * .8, bw = Math.round(vert ? W * .66 : Math.min(W * .88, 1000)), bh = Math.round(vert ? H * .66 : Math.min(H * .54, bw * .5));
       var o = document.createElement('canvas'); o.width = bw; o.height = bh;
       var g = o.getContext('2d'), F = '"Arial Black","Helvetica Neue",Helvetica,Arial,sans-serif', L = ['R', 'I', 'O'];
@@ -394,6 +403,35 @@
           if (on(mx, my) + on(mx - k, my - k) + on(mx + k, my - k) + on(mx - k, my + k) + on(mx + k, my + k) >= 3) cells.push([mx, my]);
         }
         if (cells.length >= N) break;
+      }
+      var ox = (W - bw) / 2, oy = (H - bh) / 2 - H * .035;
+      return { s: cs, cells: cells.map(function (p) { return [p[0] + ox, p[1] + oy]; }) };
+    };
+
+    /* Art Works cover: the works spell ART WORKS, on one line on a wide screen and on two lines on a tall one; works repeat so that the letters stay readable */
+    var words = function (W, H) {
+      var vert = W < H * 1.05, LN = vert ? ['ART', 'WORKS'] : ['ART WORKS'], NEED = vert ? 300 : 380;
+      var bw = Math.round(vert ? W * .9 : Math.min(W * .92, 1500)), bh = Math.round(vert ? Math.min(H * .5, bw * .78) : Math.min(H * .5, bw * .2));
+      var o = document.createElement('canvas'); o.width = bw; o.height = bh;
+      var g = o.getContext('2d'), F = '"Arial Black","Helvetica Neue",Helvetica,Arial,sans-serif';
+      g.font = '900 100px ' + F;
+      var cap = (g.measureText('R').actualBoundingBoxAscent || 71.6) / 100, sp = .06;
+      var lw = function (tx) { var w = 0; for (var i = 0; i < tx.length; i++) w += (tx[i] === ' ' ? .32 : g.measureText(tx[i]).width / 100 + sp); return w - sp; };
+      var LW = LN.map(lw), slot = bh / LN.length, em = Math.min.apply(null, LW.map(function (w) { return bw / w; }).concat([slot * .86 / cap]));
+      g.font = '900 ' + em + 'px ' + F; g.fillStyle = '#000'; g.textBaseline = 'alphabetic';
+      LN.forEach(function (tx, li) {
+        var x = (bw - LW[li] * em) / 2, y = slot * li + (slot + cap * em) / 2;
+        for (var i = 0; i < tx.length; i++) { if (tx[i] === ' ') { x += .32 * em; continue; } g.fillText(tx[i], x, y); x += g.measureText(tx[i]).width + sp * em; }
+      });
+      var d = g.getImageData(0, 0, bw, bh).data, cells = [], cs = 0;
+      var on = function (px, py) { px = Math.round(px); py = Math.round(py); return px >= 0 && py >= 0 && px < bw && py < bh && d[(py * bw + px) * 4 + 3] > 127 ? 1 : 0; };
+      for (var cols = 20; cols <= 220; cols++) {
+        cs = bw / cols; cells = [];
+        for (var r = 0; r * cs < bh; r++) for (var q = 0; q < cols; q++) {
+          var mx = (q + .5) * cs, my = (r + .5) * cs, k = cs * .27;
+          if (on(mx, my) + on(mx - k, my - k) + on(mx + k, my - k) + on(mx - k, my + k) + on(mx + k, my + k) >= 3) cells.push([mx, my]);
+        }
+        if (cells.length >= NEED) break;
       }
       var ox = (W - bw) / 2, oy = (H - bh) / 2 - H * .035;
       return { s: cs, cells: cells.map(function (p) { return [p[0] + ox, p[1] + oy]; }) };
@@ -439,6 +477,8 @@
     fetch(js.src.replace(/app\.js.*$/, 'img/cover-sprite.txt?v=1')).then(function (r) { if (!r.ok) throw 0; return r.text(); })
       .then(function (b) { im.src = 'data:image/webp;base64,' + b.replace(/\s+/g, ''); }).catch(finish);
   } catch (e) { coverDone(); }
+  }
+  antsCover(false);
 })();
 /* About Art / About Voice cards: the two cards meet at a center spine that stands out toward the viewer (set in CSS). With the pointer or a sideways swipe a card comes further forward and swings left and right around the spine; it springs back on release. */
 (function () {
