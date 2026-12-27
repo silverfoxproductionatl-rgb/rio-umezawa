@@ -207,22 +207,22 @@ def page(L):
     # ---------- therapy ----------
     menu = ''.join('<li><span>%s</span><b>%s</b></li>' % (e(a), e(b)) for a, b in t['th_menu'])
     o.append('''<section class="sec sec--l wrap" id="therapy" aria-labelledby="therapy-h">%(head)s
-<div class="sec__body therapy">
-  <div class="therapy__text">
-    <h3>%(wh)s</h3><p>%(w)s</p>
-    <h3>%(hh)s</h3><p>%(h)s</p>
-    <article class="card card--line" data-card data-group="therapist" data-layout="text" tabindex="0" role="button" aria-haspopup="dialog">
-      <h3>%(who)s</h3><span class="go">%(read)s <i>›</i></span>
-      <div class="card__detail" hidden><p class="meta">Art Therapy</p><h3>%(who)s</h3>%(tb)s<ul>%(cert)s</ul></div>
-    </article>
+<div class="sec__body th">
+  <div class="th__text">
+    <div><h3>%(wh)s</h3><p>%(w)s</p></div>
+    <div><h3>%(hh)s</h3><p>%(h)s</p></div>
   </div>
-  <aside class="therapy__info card--raised">
-    <h3>%(sh)s</h3><p>%(s)s</p>
-    <h3>%(mh)s</h3><ul class="price">%(menu)s</ul>
-    <p class="small">%(note)s</p>
-    <h3>%(ah)s</h3><p>%(acc)s</p>
-    <p class="btns"><a class="btn btn--solid" href="#contact">%(cta)s</a><a class="btn btn--line" href="https://maps.google.com/maps?q=%(q)s" target="_blank" rel="noopener">%(map)s ↗</a></p>
-  </aside>
+  <article class="card card--line th__who" data-card data-group="therapist" data-layout="text" tabindex="0" role="button" aria-haspopup="dialog">
+    <h3>%(who)s</h3><span class="go">%(read)s <i>›</i></span>
+    <div class="card__detail" hidden><p class="meta">Art Therapy</p><h3>%(who)s</h3>%(tb)s<ul>%(cert)s</ul></div>
+  </article>
+  <div class="th__boxes">
+    <div class="th__box"><h3>%(sh)s</h3><p>%(s)s</p></div>
+    <div class="th__box"><h3>%(mh)s</h3><ul class="price">%(menu)s</ul></div>
+    <div class="th__box"><h3>%(ah)s</h3><p>%(acc)s</p></div>
+  </div>
+  <p class="small th__note">%(note)s</p>
+  <p class="btns th__btns"><a class="btn btn--solid" href="#contact">%(cta)s</a><a class="btn btn--line" href="https://maps.google.com/maps?q=%(q)s" target="_blank" rel="noopener">%(map)s ↗</a></p>
 </div></section>
 ''' % dict(head=head('therapy', t['th_h'], t['th_sub']), wh=e(t['th_what_h']), w=e(t['th_what']), hh=e(t['th_how_h']), h=e(t['th_how']),
            who=e(t['th_who']), read=t['read'], tb=paras(THERAPIST_JA if L == 'ja' else THERAPIST_EN),
