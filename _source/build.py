@@ -170,11 +170,13 @@ def page(L):
     o.append('<section class="sec sec--r wrap" id="exhibition" aria-labelledby="exhibition-h">' + head('exhibition', t['ex_h'], t['ex_sub']))
     o.append('<div class="sec__body"><div class="grid grid--4">')
     for x in EX:
-        items = x[L + '_items']; n = len(items.strip().split('\n'))
-        o.append('''<a class="card card--photo" href="exhibition/%(id)s/">
+        items = x[L + '_items']; rows = items.strip().split('\n'); n = len(rows)
+        # the card floats up with the four most recent entries; "continue reading" opens the page of that type (Revision 22)
+        o.append('''<article class="card card--photo" data-card data-group="ex" data-layout="media" tabindex="0" role="button" aria-haspopup="dialog">
   <img src="%(im)s" alt="%(h)s" loading="lazy" %(wh)s>
   <div class="glass card__panel"><h3>%(h)s</h3><span class="go">%(n)d <i>›</i></span></div>
-</a>''' % dict(id=x['id'], im=img(x['img']), wh=wh(x['img']), h=e(x[L]), n=n))      # each card opens its own page (Revision 20)
+  <div class="card__detail" hidden data-img="%(im)s" data-fit="cover"><p class="meta">Exhibition</p><h3>%(h)s</h3>%(body)s<p class="ex__more" style="position:sticky;bottom:-30px;background:#fff;margin:0;padding:10px 0 30px"><a class="btn btn--solid" href="exhibition/%(id)s/">%(more)s ›</a></p></div>
+</article>''' % dict(id=x['id'], im=img(x['img']), wh=wh(x['img']), h=e(x[L]), n=n, body=lis('\n'.join(rows[:4])), more=t['ex_more']))
     o.append('</div>')
     o.append('<h3 class="subh" id="products">%s <span>%s</span></h3><div class="grid grid--prod">' % (t['prod_h'], e(t['prod_sub'])))
     for (f, nj, ne, yj, ye, dj, de) in PRODUCTS:
