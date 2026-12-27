@@ -141,7 +141,9 @@ def page(L):
     for p in NEWSALL[:3]:
         o.append(news_card(p))
     o.append('</div></section>')
-    PAGE_SECTION['news'][L] = ('<section class="wrap" id="news" aria-labelledby="news-h">' + NEWS_CSS
+    # News page: one wide card per row (Revision 31)
+    NEWS_PAGE_CSS = '<style>#news .grid--news{grid-template-columns:minmax(0,1fr);max-width:880px;gap:10px}#news .card--row{grid-template-columns:76px minmax(0,1fr);gap:18px;padding:10px 18px 10px 10px;height:98px}#news .card--row>img{width:76px;height:76px}#news .card--row time{display:block;font-size:12px;margin-bottom:2px}#news .card--row h3{font-size:15px;line-height:1.45}@media (max-width:600px){#news .card--row{grid-template-columns:60px minmax(0,1fr);gap:12px;padding:8px 12px 8px 8px;height:80px}#news .card--row>img{width:60px;height:60px}#news .card--row h3{font-size:13.5px}}</style>'
+    PAGE_SECTION['news'][L] = ('<section class="wrap" id="news" aria-labelledby="news-h">' + NEWS_CSS + NEWS_PAGE_CSS
         + '<div class="series__head"><h1 id="news-h">%s</h1><p class="series__count">%s</p><p class="small" style="margin-top:6px">%s</p></div>' % (t['news_h'], e(t['news_page_sub']), e(t['news_tap']))
         + '<div class="grid grid--news" style="margin-top:clamp(22px,3.4vw,38px)">' + ''.join(news_card(p, '../') for p in NEWSALL) + '</div></section>'
         + "<script>(function(){function go(){var c=document.getElementById(location.hash.slice(1));if(c&&c.hasAttribute('data-card')){c.scrollIntoView({block:'center'});setTimeout(function(){c.click()},400)}}window.addEventListener('hashchange',go);if(location.hash.length>1){if(document.readyState==='complete')go();else window.addEventListener('load',go)}})();</script>")
