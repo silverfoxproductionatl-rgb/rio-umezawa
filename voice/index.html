@@ -39,9 +39,68 @@
   <nav aria-label="メニュー"><a href="../#works">Art Works</a><a href="../profile/">Profile</a><a href="./" aria-current="page">Voice</a><a href="../#exhibition">Exhibition</a><a href="../#therapy">Art Therapy</a><a href="../#news">News</a><a href="../#contact">Contact</a></nav>
 </div>
 <main id="main" class="series">
-<section class="voice" id="voice" aria-labelledby="voice-h">
-  <div class="wrap voice__in">
-    <div class="voice__head"><h1 id="voice-h">Voice</h1><p class="s">ラジオDJ・ナレーター・司会</p><p>1998年、ラジオDJとしてデビュー。FM大阪、FM802、ZIP-FM、東京FM系列全国ネットなどで15年以上にわたりレギュラー番組を担当。現在も東京でラジオ、イベントMC、ナレーションの仕事を続けている。</p></div>
+<section class="voice vp" id="voice" aria-labelledby="voice-h">
+<style>
+.vp{padding:clamp(40px,6vw,80px) 0 clamp(56px,8vw,104px)}
+.vp__hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.vp__kick{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.22em;color:#a1a1a6}
+.vp__eq{display:inline-flex;align-items:flex-end;gap:3px;height:18px}
+.vp__eq i{width:3px;height:100%;background:#f5f5f7;border-radius:2px;transform-origin:bottom;animation:vpeq 1.1s ease-in-out infinite}
+.vp__eq i:nth-child(2){animation-delay:-.35s}.vp__eq i:nth-child(3){animation-delay:-.7s}.vp__eq i:nth-child(4){animation-delay:-.2s}.vp__eq i:nth-child(5){animation-delay:-.55s}
+@keyframes vpeq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.vp h1{font-size:clamp(64px,11vw,148px);font-weight:600;letter-spacing:-.04em;line-height:.95;margin:10px 0 0}
+.vp__hero .s{font-size:clamp(16px,1.8vw,21px);color:#a1a1a6;margin-top:14px}
+.vp__lead{font-size:15.5px;line-height:1.9;color:#d2d2d7;margin-top:16px;max-width:34em}
+.vp__now{display:flex;align-items:center;gap:14px;margin-top:26px;padding:14px 18px;border:1px solid #3a3a3c;border-radius:var(--r);max-width:34em}
+.vp__live{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.18em;white-space:nowrap}
+.vp__live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:vplive 1.6s ease-in-out infinite}
+@keyframes vplive{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,255,255,.55)}60%{opacity:.5;box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+.vp__now span:last-child{font-size:13.5px;line-height:1.6;color:#d2d2d7}.vp__now b{color:#fff;font-weight:600}.vp__now small{display:block;font-size:12px;color:#a1a1a6}
+.vp__photo{border-radius:calc(var(--r) + 6px);overflow:hidden;aspect-ratio:5/4;background:#1d1d1f}
+.vp__photo img{width:100%;height:100%;object-fit:cover;object-position:35% 30%;filter:grayscale(1) contrast(1.05)}
+.vp__quote{margin:clamp(48px,7vw,96px) auto 0;max-width:900px;text-align:center}
+.vp__quote p{font-size:clamp(22px,3.3vw,40px);font-weight:600;line-height:1.5;letter-spacing:-.01em}
+.vp__quote cite{display:block;margin-top:16px;font-style:normal;font-size:13.5px;color:#a1a1a6}
+.vp__steps{list-style:none;padding:0;margin:clamp(40px,6vw,72px) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid #3a3a3c}
+.vp__steps li{position:relative;padding:22px 18px 0 0}
+.vp__steps li::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:#f5f5f7}
+.vp__steps b{display:block;font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:-.01em}
+.vp__steps span{display:block;margin-top:8px;font-size:13px;line-height:1.75;color:#a1a1a6}
+.vp__sec{margin-top:clamp(56px,8vw,104px);text-align:center}
+.vp__sec h2{font-size:clamp(28px,3.6vw,44px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.vp__sec .s{font-size:14px;color:#a1a1a6;margin-top:8px}
+.vp__marq{margin-top:26px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.vp__track{display:flex;width:max-content;animation:vpmarq 70s linear infinite}
+.vp__track--rev{animation-direction:reverse;animation-duration:95s}
+.vp__track span{flex:none;padding:8px 0;font-size:clamp(20px,2.6vw,34px);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.vp__track span::after{content:"/";margin:0 .7em;color:#48484a;font-weight:300}
+.vp__track--rev span{color:#8e8e93;font-weight:500}
+@keyframes vpmarq{to{transform:translateX(-50%)}}
+.vp .grid--voice{margin-top:26px;text-align:left}
+@media (max-width:860px){
+  .vp__hero{grid-template-columns:1fr}.vp__photo{order:-1;aspect-ratio:16/10}
+  .vp__steps{grid-template-columns:1fr;border-top:0;border-left:1px solid #3a3a3c;margin-left:4px}
+  .vp__steps li{padding:0 0 22px 20px}.vp__steps li::before{left:-4px;top:8px}
+  .vp__now{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.vp__eq i,.vp__live::before,.vp__track{animation:none}.vp__track{flex-wrap:wrap;width:auto;justify-content:center}.vp__track [aria-hidden]{display:none}}
+</style>
+<div class="wrap">
+  <div class="vp__hero">
+    <div class="vp__copy">
+      <p class="vp__kick"><span class="vp__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>DJ RIO</p>
+      <h1 id="voice-h">Voice</h1>
+      <p class="s">ラジオDJ・ナレーター・司会</p>
+      <p class="vp__lead">1998年、ラジオDJとしてデビュー。FM大阪、FM802、ZIP-FM、東京FM系列全国ネットなどで15年以上にわたりレギュラー番組を担当。現在も東京でラジオ、イベントMC、ナレーションの仕事を続けている。</p>
+      <p class="vp__now"><span class="vp__live">ON AIR</span><span><b>Inter FM</b> 「はなさく生命presents Bloom Your Life」<small>梅宮アンナ＋梅澤リオ</small></span></p>
+    </div>
+    <div class="vp__photo"><img src="../assets/img/portrait-voice.webp" alt="DJ RIO" width="1000" height="600"></div>
+  </div>
+  <blockquote class="vp__quote"><p>「歌は全然イケてないけど、歌と歌の間のMCが最高におもろいし、声がいい！」</p><cite>1998年、コミュニティーラジオ「YES-fm」のプロデューサー</cite></blockquote>
+  <ol class="vp__steps"><li><b>1998</b><span>バンドで歌っていたところをスカウトされ、ラジオDJとしてデビュー。</span></li><li><b>1999〜2000</b><span>大阪のFM802で番組アシスタントを経験後、FM大阪でレギュラー番組。名古屋のZIP-FMのオーディションで優勝。</span></li><li><b>15年以上</b><span>FM大阪、FM802、ZIP-FM、東京FM系列全国ネットなどでレギュラー番組を担当。テレビ出演、イベントMC、ナレーションへ。</span></li><li><b>2014</b><span>画家としての活動に専念するため上京。</span></li><li><b>現在</b><span>東京でラジオDJ、イベントMC、ナレーションの仕事を続けている。</span></li></ol>
+</div>
+<div class="vp__sec"><h2>Interviews</h2><p class="s">番組内でインタビューした国内外のミュージシャン</p><div class="vp__marq"><div class="vp__track"><span>マライア・キャリー</span><span>エルヴィス・コステロ</span><span>ダイアナ・クラール</span><span>トゥーツ・シールマンス</span><span>ジェイソン・ムラーズ</span><span>ジェイミー・カラム</span><span>ジョン・レジェンド</span><span>カサビアン</span><span>フーバスタンク</span><span>SUM41</span><span>ドノヴァン・フランケンレイター</span><span>ブルーイ・モーニック(インコグニート)</span><span>ジョヴァンニ・アレヴィ</span><span>ダフィー</span><span>ブライアン(バックストリートボーイズ)</span><span>エイメリー</span><span>シェネル</span><span>ジェシーハリス</span><span>ジョヴァンカ</span><span>ウーターへメル</span><span>ロジャージョセフマニングJr</span><span aria-hidden="true">マライア・キャリー</span><span aria-hidden="true">エルヴィス・コステロ</span><span aria-hidden="true">ダイアナ・クラール</span><span aria-hidden="true">トゥーツ・シールマンス</span><span aria-hidden="true">ジェイソン・ムラーズ</span><span aria-hidden="true">ジェイミー・カラム</span><span aria-hidden="true">ジョン・レジェンド</span><span aria-hidden="true">カサビアン</span><span aria-hidden="true">フーバスタンク</span><span aria-hidden="true">SUM41</span><span aria-hidden="true">ドノヴァン・フランケンレイター</span><span aria-hidden="true">ブルーイ・モーニック(インコグニート)</span><span aria-hidden="true">ジョヴァンニ・アレヴィ</span><span aria-hidden="true">ダフィー</span><span aria-hidden="true">ブライアン(バックストリートボーイズ)</span><span aria-hidden="true">エイメリー</span><span aria-hidden="true">シェネル</span><span aria-hidden="true">ジェシーハリス</span><span aria-hidden="true">ジョヴァンカ</span><span aria-hidden="true">ウーターへメル</span><span aria-hidden="true">ロジャージョセフマニングJr</span></div></div><div class="vp__marq"><div class="vp__track vp__track--rev"><span>桑田佳祐</span><span>原由子</span><span>松任谷由実</span><span>Mr.Children</span><span>佐野元春</span><span>長渕剛</span><span>矢沢永吉</span><span>山下達郎</span><span>竹内まりや</span><span>甲本ヒロト</span><span>奥田民生</span><span>福山雅治</span><span>東方神起</span><span>EXILE</span><span>三代目J SOUL BROTHERS from EXILE TRIBE</span><span>GENERATIONS from EXILE TRIBE</span><span>テミン(SHINee)</span><span>B’z</span><span>GLAY</span><span>KinKi Kids</span><span>LiSA</span><span>MISIA</span><span>Perfume</span><span>ゆず</span><span>THE BOOM</span><span>スガシカオ</span><span>スキマスイッチ</span><span>秦基博</span><span>山崎まさよし</span><span>斉藤和義</span><span>チバユウスケ</span><span>小林武史</span><span aria-hidden="true">桑田佳祐</span><span aria-hidden="true">原由子</span><span aria-hidden="true">松任谷由実</span><span aria-hidden="true">Mr.Children</span><span aria-hidden="true">佐野元春</span><span aria-hidden="true">長渕剛</span><span aria-hidden="true">矢沢永吉</span><span aria-hidden="true">山下達郎</span><span aria-hidden="true">竹内まりや</span><span aria-hidden="true">甲本ヒロト</span><span aria-hidden="true">奥田民生</span><span aria-hidden="true">福山雅治</span><span aria-hidden="true">東方神起</span><span aria-hidden="true">EXILE</span><span aria-hidden="true">三代目J SOUL BROTHERS from EXILE TRIBE</span><span aria-hidden="true">GENERATIONS from EXILE TRIBE</span><span aria-hidden="true">テミン(SHINee)</span><span aria-hidden="true">B’z</span><span aria-hidden="true">GLAY</span><span aria-hidden="true">KinKi Kids</span><span aria-hidden="true">LiSA</span><span aria-hidden="true">MISIA</span><span aria-hidden="true">Perfume</span><span aria-hidden="true">ゆず</span><span aria-hidden="true">THE BOOM</span><span aria-hidden="true">スガシカオ</span><span aria-hidden="true">スキマスイッチ</span><span aria-hidden="true">秦基博</span><span aria-hidden="true">山崎まさよし</span><span aria-hidden="true">斉藤和義</span><span aria-hidden="true">チバユウスケ</span><span aria-hidden="true">小林武史</span></div></div></div>
+<div class="wrap vp__sec"><h2>Career</h2><p class="s">項目をタップすると詳しい経歴が開きます</p>
     <div class="grid grid--voice"><article class="card card--dark" data-card data-group="voice" data-layout="text" tabindex="0" role="button" aria-haspopup="dialog">
   <h3>現在のレギュラー番組</h3><p>Inter FM</p><span class="go"><i>›</i></span>
   <div class="card__detail" hidden><p class="meta">Career</p><h3>現在のレギュラー番組</h3><h4>ラジオ</h4><ul><li>Inter FM「はなさく生命presents Bloom Your Life」梅宮アンナ＋梅澤リオ</li></ul></div>
