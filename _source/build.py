@@ -55,7 +55,6 @@ def page(L):
 <link rel="icon" href="%(A)sassets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="%(A)sassets/img/hero-poster.webp">
 <link rel="stylesheet" href="%(A)sassets/style.css?v=%(cv)s">
 <script type="application/ld+json">%(ld)s</script>
 </head>
@@ -149,9 +148,10 @@ def page(L):
                      l2='en' if L == 'ja' else 'ja', cn=cn, sz=t['size'], size=size, md=t['medium'], med=e(mj if L == 'ja' else me)))
         o.append('</div>')
     o.append('</div></section>')
-    # page order: Art Works (heading, series buttons, cube), the two About cards, News, hero
+    # page order: Art Works (heading, series buttons, cube), the two About cards, News. The hero is left out (Revision 17).
     _h, _f, _n, _w = o[i_faces - 1:i_faces], o[i_faces:i_news], o[i_news:i_works], o[i_works:]
-    o[i_faces - 1:] = _w + _f + _n + _h
+    _w[0] = _w[0].replace('<h2 id="works-h">', '<h1 id="works-h">', 1).replace('</h2>', '</h1>', 1)
+    o[i_faces - 1:] = _w + _f + _n
 
     # ---------- profile (a page of its own: profile/) ----------
     i_prof = len(o)
