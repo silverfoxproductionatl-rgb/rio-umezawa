@@ -347,36 +347,17 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && auto) run(); }).observe(wrap);
   else { visible = true; run(); }
 
-  /* ---------- opening cover: a copy of the cube tumbling irregularly ---------- */
+  /* ---------- opening cover: every work crawls in from the edges of the screen, like ants gathering, and together they spell RIO ---------- */
   try {
     if (reduce) { coverDone(); return; }
-    var c = document.createElement('div'); c.className = 'cover'; c.setAttribute('aria-hidden', 'true');
-    var cw = document.createElement('div'); cw.className = 'cube-wrap';
-    var cb = document.createElement('div'); cb.className = 'cube'; cw.appendChild(cb); c.appendChild(cw);
-    grids.forEach(function (g, i) {
-      var f = document.createElement('div'); f.className = 'grid grid--works cube__face'; f.setAttribute('data-f', i);
-      var h = '<div class="cube__name">' + g.querySelector('.cube__name').innerHTML + '</div>';
-      Array.prototype.forEach.call(g.querySelectorAll('.tile__img img'), function (im) {
-        h += '<div class="card--tile"><div class="tile__img"><img src="' + im.getAttribute('src') + '" alt="" draggable="false"></div></div>';
-      });
-      f.innerHTML = h; cb.appendChild(f);
-    });
+    var N = 175, SC = 16, ST = 48;      /* cover sprite: 175 works, 16 columns, 48 px tiles (assets/img/cover-sprite.txt, WebP as base64 text) */
+    var c = document.createElement('div'); c.className = 'cover cover--ants'; c.setAttribute('aria-hidden', 'true');
+    var cv = document.createElement('canvas'); cv.className = 'cover__cv'; c.appendChild(cv);
     var logo = document.querySelector('.foot__logo img');
     if (logo) { var li = document.createElement('img'); li.className = 'cover__logo'; li.src = logo.getAttribute('src'); li.alt = ''; c.appendChild(li); }
     var sk = document.createElement('button'); sk.className = 'cover__skip'; sk.type = 'button'; sk.tabIndex = -1; sk.textContent = 'SKIP'; c.appendChild(sk);
     document.body.appendChild(c);
-    var cm = mul(RX(-22), RY(32)), t0 = 0, last = 0, craf = 0, closed = false, timer = setTimeout(finish, 4000);
-    cb.style.transform = css(cm);
-    var spin = function (now) {
-      if (!t0) { t0 = last = now; }
-      var t = (now - t0) / 1000, k = Math.min(3, (now - last) / 16.7); last = now;
-      /* the speed around each axis keeps changing, so the tumble never repeats the same way */
-      var ay = (3.4 + 2.6 * Math.sin(t * 2.3 + .5)) * k, ax = (2.8 * Math.sin(t * 1.7) + 1.7 * Math.sin(t * 3.9 + 1.1)) * k, az = 1.5 * Math.sin(t * 1.2 + 2) * k;
-      cm = mul(mul(mul(RZ(az), RY(ay)), RX(ax)), cm);
-      cb.style.transform = css(cm);
-      craf = requestAnimationFrame(spin);
-    };
-    craf = requestAnimationFrame(spin);
+    var craf = 0, closed = false, timer = setTimeout(finish, 3500);
     var EV = ['click', 'keydown', 'wheel', 'touchmove'];
     function finish() {
       if (closed) return; closed = true; clearTimeout(timer);
@@ -385,6 +366,78 @@
       setTimeout(function () { cancelAnimationFrame(craf); if (c.parentNode) c.parentNode.removeChild(c); }, 950);
     }
     EV.forEach(function (ev) { window.addEventListener(ev, finish, { passive: true }); });
+
+    /* the cells of the letters R I O: side by side on a wide screen, stacked on a tall one, with at least N cells so that every work has a place */
+    var letters = function (W, H) {
+      var vert = W < H * .8, bw = Math.round(vert ? W * .66 : Math.min(W * .88, 1000)), bh = Math.round(vert ? H * .66 : Math.min(H * .54, bw * .5));
+      var o = document.createElement('canvas'); o.width = bw; o.height = bh;
+      var g = o.getContext('2d'), F = '"Arial Black","Helvetica Neue",Helvetica,Arial,sans-serif', L = ['R', 'I', 'O'];
+      g.font = '900 100px ' + F;
+      var ws = L.map(function (ch) { return g.measureText(ch).width / 100; }), cap = (g.measureText('R').actualBoundingBoxAscent || 71.6) / 100, gap = .07, em;
+      g.fillStyle = '#000'; g.textBaseline = 'alphabetic';
+      if (vert) {
+        var slot = bh / 3; em = Math.min(slot * .9 / cap, bw / Math.max.apply(null, ws));
+        g.font = '900 ' + em + 'px ' + F;
+        L.forEach(function (ch, i) { g.fillText(ch, (bw - ws[i] * em) / 2, slot * i + (slot + cap * em) / 2); });
+      } else {
+        var tw = ws[0] + ws[1] + ws[2] + gap * 2; em = Math.min(bw / tw, bh / cap);
+        g.font = '900 ' + em + 'px ' + F;
+        var x = (bw - tw * em) / 2;
+        L.forEach(function (ch, i) { g.fillText(ch, x, (bh + cap * em) / 2); x += (ws[i] + gap) * em; });
+      }
+      var d = g.getImageData(0, 0, bw, bh).data, cells = [], cs = 0;
+      var on = function (px, py) { px = Math.round(px); py = Math.round(py); return px >= 0 && py >= 0 && px < bw && py < bh && d[(py * bw + px) * 4 + 3] > 127 ? 1 : 0; };
+      for (var cols = 8; cols <= 140; cols++) {
+        cs = bw / cols; cells = [];
+        for (var r = 0; r * cs < bh; r++) for (var q = 0; q < cols; q++) {
+          var mx = (q + .5) * cs, my = (r + .5) * cs, k = cs * .27;
+          if (on(mx, my) + on(mx - k, my - k) + on(mx + k, my - k) + on(mx - k, my + k) + on(mx + k, my + k) >= 3) cells.push([mx, my]);
+        }
+        if (cells.length >= N) break;
+      }
+      var ox = (W - bw) / 2, oy = (H - bh) / 2 - H * .035;
+      return { s: cs, cells: cells.map(function (p) { return [p[0] + ox, p[1] + oy]; }) };
+    };
+
+    var swarm = function (img) {
+      if (closed) return;
+      var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      var g = cv.getContext('2d'), lay = letters(W, H), s = lay.s * .9, R0 = Math.sqrt(W * W + H * H) / 2;
+      if (lay.cells.length < 12) { finish(); return; }
+      /* every work once, in random order; cells beyond 175 take a work a second time */
+      var order = []; for (var i = 0; i < N; i++) order.push(i);
+      for (i = N - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), tmp = order[i]; order[i] = order[j]; order[j] = tmp; }
+      var ps = lay.cells.map(function (p, i) {
+        var a = Math.random() * 6.2832, R = R0 + 30 + Math.random() * 170, sx = W / 2 + Math.cos(a) * R, sy = H / 2 + Math.sin(a) * R;
+        var dx = p[0] - sx, dy = p[1] - sy, len = Math.sqrt(dx * dx + dy * dy) || 1, w = i < N ? order[i] : Math.floor(Math.random() * N);
+        return { tx: p[0], ty: p[1], sx: sx, sy: sy, nx: -dy / len, ny: dx / len, d: Math.pow(Math.random(), 1.4) * 1.35, T: 1.7 + Math.random() * .7,
+          k: 4 + Math.random() * 5, ph: Math.random() * 6.2832, A: 9 + Math.random() * 20, u: (w % SC) * ST, v: Math.floor(w / SC) * ST };
+      });
+      clearTimeout(timer); timer = setTimeout(finish, 5000);
+      var t0 = 0;
+      var frame = function (now) {
+        if (!t0) t0 = now;
+        var t = (now - t0) / 1000;
+        g.setTransform(1, 0, 0, 1, 0, 0); g.fillStyle = '#000'; g.fillRect(0, 0, cv.width, cv.height);
+        for (var i = 0; i < ps.length; i++) {
+          var p = ps[i], u = (t - p.d) / p.T; if (u <= 0) continue;
+          var x = p.tx, y = p.ty, rot = 0;
+          if (u < 1) {
+            var e = 1 - Math.pow(1 - u, 3), wv = u * p.k * Math.PI + p.ph, off = Math.sin(wv) * p.A * (1 - e);   /* a wavering path that straightens as the work reaches its place */
+            x = p.sx + (p.tx - p.sx) * e + p.nx * off; y = p.sy + (p.ty - p.sy) * e + p.ny * off; rot = Math.cos(wv) * .55 * (1 - e);
+          }
+          g.setTransform(dpr, 0, 0, dpr, x * dpr, y * dpr); if (rot) g.rotate(rot);
+          g.drawImage(img, p.u, p.v, ST, ST, -s / 2, -s / 2, s, s);
+        }
+        if (!closed) craf = requestAnimationFrame(frame);
+      };
+      craf = requestAnimationFrame(frame);
+    };
+    var js = document.querySelector('script[src*="app.js"]'), im = new Image();
+    im.onload = function () { swarm(im); }; im.onerror = finish;
+    fetch(js.src.replace(/app\.js.*$/, 'img/cover-sprite.txt?v=1')).then(function (r) { if (!r.ok) throw 0; return r.text(); })
+      .then(function (b) { im.src = 'data:image/webp;base64,' + b.replace(/\s+/g, ''); }).catch(finish);
   } catch (e) { coverDone(); }
 })();
 /* About Art / About Voice cards: the two cards meet at a center spine that stands out toward the viewer (set in CSS). With the pointer or a sideways swipe a card comes further forward and swings left and right around the spine; it springs back on release. */
