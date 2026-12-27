@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-import json, html, os, sys, hashlib
+import json, html, os, sys, hashlib, re
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from data import *
 import series
@@ -20,6 +20,8 @@ def fdate(d, L):
     return '%s %d, %s' % (['January','February','March','April','May','June','July','August','September','October','November','December'][int(m)-1], int(dd), y)
 
 PAGE_SECTION = {'profile': {}, 'voice': {}}
+
+VOICE_CSS = '<style>\n.vp{padding:clamp(40px,6vw,80px) 0 clamp(56px,8vw,104px)}\n.vp__hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}\n.vp__kick{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.22em;color:#a1a1a6}\n.vp__eq{display:inline-flex;align-items:flex-end;gap:3px;height:18px}\n.vp__eq i{width:3px;height:100%;background:#f5f5f7;border-radius:2px;transform-origin:bottom;animation:vpeq 1.1s ease-in-out infinite}\n.vp__eq i:nth-child(2){animation-delay:-.35s}.vp__eq i:nth-child(3){animation-delay:-.7s}.vp__eq i:nth-child(4){animation-delay:-.2s}.vp__eq i:nth-child(5){animation-delay:-.55s}\n@keyframes vpeq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}\n.vp h1{font-size:clamp(64px,11vw,148px);font-weight:600;letter-spacing:-.04em;line-height:.95;margin:10px 0 0}\n.vp__hero .s{font-size:clamp(16px,1.8vw,21px);color:#a1a1a6;margin-top:14px}\n.vp__lead{font-size:15.5px;line-height:1.9;color:#d2d2d7;margin-top:16px;max-width:34em}\n.vp__now{display:flex;align-items:center;gap:14px;margin-top:26px;padding:14px 18px;border:1px solid #3a3a3c;border-radius:var(--r);max-width:34em}\n.vp__live{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.18em;white-space:nowrap}\n.vp__live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:vplive 1.6s ease-in-out infinite}\n@keyframes vplive{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,255,255,.55)}60%{opacity:.5;box-shadow:0 0 0 7px rgba(255,255,255,0)}}\n.vp__now span:last-child{font-size:13.5px;line-height:1.6;color:#d2d2d7}.vp__now b{color:#fff;font-weight:600}.vp__now small{display:block;font-size:12px;color:#a1a1a6}\n.vp__photo{border-radius:calc(var(--r) + 6px);overflow:hidden;aspect-ratio:5/4;background:#1d1d1f}\n.vp__photo img{width:100%;height:100%;object-fit:cover;object-position:35% 30%;filter:grayscale(1) contrast(1.05)}\n.vp__quote{margin:clamp(48px,7vw,96px) auto 0;max-width:900px;text-align:center}\n.vp__quote p{font-size:clamp(22px,3.3vw,40px);font-weight:600;line-height:1.5;letter-spacing:-.01em}\n.vp__quote cite{display:block;margin-top:16px;font-style:normal;font-size:13.5px;color:#a1a1a6}\n.vp__steps{list-style:none;padding:0;margin:clamp(40px,6vw,72px) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid #3a3a3c}\n.vp__steps li{position:relative;padding:22px 18px 0 0}\n.vp__steps li::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:#f5f5f7}\n.vp__steps b{display:block;font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:-.01em}\n.vp__steps span{display:block;margin-top:8px;font-size:13px;line-height:1.75;color:#a1a1a6}\n.vp__sec{margin-top:clamp(56px,8vw,104px);text-align:center}\n.vp__sec h2{font-size:clamp(28px,3.6vw,44px);font-weight:600;letter-spacing:-.02em;line-height:1.1}\n.vp__sec .s{font-size:14px;color:#a1a1a6;margin-top:8px}\n.vp__marq{margin-top:26px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}\n.vp__track{display:flex;width:max-content;animation:vpmarq 70s linear infinite}\n.vp__track--rev{animation-direction:reverse;animation-duration:95s}\n.vp__track span{flex:none;padding:8px 0;font-size:clamp(20px,2.6vw,34px);font-weight:600;letter-spacing:-.01em;white-space:nowrap}\n.vp__track span::after{content:"/";margin:0 .7em;color:#48484a;font-weight:300}\n.vp__track--rev span{color:#8e8e93;font-weight:500}\n@keyframes vpmarq{to{transform:translateX(-50%)}}\n.vp .grid--voice{margin-top:26px;text-align:left}\n@media (max-width:860px){\n  .vp__hero{grid-template-columns:1fr}.vp__photo{order:-1;aspect-ratio:16/10}\n  .vp__steps{grid-template-columns:1fr;border-top:0;border-left:1px solid #3a3a3c;margin-left:4px}\n  .vp__steps li{padding:0 0 22px 20px}.vp__steps li::before{left:-4px;top:8px}\n  .vp__now{flex-direction:column;align-items:flex-start;gap:8px}\n}\n@media (prefers-reduced-motion:reduce){.vp__eq i,.vp__live::before,.vp__track{animation:none}.vp__track{flex-wrap:wrap;width:auto;justify-content:center}.vp__track [aria-hidden]{display:none}}\n</style>\n'
 
 def page(L):
     t = T[L]; A = '' if L == 'ja' else '../'
@@ -190,10 +192,31 @@ def page(L):
 
     # ---------- voice (a page of its own: voice/) ----------
     i_voice = len(o)
-    o.append('''<section class="voice" id="voice" aria-labelledby="voice-h">
-  <div class="wrap voice__in">
-    <div class="voice__head"><h2 id="voice-h">%s</h2><p class="s">%s</p><p>%s</p></div>
-    <div class="grid grid--voice">''' % (t['v_h'], e(t['v_sub']), e(t['v_lead'])))
+    vp = VOICE_PAGE[L]; _iv = [x for x in VOICE if x[0] == 'interview'][0][5 if L == 'ja' else 6]
+    _rows = [[n.strip() for n in re.split('、' if L == 'ja' else ', ', p) if n.strip()] for p in re.findall(r'<p>(.*?)</p>', _iv)[:2]]
+    def _track(names, rev):
+        row = ''.join('<span>%s</span>' % n for n in names)
+        return '<div class="vp__marq"><div class="vp__track%s">%s%s</div></div>' % (' vp__track--rev' if rev else '', row, row.replace('<span>', '<span aria-hidden="true">'))
+    o.append('<section class="voice vp" id="voice" aria-labelledby="voice-h">\n' + VOICE_CSS + '''<div class="wrap">
+  <div class="vp__hero">
+    <div class="vp__copy">
+      <p class="vp__kick"><span class="vp__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>DJ RIO</p>
+      <h2 id="voice-h">%(h)s</h2>
+      <p class="s">%(sub)s</p>
+      <p class="vp__lead">%(lead)s</p>
+      <p class="vp__now"><span class="vp__live">%(live)s</span><span><b>%(station)s</b> %(prog)s<small>%(cast)s</small></span></p>
+    </div>
+    <div class="vp__photo"><img src="%(im)s" alt="DJ RIO" %(wh)s></div>
+  </div>
+  <blockquote class="vp__quote"><p>%(q1)s%(quote)s%(q2)s</p><cite>%(by)s</cite></blockquote>
+  <ol class="vp__steps">%(steps)s</ol>
+</div>
+<div class="vp__sec"><h2>%(ih)s</h2><p class="s">%(isub)s</p>%(t1)s%(t2)s</div>
+<div class="wrap vp__sec"><h2>%(ch)s</h2><p class="s">%(csub)s</p>
+    <div class="grid grid--voice">''' % dict(h=t['v_h'], sub=e(t['v_sub']), lead=e(t['v_lead']), live=vp['live'], station=vp['station'], prog=e(vp['prog']), cast=e(vp['cast']),
+                 im=img('portrait-voice'), wh=wh('portrait-voice'), q1='「' if L == 'ja' else '“', q2='」' if L == 'ja' else '”', quote=e(vp['quote']), by=e(vp['by']),
+                 steps=''.join('<li><b>%s</b><span>%s</span></li>' % (e(y), e(s)) for y, s in vp['steps']),
+                 ih=vp['int_h'], isub=e(vp['int_sub']), t1=_track(_rows[0], False), t2=_track(_rows[1], True), ch=vp['car_h'], csub=e(vp['car_sub'])))
     for i, (vid, tj, te, sj, se, bj, be) in enumerate(VOICE):
         h, s, b = (tj, sj, bj) if L == 'ja' else (te, se, be)
         o.append('''<article class="card card--dark" data-card data-group="voice" data-layout="text" tabindex="0" role="button" aria-haspopup="dialog">
