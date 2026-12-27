@@ -591,3 +591,5 @@ a.cube__name:hover .cube__more,a.cube__name:focus-visible .cube__more{text-decor
 .voice__head h1{font-size:clamp(32px,4.6vw,56px);font-weight:600;letter-spacing:-.02em;line-height:1.07}
 .page-voice .series{padding-top:var(--navh)}
 .page-voice .series__foot{margin-top:clamp(28px,4vw,44px)}
+/* ================= Revision 17 (2026-12-27): hero removed from the home page; Art Works heading is the page h1; menu follows the page order ================= */
+.sec__head h1{font-size:clamp(32px,4.6vw,56px);font-weight:600;letter-spacing:-.02em;line-height:1.07}
