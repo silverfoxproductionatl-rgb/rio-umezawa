@@ -583,3 +583,7 @@ a.cube__name:hover .cube__more,a.cube__name:focus-visible .cube__more{text-decor
 .sec--cube{padding-top:calc(var(--navh) + clamp(14px,2.4vw,30px))}
 .hero{height:min(82svh,760px);min-height:460px;margin-top:clamp(34px,5vw,64px)}
 @media (min-width:641px){.hero__glass{top:clamp(20px,5vh,48px)}}
+/* ================= Revision 14 (2026-12-27): heading, series buttons and hint first, the cube under them; News right under the two About cards, then the video hero; Profile moved to a page of its own ================= */
+.sec--cube .sec__head{margin-top:0;margin-bottom:clamp(6px,1.2vw,14px)}
+.page-profile .sec{padding-top:0}
+.page-profile .series__head{margin-bottom:clamp(20px,3vw,34px)}
