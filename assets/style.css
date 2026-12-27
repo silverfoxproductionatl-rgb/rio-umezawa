@@ -597,3 +597,9 @@ a.cube__name:hover .cube__more,a.cube__name:focus-visible .cube__more{text-decor
 .cover__cv{position:absolute;inset:0;width:100%;height:100%;transition:transform .9s cubic-bezier(.5,0,.15,1),opacity .7s ease}
 .cover.out .cover__cv{transform:scale(1.22);opacity:0}
 .cover--ants .cover__logo{bottom:calc(5vh + env(safe-area-inset-bottom));width:min(190px,44vw);animation-delay:2.6s}
+/* ================= Revision 19 (2026-12-27): profile page as plain text sections instead of cards ================= */
+.prof__text{max-width:44em;margin-inline:auto;text-align:left}
+.prof__sec{margin-top:clamp(26px,3.6vw,40px);padding-top:clamp(26px,3.6vw,40px);border-top:1px solid var(--line)}
+.prof__sec h2{font-size:clamp(20px,2.2vw,26px);font-weight:600;letter-spacing:-.01em;line-height:1.3;margin-bottom:14px}
+.prof__sec p{font-size:clamp(15px,1.5vw,16.5px);line-height:1.95;color:var(--ink)}
+.prof__sec p+p{margin-top:.75em}
