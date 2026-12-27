@@ -579,3 +579,7 @@ a.cube__name:hover .cube__more,a.cube__name:focus-visible .cube__more{text-decor
 /* the photo side of a floating card must not pick up the opening cover's rules (same class name) */
 .slide__media.cover{position:relative;inset:auto;z-index:auto;background:#f1f1f2;display:block;place-items:initial;overflow:visible;cursor:auto;transition:none;opacity:1;transform:none}
 .slide__media.cover img[src*="portrait-"]{-webkit-filter:grayscale(1);filter:grayscale(1)}
+/* ================= Revision 13 (2026-12-27): the page opens on the cube; the video hero sits between the two About cards and News ================= */
+.sec--cube{padding-top:calc(var(--navh) + clamp(14px,2.4vw,30px))}
+.hero{height:min(82svh,760px);min-height:460px;margin-top:clamp(34px,5vw,64px)}
+@media (min-width:641px){.hero__glass{top:clamp(20px,5vh,48px)}}
