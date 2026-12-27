@@ -18,7 +18,7 @@ TX = {
 
 def navlinks(t, H, here=None):
     def href(i):
-        if i == 'profile': return './' if here == 'profile' else H + 'profile/'
+        if i in PX: return './' if here == i else H + i + '/'
         return '%s#%s' % (H, i)
     return ''.join('<a href="%s"%s>%s</a>' % (href(i), ' aria-current="page"' if i == here else '', nm) for i, nm in t['nav'])
 
@@ -130,24 +130,29 @@ def series_page(L, slug, name, BASE_URL, ver):
     o.append(bottom(L, A, H, ver))
     return ''.join(o)
 
-# Profile page (JP: profile/, EN: en/profile/): the profile section that used to sit on the home page
-PX = {'ja': dict(title='Profile | RIO UMEZAWA プロフィール(リニューアル提案サンプル)', desc='画家・ラジオDJ RIO UMEZAWA(梅澤リオ)のプロフィール。経歴、受賞歴、展覧会歴をご覧いただけます。', home='ホームに戻る'),
-      'en': dict(title='Profile | RIO UMEZAWA (Redesign Proposal Sample)', desc='Profile of Tokyo based artist and radio DJ RIO UMEZAWA, with her biography, awards, and exhibition history.', home='Back to home')}
+# Pages that used to be sections of the home page (JP: profile/, voice/; EN: en/profile/, en/voice/)
+PX = {'profile': {'og': 'portrait-bw1', 'main': 'class="series"',
+                  'ja': dict(title='Profile | RIO UMEZAWA プロフィール(リニューアル提案サンプル)', desc='画家・ラジオDJ RIO UMEZAWA(梅澤リオ)のプロフィール。経歴、受賞歴、展覧会歴をご覧いただけます。', home='ホームに戻る'),
+                  'en': dict(title='Profile | RIO UMEZAWA (Redesign Proposal Sample)', desc='Profile of Tokyo based artist and radio DJ RIO UMEZAWA, with her biography, awards, and exhibition history.', home='Back to home')},
+      'voice': {'og': 'portrait-bw2', 'main': 'class="series"',
+                'ja': dict(title='Voice | DJ RIO 声の仕事(リニューアル提案サンプル)', desc='RIO UMEZAWA(梅澤リオ)の声の仕事。ラジオDJ、ナレーター、司会・MC、話し方講師としての経歴をご覧いただけます。', home='ホームに戻る'),
+                'en': dict(title='Voice | DJ RIO (Redesign Proposal Sample)', desc='Voice work by RIO UMEZAWA as a radio DJ, narrator, MC, and communication instructor.', home='Back to home')}}
 
-def profile_page(L, section, BASE_URL, ver):
-    x = PX[L]
+def sub_page(kind, L, section, BASE_URL, ver):
+    x = PX[kind][L]
     A = '../' if L == 'ja' else '../../'; H = '../'
-    other = '../en/profile/' if L == 'ja' else '../../profile/'
-    path = ('' if L == 'ja' else 'en/') + 'profile/'
-    return (top(L, A, H, other, path, 'profile/', x['title'], x['desc'], 'portrait-bw1', 'portrait-bw1', 'page-series page-profile', 'class="series"', 'profile', BASE_URL, ver)
+    other = ('../en/%s/' if L == 'ja' else '../../%s/') % kind
+    path = ('' if L == 'ja' else 'en/') + kind + '/'
+    return (top(L, A, H, other, path, kind + '/', x['title'], x['desc'], PX[kind]['og'], PX[kind]['og'], 'page-series page-' + kind, PX[kind]['main'], kind, BASE_URL, ver)
             + section + '\n<p class="series__foot wrap"><a class="btn btn--line" href="%s">‹ %s</a><a class="btn btn--solid" href="%s#contact">%s</a></p>\n' % (H, x['home'], H, T[L]['contact'])
-            + bottom(L, A, H, ver, 'profile'))
+            + bottom(L, A, H, ver, kind))
 
-def build_profile(ROOT, BASE_URL, ver, sections):
-    for L in ('ja', 'en'):
-        d = os.path.join(ROOT, '' if L == 'ja' else 'en', 'profile')
-        os.makedirs(d, exist_ok=True)
-        open(os.path.join(d, 'index.html'), 'w').write(profile_page(L, sections[L], BASE_URL, ver))
+def build_pages(ROOT, BASE_URL, ver, sections):
+    for kind in sections:
+        for L in ('ja', 'en'):
+            d = os.path.join(ROOT, '' if L == 'ja' else 'en', kind)
+            os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, 'index.html'), 'w').write(sub_page(kind, L, sections[kind][L], BASE_URL, ver))
 
 def build_series(ROOT, BASE_URL, ver):
     for L in ('ja', 'en'):
