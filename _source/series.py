@@ -19,6 +19,7 @@ TX = {
 def navlinks(t, H, here=None):
     def href(i):
         if i in PX: return './' if here == i else H + i + '/'
+        if i == 'works': return H + 'works/acrylics/'      # Art Works opens the Acrylics page (Revision 29)
         return '%s#%s' % (H, i)
     return ''.join('<a href="%s"%s>%s</a>' % (href(i), ' aria-current="page"' if i == here else '', nm) for i, nm in t['nav'])
 

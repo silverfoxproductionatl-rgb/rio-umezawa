@@ -68,7 +68,7 @@ def page(L):
            loc='ja_JP' if L == 'ja' else 'en_US', ld=json.dumps(ld, ensure_ascii=False),
            skip='本文へ' if L == 'ja' else 'Skip to content'))
     # ---------- nav ----------
-    navlinks = ''.join('<a href="%s">%s</a>' % ((i + '/') if i in PAGE_SECTION else '#' + i, n) for i, n in t['nav'])
+    navlinks = ''.join('<a href="%s">%s</a>' % ((i + '/') if i in PAGE_SECTION else ('works/acrylics/' if i == 'works' else '#' + i), n) for i, n in t['nav'])   # Art Works opens the Acrylics page (Revision 29)
     o.append('''<header class="nav" id="nav">
   <a class="nav__logo" href="#top" aria-label="RIO UMEZAWA"><img src="%(lg)s" alt="RIO UMEZAWA" width="800" height="84"><span class="tag">%(tag)s</span></a>
   <nav class="nav__links" aria-label="%(menu)s">%(links)s</nav>
