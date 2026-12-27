@@ -406,7 +406,7 @@ PRODUCTS = [
  ('prod7','魚沼産コシヒカリ米袋','Rice bags for Uonuma Koshihikari','2018年','2018','魚沼産コシヒカリ米袋 2種デザイン','Two bag designs for Koshihikari rice from Uonuma.'),
 ]
 
-YT1='https://youtu.be/qpRKV87IYLg'; YT2='https://youtu.be/bfpyaRC36HU'
+YT1='https://youtu.be/qpRKV87IYLg'; YT2='https://youtu.be/bfpyaRC36HU'; YT3='https://youtu.be/K8aIHOcEWJE'   # YT3: the video embedded in the news post archives/32048
 # Voice career cards: (id, ja title, en title, ja summary, en summary, ja html body, en html body)
 def ul(s): return '<ul>'+''.join('<li>'+x+'</li>' for x in s.strip().split('\n'))+'</ul>'
 VOICE = [
@@ -466,7 +466,7 @@ SPACE SHOWER TV and Mercedes Benz: Shota Shimizu Christmas live event, MC
 SPACE SHOWER TV and LAZONA Kawasaki Plaza: “LAZONA LOVES MUSIC supported by SPACE SHOWER TV” with Sukima Switch, BENI, and RIP SLYME, MC
 “SPACE SHOWER COUNTDOWN” public recording events, regular MC''')),
  ('narration','ナレーション','Narration','TV-CM、ミュージックビデオ、施設アナウンス','TV commercials, music videos, announcements',
-  ul('''GENERATIONS from EXILE TRIBE「Star Traveling」ミュージックビデオ カーラジオ番組DJとしてナレーション出演
+  ul('''GENERATIONS from EXILE TRIBE「Star Traveling」ミュージックビデオ カーラジオ番組DJとしてナレーション出演 <a href="%s" target="_blank" rel="noopener">YouTubeで見る</a>
 施設アナウンス「JAXA種子島 宇宙センター宇宙科学技術館 リフトオフシアター&ホンモノ体験ロケットガレージ ナレーション」
 TV-CM「ビジネス英会話 ビズメイツ」
 TV-CM「UHA 味覚糖 e-ma のど飴」
@@ -474,8 +474,8 @@ TV-CM「四国コカコーラボトリング CM」
 ラジオCM「セゾンカード インフォマーシャル」
 店内アナウンス「いきなりステーキ」
 「UUUMはパラスポーツを応援します」CMナレーション <a href="%s" target="_blank" rel="noopener">YouTubeで見る</a>
-ライブイベントDOVETAIL ナレーション <a href="%s" target="_blank" rel="noopener">YouTubeで見る</a>''' % (YT1,YT2)),
-  ul('''GENERATIONS from EXILE TRIBE, “Star Traveling” music video: narration as the DJ of a car radio program
+ライブイベントDOVETAIL ナレーション <a href="%s" target="_blank" rel="noopener">YouTubeで見る</a>''' % (YT3,YT1,YT2)),
+  ul('''GENERATIONS from EXILE TRIBE, “Star Traveling” music video: narration as the DJ of a car radio program <a href="%s" target="_blank" rel="noopener">Watch on YouTube</a>
 Facility announcements: JAXA Tanegashima Space Center, Space Science and Technology Museum, narration for the Liftoff Theater and the Rocket Garage
 TV commercial: Bizmates business English
 TV commercial: UHA Mikakuto e-ma throat drops
@@ -483,7 +483,7 @@ TV commercial: Shikoku Coca-Cola Bottling
 Radio commercial: Saison Card infomercial
 In store announcements: Ikinari Steak
 Commercial narration: “UUUMはパラスポーツを応援します” (UUUM supports para sports) <a href="%s" target="_blank" rel="noopener">Watch on YouTube</a>
-Narration for the live event DOVETAIL <a href="%s" target="_blank" rel="noopener">Watch on YouTube</a>''' % (YT1,YT2))),
+Narration for the live event DOVETAIL <a href="%s" target="_blank" rel="noopener">Watch on YouTube</a>''' % (YT3,YT1,YT2))),
  ('mc','イベントMC','Event MC','音楽、映画、ファッション','Music, film, and fashion',
   '<h4>音楽系</h4>'+ul('''Michelle Branch, Zebrahead, Wayne Wonderなど海外アーティストライブ＆トークショーMC
 倖田來未、安室奈美恵、スキマスイッチ、秦基博、テミン(SHINee)、橘慶太(w-inds.)、Ms.OOJA、TUBEなど スペシャルライブ＆トークショーMC''')+'<h4>映画・俳優系</h4>'+ul('''ホリプロ50周年記念映画「インシテミル」藤原竜也、妻夫木聡、石原さとみ出演 舞台挨拶MC
@@ -581,7 +581,7 @@ VOICE_PAGE = {
                    ('15年以上', 'FM大阪、FM802、ZIP-FM、東京FM系列全国ネットなどでレギュラー番組を担当。テレビ出演、イベントMC、ナレーションへ。'),
                    ('2014', '画家としての活動に専念するため上京。'),
                    ('現在', '東京でラジオDJ、イベントMC、ナレーションの仕事を続けている。')],
-            int_h='Interviews', int_sub='番組内でインタビューした国内外のミュージシャン', car_h='Career', car_sub='項目をタップすると詳しい経歴が開きます'),
+            int_h='Interviews', int_sub='番組内でインタビューした国内外のミュージシャン', car_h='Career', car_sub='項目を選ぶと一覧が切り替わります', news_h='News', news_sub='声の仕事のお知らせ'),
  'en': dict(live='ON AIR', station='Inter FM', prog='“はなさく生命 presents Bloom Your Life”', cast='with Anna Umemiya and Rio Umezawa',
             quote='Her vocals were horrible, but her talk between songs was hilarious and I loved her voice.', by='The producer of community radio station YES-fm, 1998',
             steps=[('1998', 'Discovered while singing in a band, she made a sudden debut as a radio DJ.'),
@@ -589,5 +589,15 @@ VOICE_PAGE = {
                    ('15+ years', 'Regular programs on FM Osaka, FM802, ZIP-FM, and the nationwide JFN network, along with TV appearances, event MC work, and narration.'),
                    ('2014', 'Moved to Tokyo to commit to her career as an artist.'),
                    ('Now', 'Continues to work in Tokyo as a radio DJ, event MC, and narrator.')],
-            int_h='Interviews', int_sub='Musicians from Japan and abroad she has interviewed on air', car_h='Career', car_sub='Tap an item to open the full list'),
+            int_h='Interviews', int_sub='Musicians from Japan and abroad she has interviewed on air', car_h='Career', car_sub='Choose a category to see the credits', news_h='News', news_sub='News about her voice work'),
 }
+
+# Voice news (the two posts of the old site's "News - Voice"): image, date, title, note, links (label, url)
+VOICE_NEWS = [
+ dict(img='voice-news1',
+      ja=('2020年11月27日', 'GENERATIONS from EXILE TRIBE / Star Traveling ミュージックビデオ', 'カーラジオ番組DJとしてナレーション出演', [('YouTubeで見る', YT3), ('記事を読む', OLD+'/archives/32048')]),
+      en=('November 27, 2020', 'GENERATIONS from EXILE TRIBE / Star Traveling music video', 'Narration as the DJ of a car radio program', [('Watch on YouTube', YT3), ('Read the post', OLD+'/archives/32048')])),
+ dict(img='voice-news2',
+      ja=('2022年1月12日', '【皆様へ大切なお知らせ】', 'ATTITUDE / RIO UMEZAWA', [('お知らせを読む', OLD+'/archives/32729'), ('ATTITUDE 公式サイト', 'https://www.attitudejp.com/')]),
+      en=('January 12, 2022', 'An important notice to everyone', 'ATTITUDE / RIO UMEZAWA', [('Read the notice', OLD+'/archives/32729'), ('ATTITUDE website', 'https://www.attitudejp.com/')])),
+]
