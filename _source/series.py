@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 # One page per series (JP: works/<slug>/, EN: en/works/<slug>/) with every work as a card. Imported at the end of build.py.
 import json, html, os
-from data import T, WORKS, OLD, SNS
+from data import T, WORKS, OLD, SNS, EX
 e = html.escape
 HERE = os.path.dirname(os.path.abspath(__file__))
 ALL = json.load(open(os.path.join(HERE, 'works_all.json')))
@@ -160,3 +160,45 @@ def build_series(ROOT, BASE_URL, ver):
             d = os.path.join(ROOT, '' if L == 'ja' else 'en', 'works', slug)
             os.makedirs(d, exist_ok=True)
             open(os.path.join(d, 'index.html'), 'w').write(series_page(L, slug, name, BASE_URL, ver))
+
+# One page per exhibition type (JP: exhibition/<id>/, EN: en/exhibition/<id>/): the list as plain text, no cards (Revision 20)
+EXT = {
+ 'ja': dict(back='Exhibition に戻る', types='展覧会の種類', title='%s | RIO UMEZAWA 展覧会の記録(リニューアル提案サンプル)', desc='画家 RIO UMEZAWA(梅澤リオ)の展覧会の記録、%sの一覧。'),
+ 'en': dict(back='Back to Exhibition', types='Exhibition types', title='%s | RIO UMEZAWA Exhibition History (Redesign Proposal Sample)', desc='Exhibition history of Tokyo based artist RIO UMEZAWA: %s.'),
+}
+def ex_page(L, x, BASE_URL, ver):
+    t = T[L]; tx = EXT[L]; name = x[L]; eid = x['id']
+    A = '../../' if L == 'ja' else '../../../'; H = '../../'
+    other = ('../../en/exhibition/%s/' if L == 'ja' else '../../../exhibition/%s/') % eid
+    path = ('' if L == 'ja' else 'en/') + 'exhibition/%s/' % eid
+    im = Image_size(x['img'])
+    pills = ''.join('<a href="../%s/"%s>%s</a>' % (y['id'], ' aria-current="page"' if y['id'] == eid else '', e(y[L])) for y in EX)
+    items = ''.join('<li>%s</li>' % e(s.strip()) for s in x[L + '_items'].strip().split('\n') if s.strip())
+    return (top(L, A, H, other, path, 'exhibition/%s/' % eid, tx['title'] % name, tx['desc'] % name, x['img'], x['img'], 'page-series page-ex', 'class="series wrap"', None, BASE_URL, ver)
+            + '''<div class="series__head">
+  <p class="series__back"><a href="%(H)s#exhibition">‹ %(back)s</a></p>
+  <h1>%(name)s</h1>
+  <p class="series__count">%(sub)s</p>
+  <nav class="tabs" aria-label="%(types)s">%(pills)s</nav>
+</div>
+<div class="ex">
+  <img class="ex__img" src="%(A)sassets/img/%(img)s.webp" alt="%(name)s RIO UMEZAWA" width="%(w)d" height="%(h)d">
+  <ul class="ex__list">%(items)s</ul>
+</div>
+<p class="series__foot"><a class="btn btn--line" href="%(H)s#exhibition">‹ %(back)s</a><a class="btn btn--solid" href="%(H)s#contact">%(contact)s</a></p>
+''' % dict(H=H, A=A, back=tx['back'], name=e(name), sub=e(t['ex_sub']), types=tx['types'], pills=pills, img=x['img'], w=im[0], h=im[1], items=items, contact=t['contact'])
+            + bottom(L, A, H, ver))
+
+def Image_size(name):
+    import struct
+    b = open(os.path.join(HERE, '..', 'assets', 'img', name + '.webp'), 'rb').read(64)
+    if b[12:16] == b'VP8 ': return struct.unpack('<HH', b[26:30])[0] & 0x3fff, struct.unpack('<HH', b[26:30])[1] & 0x3fff
+    if b[12:16] == b'VP8L': v = struct.unpack('<I', b[21:25])[0]; return (v & 0x3fff) + 1, ((v >> 14) & 0x3fff) + 1
+    return 1 + int.from_bytes(b[24:27], 'little'), 1 + int.from_bytes(b[27:30], 'little')
+
+def build_ex(ROOT, BASE_URL, ver):
+    for L in ('ja', 'en'):
+        for x in EX:
+            d = os.path.join(ROOT, '' if L == 'ja' else 'en', 'exhibition', x['id'])
+            os.makedirs(d, exist_ok=True)
+            open(os.path.join(d, 'index.html'), 'w').write(ex_page(L, x, BASE_URL, ver))
