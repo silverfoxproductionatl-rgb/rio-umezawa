@@ -171,11 +171,10 @@ def page(L):
     o.append('<div class="sec__body"><div class="grid grid--4">')
     for x in EX:
         items = x[L + '_items']; n = len(items.strip().split('\n'))
-        o.append('''<article class="card card--photo" data-card data-group="ex" data-layout="media" tabindex="0" role="button" aria-haspopup="dialog">
+        o.append('''<a class="card card--photo" href="exhibition/%(id)s/">
   <img src="%(im)s" alt="%(h)s" loading="lazy" %(wh)s>
   <div class="glass card__panel"><h3>%(h)s</h3><span class="go">%(n)d <i>›</i></span></div>
-  <div class="card__detail" hidden data-img="%(im)s" data-fit="cover"><p class="meta">Exhibition</p><h3>%(h)s</h3>%(body)s</div>
-</article>''' % dict(im=img(x['img']), wh=wh(x['img']), h=e(x[L]), n=n, body=lis(items)))
+</a>''' % dict(id=x['id'], im=img(x['img']), wh=wh(x['img']), h=e(x[L]), n=n))      # each card opens its own page (Revision 20)
     o.append('</div>')
     o.append('<h3 class="subh" id="products">%s <span>%s</span></h3><div class="grid grid--prod">' % (t['prod_h'], e(t['prod_sub'])))
     for (f, nj, ne, yj, ye, dj, de) in PRODUCTS:
@@ -274,4 +273,5 @@ open(ROOT + '/.nojekyll', 'w').write('')
 open(ROOT + '/robots.txt', 'w').write('User-agent: *\nDisallow: /\n')
 series.build_series(ROOT, BASE_URL, ver)
 series.build_pages(ROOT, BASE_URL, ver, PAGE_SECTION)
+series.build_ex(ROOT, BASE_URL, ver)
 print('built')
