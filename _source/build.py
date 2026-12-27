@@ -19,7 +19,7 @@ def fdate(d, L):
     if L == 'ja': return '%s年%d月%d日' % (y, int(m), int(dd))
     return '%s %d, %s' % (['January','February','March','April','May','June','July','August','September','October','November','December'][int(m)-1], int(dd), y)
 
-PROFILE_SECTION = {}
+PAGE_SECTION = {'profile': {}, 'voice': {}}
 
 def page(L):
     t = T[L]; A = '' if L == 'ja' else '../'
@@ -65,7 +65,7 @@ def page(L):
            loc='ja_JP' if L == 'ja' else 'en_US', ld=json.dumps(ld, ensure_ascii=False),
            skip='本文へ' if L == 'ja' else 'Skip to content'))
     # ---------- nav ----------
-    navlinks = ''.join('<a href="%s">%s</a>' % ('profile/' if i == 'profile' else '#' + i, n) for i, n in t['nav'])
+    navlinks = ''.join('<a href="%s">%s</a>' % ((i + '/') if i in ('profile', 'voice') else '#' + i, n) for i, n in t['nav'])
     o.append('''<header class="nav" id="nav">
   <a class="nav__logo" href="#top" aria-label="RIO UMEZAWA"><img src="%(lg)s" alt="RIO UMEZAWA" width="800" height="84"><span class="tag">%(tag)s</span></a>
   <nav class="nav__links" aria-label="%(menu)s">%(links)s</nav>
@@ -100,23 +100,14 @@ def page(L):
 </section>
 ''' % dict(poster=img('hero-poster'), A=A, kicker=t['hero_kicker'], lw=img('logo-w', 'png'), lead=e(t['hero_lead']),
            c1=t['hero_cta1'], c2=t['hero_cta2'], latest=t['latest'], d=n0['date'], fd=fdate(n0['date'], L), nt=e(n0[L])))
-    # ---------- two faces (cards that open a floating card with a short introduction) ----------
+    # ---------- two faces (links: the artist card opens the profile page, the DJ RIO card opens the voice page) ----------
     i_faces = len(o)
-    bio = (BIO_JA if L == 'ja' else BIO_EN).split('\n'); vo = (VOICE_JA if L == 'ja' else VOICE_EN).split('\n')
-    atx = [bio[i] for i in ((2, 9, 17, 18) if L == 'ja' else (1, 8, 16, 17))]
-    vtx = [vo[i] for i in ((4, 6, 10) if L == 'ja' else (2, 4, 7))]
-    def face(kind, im, lbl, h, p, txt, href, go):
-        return '''  <article class="face face--%(k)s" data-card data-group="about" data-layout="media" tabindex="0" role="button" aria-haspopup="dialog">
-    <img src="%(im)s" alt="%(h)s RIO UMEZAWA" loading="lazy" %(wh)s>
-    <span class="glass face__panel"><span class="lbl">%(lbl)s</span><strong>%(h)s</strong><span class="p">%(p)s</span><span class="go">%(open)s <i>›</i></span></span>
-    <div class="card__detail" hidden data-img="%(im)s" data-fit="cover">
-      <p class="meta">%(lbl)s</p><h3>%(h)s</h3>%(txt)s
-      <p><a class="btn btn--solid" href="%(href)s">%(more)s ›</a> <span class="go-to">%(go)s</span></p>
-    </div>
-  </article>
-''' % dict(k=kind, im=img(im), wh=wh(im), lbl=lbl, h=h, p=e(p), open=t['face_open'], txt=''.join('<p>%s</p>' % e(x) for x in txt), href=href, more=t['face_more'], go=go)
-    o.append('<section class="faces wrap" aria-label="About">\n' + face('art', 'portrait-art', 'About Art', t['art_h'], t['art_p'], atx, '#works', t['art_go'])
-             + face('voice', 'portrait-bw2', 'About Voice', t['voice_h'], t['voice_p'], vtx, '#voice', t['voice_go']) + '</section>\n')
+    def face(kind, im, lbl, h, p, href):
+        return ('  <a class="face face--%s" href="%s">\n    <img src="%s" alt="%s RIO UMEZAWA" loading="lazy" %s>\n'
+                '    <span class="glass face__panel"><span class="lbl">%s</span><strong>%s</strong><span class="p">%s</span><span class="go">%s <i>›</i></span></span>\n  </a>\n'
+                % (kind, href, img(im), h, wh(im), lbl, h, e(p), t['face_open']))
+    o.append('<section class="faces wrap" aria-label="About">\n' + face('art', 'portrait-art', 'About Art', t['art_h'], t['art_p'], 'profile/')
+             + face('voice', 'portrait-bw2', 'About Voice', t['voice_h'], t['voice_p'], 'voice/') + '</section>\n')
 
     def head(i, h, sub, extra=''):
         return '<div class="sec__head"><h2 id="%s-h">%s</h2><p>%s</p>%s</div>' % (i, h, e(sub), extra)
@@ -175,7 +166,7 @@ def page(L):
     o.append('</div></div></section>')
 
     _p = ''.join(o[i_prof:]); del o[i_prof:]
-    PROFILE_SECTION[L] = (_p.replace(head('profile', t['profile_h'], t['profile_sub']), '<div class="series__head wrap"><h1 id="profile-h">%s</h1><p class="series__count">%s</p></div>' % (t['profile_h'], e(t['profile_sub'])))
+    PAGE_SECTION['profile'][L] = (_p.replace(head('profile', t['profile_h'], t['profile_sub']), '<div class="series__head wrap"><h1 id="profile-h">%s</h1><p class="series__count">%s</p></div>' % (t['profile_h'], e(t['profile_sub'])))
                           .replace('="%sassets/' % A, '="../%sassets/' % A))
 
     # ---------- exhibition ----------
@@ -199,7 +190,8 @@ def page(L):
 </article>''' % dict(im=img(f), nm=e(nm), yr=yr, ds=e(ds)))
     o.append('</div></div></section>')
 
-    # ---------- voice ----------
+    # ---------- voice (a page of its own: voice/) ----------
+    i_voice = len(o)
     o.append('''<section class="voice" id="voice" aria-labelledby="voice-h">
   <div class="wrap voice__in">
     <div class="voice__head"><h2 id="voice-h">%s</h2><p class="s">%s</p><p>%s</p></div>
@@ -211,6 +203,10 @@ def page(L):
   <div class="card__detail" hidden><p class="meta">Career</p><h3>%(h)s</h3>%(b)s</div>
 </article>''' % dict(h=e(h), s=e(s), b=b))
     o.append('</div></div></section>')
+
+    _v = ''.join(o[i_voice:]); del o[i_voice:]
+    PAGE_SECTION['voice'][L] = (_v.replace('<h2 id="voice-h">', '<h1 id="voice-h">', 1).replace('</h2>', '</h1>', 1)
+                                .replace('="%sassets/' % A, '="../%sassets/' % A))
 
     # ---------- therapy ----------
     menu = ''.join('<li><span>%s</span><b>%s</b></li>' % (e(a), e(b)) for a, b in t['th_menu'])
@@ -280,5 +276,5 @@ open(ROOT + '/assets/favicon.svg', 'w').write('<svg xmlns="http://www.w3.org/200
 open(ROOT + '/.nojekyll', 'w').write('')
 open(ROOT + '/robots.txt', 'w').write('User-agent: *\nDisallow: /\n')
 series.build_series(ROOT, BASE_URL, ver)
-series.build_profile(ROOT, BASE_URL, ver, PROFILE_SECTION)
+series.build_pages(ROOT, BASE_URL, ver, PAGE_SECTION)
 print('built')
