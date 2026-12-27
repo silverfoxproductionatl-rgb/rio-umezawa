@@ -156,13 +156,10 @@ def page(L):
     # ---------- profile (a page of its own: profile/) ----------
     i_prof = len(o)
     o.append('<section class="sec sec--l wrap" id="profile" aria-labelledby="profile-h">' + head('profile', t['profile_h'], t['profile_sub']))
-    o.append('<div class="sec__body"><div class="prof"><img class="prof__img" src="%s" alt="RIO UMEZAWA" loading="lazy" %s><p class="prof__lead">%s</p></div><div class="grid grid--mini">' % (img('portrait-bw1'), wh('portrait-bw1'), e(t['profile_lead'])))
-    for p in PROFILE_CARDS:
+    o.append('<div class="sec__body"><div class="prof"><img class="prof__img" src="%s" alt="RIO UMEZAWA" loading="lazy" %s><p class="prof__lead">%s</p></div><div class="prof__text">' % (img('portrait-bw1'), wh('portrait-bw1'), e(t['profile_lead'])))
+    for p in PROFILE_CARDS:      # plain text sections, no cards (Revision 19)
         h, sub, body = p[L]
-        o.append('''<article class="card card--mini" data-card data-group="profile" data-layout="text" tabindex="0" role="button" aria-haspopup="dialog">
-  <h3>%(h)s</h3><span class="go">%(read)s <i>›</i></span>
-  <div class="card__detail" hidden><p class="meta">%(sub)s</p><h3>%(h)s</h3>%(body)s</div>
-</article>''' % dict(im=img(p['img']), wh=wh(p['img']), h=e(h), sub=e(sub), read=t['read'], body=paras(body)))
+        o.append('<section class="prof__sec"><h2>%s</h2>%s</section>' % (e(h), paras(body)))
     o.append('</div></div></section>')
 
     _p = ''.join(o[i_prof:]); del o[i_prof:]
