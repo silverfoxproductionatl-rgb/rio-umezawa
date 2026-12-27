@@ -587,3 +587,7 @@ a.cube__name:hover .cube__more,a.cube__name:focus-visible .cube__more{text-decor
 .sec--cube .sec__head{margin-top:0;margin-bottom:clamp(6px,1.2vw,14px)}
 .page-profile .sec{padding-top:0}
 .page-profile .series__head{margin-bottom:clamp(20px,3vw,34px)}
+/* ================= Revision 16 (2026-12-27): the two About cards are links (profile page, voice page); Voice moved to a page of its own ================= */
+.voice__head h1{font-size:clamp(32px,4.6vw,56px);font-weight:600;letter-spacing:-.02em;line-height:1.07}
+.page-voice .series{padding-top:var(--navh)}
+.page-voice .series__foot{margin-top:clamp(28px,4vw,44px)}
