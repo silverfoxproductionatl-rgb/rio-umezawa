@@ -39,9 +39,68 @@
   <nav aria-label="Menu"><a href="../#works">Art Works</a><a href="../profile/">Profile</a><a href="./" aria-current="page">Voice</a><a href="../#exhibition">Exhibition</a><a href="../#therapy">Art Therapy</a><a href="../#news">News</a><a href="../#contact">Contact</a></nav>
 </div>
 <main id="main" class="series">
-<section class="voice" id="voice" aria-labelledby="voice-h">
-  <div class="wrap voice__in">
-    <div class="voice__head"><h1 id="voice-h">Voice</h1><p class="s">Radio DJ, narrator, and MC</p><p>RIO made her debut as a radio DJ in 1998 and hosted regular programs for more than 15 years on FM Osaka, FM802, ZIP-FM, and the nationwide JFN network. She continues to work in Tokyo in radio, event hosting, and narration.</p></div>
+<section class="voice vp" id="voice" aria-labelledby="voice-h">
+<style>
+.vp{padding:clamp(40px,6vw,80px) 0 clamp(56px,8vw,104px)}
+.vp__hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(24px,4vw,56px);align-items:center}
+.vp__kick{display:flex;align-items:center;gap:12px;font-size:13px;letter-spacing:.22em;color:#a1a1a6}
+.vp__eq{display:inline-flex;align-items:flex-end;gap:3px;height:18px}
+.vp__eq i{width:3px;height:100%;background:#f5f5f7;border-radius:2px;transform-origin:bottom;animation:vpeq 1.1s ease-in-out infinite}
+.vp__eq i:nth-child(2){animation-delay:-.35s}.vp__eq i:nth-child(3){animation-delay:-.7s}.vp__eq i:nth-child(4){animation-delay:-.2s}.vp__eq i:nth-child(5){animation-delay:-.55s}
+@keyframes vpeq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.vp h1{font-size:clamp(64px,11vw,148px);font-weight:600;letter-spacing:-.04em;line-height:.95;margin:10px 0 0}
+.vp__hero .s{font-size:clamp(16px,1.8vw,21px);color:#a1a1a6;margin-top:14px}
+.vp__lead{font-size:15.5px;line-height:1.9;color:#d2d2d7;margin-top:16px;max-width:34em}
+.vp__now{display:flex;align-items:center;gap:14px;margin-top:26px;padding:14px 18px;border:1px solid #3a3a3c;border-radius:var(--r);max-width:34em}
+.vp__live{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:600;letter-spacing:.18em;white-space:nowrap}
+.vp__live::before{content:"";width:8px;height:8px;border-radius:50%;background:#fff;animation:vplive 1.6s ease-in-out infinite}
+@keyframes vplive{0%,100%{opacity:1;box-shadow:0 0 0 0 rgba(255,255,255,.55)}60%{opacity:.5;box-shadow:0 0 0 7px rgba(255,255,255,0)}}
+.vp__now span:last-child{font-size:13.5px;line-height:1.6;color:#d2d2d7}.vp__now b{color:#fff;font-weight:600}.vp__now small{display:block;font-size:12px;color:#a1a1a6}
+.vp__photo{border-radius:calc(var(--r) + 6px);overflow:hidden;aspect-ratio:5/4;background:#1d1d1f}
+.vp__photo img{width:100%;height:100%;object-fit:cover;object-position:35% 30%;filter:grayscale(1) contrast(1.05)}
+.vp__quote{margin:clamp(48px,7vw,96px) auto 0;max-width:900px;text-align:center}
+.vp__quote p{font-size:clamp(22px,3.3vw,40px);font-weight:600;line-height:1.5;letter-spacing:-.01em}
+.vp__quote cite{display:block;margin-top:16px;font-style:normal;font-size:13.5px;color:#a1a1a6}
+.vp__steps{list-style:none;padding:0;margin:clamp(40px,6vw,72px) 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;border-top:1px solid #3a3a3c}
+.vp__steps li{position:relative;padding:22px 18px 0 0}
+.vp__steps li::before{content:"";position:absolute;left:0;top:-4px;width:7px;height:7px;border-radius:50%;background:#f5f5f7}
+.vp__steps b{display:block;font-size:clamp(18px,2vw,24px);font-weight:600;letter-spacing:-.01em}
+.vp__steps span{display:block;margin-top:8px;font-size:13px;line-height:1.75;color:#a1a1a6}
+.vp__sec{margin-top:clamp(56px,8vw,104px);text-align:center}
+.vp__sec h2{font-size:clamp(28px,3.6vw,44px);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.vp__sec .s{font-size:14px;color:#a1a1a6;margin-top:8px}
+.vp__marq{margin-top:26px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.vp__track{display:flex;width:max-content;animation:vpmarq 70s linear infinite}
+.vp__track--rev{animation-direction:reverse;animation-duration:95s}
+.vp__track span{flex:none;padding:8px 0;font-size:clamp(20px,2.6vw,34px);font-weight:600;letter-spacing:-.01em;white-space:nowrap}
+.vp__track span::after{content:"/";margin:0 .7em;color:#48484a;font-weight:300}
+.vp__track--rev span{color:#8e8e93;font-weight:500}
+@keyframes vpmarq{to{transform:translateX(-50%)}}
+.vp .grid--voice{margin-top:26px;text-align:left}
+@media (max-width:860px){
+  .vp__hero{grid-template-columns:1fr}.vp__photo{order:-1;aspect-ratio:16/10}
+  .vp__steps{grid-template-columns:1fr;border-top:0;border-left:1px solid #3a3a3c;margin-left:4px}
+  .vp__steps li{padding:0 0 22px 20px}.vp__steps li::before{left:-4px;top:8px}
+  .vp__now{flex-direction:column;align-items:flex-start;gap:8px}
+}
+@media (prefers-reduced-motion:reduce){.vp__eq i,.vp__live::before,.vp__track{animation:none}.vp__track{flex-wrap:wrap;width:auto;justify-content:center}.vp__track [aria-hidden]{display:none}}
+</style>
+<div class="wrap">
+  <div class="vp__hero">
+    <div class="vp__copy">
+      <p class="vp__kick"><span class="vp__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>DJ RIO</p>
+      <h1 id="voice-h">Voice</h1>
+      <p class="s">Radio DJ, narrator, and MC</p>
+      <p class="vp__lead">RIO made her debut as a radio DJ in 1998 and hosted regular programs for more than 15 years on FM Osaka, FM802, ZIP-FM, and the nationwide JFN network. She continues to work in Tokyo in radio, event hosting, and narration.</p>
+      <p class="vp__now"><span class="vp__live">ON AIR</span><span><b>Inter FM</b> “はなさく生命 presents Bloom Your Life”<small>with Anna Umemiya and Rio Umezawa</small></span></p>
+    </div>
+    <div class="vp__photo"><img src="../../assets/img/portrait-voice.webp" alt="DJ RIO" width="1000" height="600"></div>
+  </div>
+  <blockquote class="vp__quote"><p>“Her vocals were horrible, but her talk between songs was hilarious and I loved her voice.”</p><cite>The producer of community radio station YES-fm, 1998</cite></blockquote>
+  <ol class="vp__steps"><li><b>1998</b><span>Discovered while singing in a band, she made a sudden debut as a radio DJ.</span></li><li><b>1999 to 2000</b><span>Assistant on a musician’s program on FM802, then regular programs on FM Osaka and ZIP-FM after winning an audition.</span></li><li><b>15+ years</b><span>Regular programs on FM Osaka, FM802, ZIP-FM, and the nationwide JFN network, along with TV appearances, event MC work, and narration.</span></li><li><b>2014</b><span>Moved to Tokyo to commit to her career as an artist.</span></li><li><b>Now</b><span>Continues to work in Tokyo as a radio DJ, event MC, and narrator.</span></li></ol>
+</div>
+<div class="vp__sec"><h2>Interviews</h2><p class="s">Musicians from Japan and abroad she has interviewed on air</p><div class="vp__marq"><div class="vp__track"><span>Mariah Carey</span><span>Elvis Costello</span><span>Diana Krall</span><span>Toots Thielemans</span><span>Jason Mraz</span><span>Jamie Cullum</span><span>John Legend</span><span>Kasabian</span><span>Hoobastank</span><span>SUM 41</span><span>Donavon Frankenreiter</span><span>Bluey Maunick (Incognito)</span><span>Giovanni Allevi</span><span>Duffy</span><span>Brian (Backstreet Boys)</span><span>Amerie</span><span>Che’Nelle</span><span>Jesse Harris</span><span>Giovanca</span><span>Wouter Hamel</span><span>Roger Joseph Manning Jr.</span><span aria-hidden="true">Mariah Carey</span><span aria-hidden="true">Elvis Costello</span><span aria-hidden="true">Diana Krall</span><span aria-hidden="true">Toots Thielemans</span><span aria-hidden="true">Jason Mraz</span><span aria-hidden="true">Jamie Cullum</span><span aria-hidden="true">John Legend</span><span aria-hidden="true">Kasabian</span><span aria-hidden="true">Hoobastank</span><span aria-hidden="true">SUM 41</span><span aria-hidden="true">Donavon Frankenreiter</span><span aria-hidden="true">Bluey Maunick (Incognito)</span><span aria-hidden="true">Giovanni Allevi</span><span aria-hidden="true">Duffy</span><span aria-hidden="true">Brian (Backstreet Boys)</span><span aria-hidden="true">Amerie</span><span aria-hidden="true">Che’Nelle</span><span aria-hidden="true">Jesse Harris</span><span aria-hidden="true">Giovanca</span><span aria-hidden="true">Wouter Hamel</span><span aria-hidden="true">Roger Joseph Manning Jr.</span></div></div><div class="vp__marq"><div class="vp__track vp__track--rev"><span>Keisuke Kuwata</span><span>Yuko Hara</span><span>Yumi Matsutoya</span><span>Mr.Children</span><span>Motoharu Sano</span><span>Tsuyoshi Nagabuchi</span><span>Eikichi Yazawa</span><span>Tatsuro Yamashita</span><span>Mariya Takeuchi</span><span>Hiroto Komoto</span><span>Tamio Okuda</span><span>Masaharu Fukuyama</span><span>TVXQ</span><span>EXILE</span><span>Sandaime J SOUL BROTHERS from EXILE TRIBE</span><span>GENERATIONS from EXILE TRIBE</span><span>Taemin (SHINee)</span><span>B’z</span><span>GLAY</span><span>KinKi Kids</span><span>LiSA</span><span>MISIA</span><span>Perfume</span><span>Yuzu</span><span>THE BOOM</span><span>Suga Shikao</span><span>Sukima Switch</span><span>Motohiro Hata</span><span>Masayoshi Yamazaki</span><span>Kazuyoshi Saito</span><span>Yusuke Chiba</span><span>Takeshi Kobayashi</span><span aria-hidden="true">Keisuke Kuwata</span><span aria-hidden="true">Yuko Hara</span><span aria-hidden="true">Yumi Matsutoya</span><span aria-hidden="true">Mr.Children</span><span aria-hidden="true">Motoharu Sano</span><span aria-hidden="true">Tsuyoshi Nagabuchi</span><span aria-hidden="true">Eikichi Yazawa</span><span aria-hidden="true">Tatsuro Yamashita</span><span aria-hidden="true">Mariya Takeuchi</span><span aria-hidden="true">Hiroto Komoto</span><span aria-hidden="true">Tamio Okuda</span><span aria-hidden="true">Masaharu Fukuyama</span><span aria-hidden="true">TVXQ</span><span aria-hidden="true">EXILE</span><span aria-hidden="true">Sandaime J SOUL BROTHERS from EXILE TRIBE</span><span aria-hidden="true">GENERATIONS from EXILE TRIBE</span><span aria-hidden="true">Taemin (SHINee)</span><span aria-hidden="true">B’z</span><span aria-hidden="true">GLAY</span><span aria-hidden="true">KinKi Kids</span><span aria-hidden="true">LiSA</span><span aria-hidden="true">MISIA</span><span aria-hidden="true">Perfume</span><span aria-hidden="true">Yuzu</span><span aria-hidden="true">THE BOOM</span><span aria-hidden="true">Suga Shikao</span><span aria-hidden="true">Sukima Switch</span><span aria-hidden="true">Motohiro Hata</span><span aria-hidden="true">Masayoshi Yamazaki</span><span aria-hidden="true">Kazuyoshi Saito</span><span aria-hidden="true">Yusuke Chiba</span><span aria-hidden="true">Takeshi Kobayashi</span></div></div></div>
+<div class="wrap vp__sec"><h2>Career</h2><p class="s">Tap an item to open the full list</p>
     <div class="grid grid--voice"><article class="card card--dark" data-card data-group="voice" data-layout="text" tabindex="0" role="button" aria-haspopup="dialog">
   <h3>Current program</h3><p>Inter FM</p><span class="go"><i>›</i></span>
   <div class="card__detail" hidden><p class="meta">Career</p><h3>Current program</h3><h4>Radio</h4><ul><li>Inter FM, “はなさく生命 presents Bloom Your Life” with Anna Umemiya and Rio Umezawa</li></ul></div>
