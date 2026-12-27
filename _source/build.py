@@ -19,6 +19,8 @@ def fdate(d, L):
     if L == 'ja': return '%s年%d月%d日' % (y, int(m), int(dd))
     return '%s %d, %s' % (['January','February','March','April','May','June','July','August','September','October','November','December'][int(m)-1], int(dd), y)
 
+PROFILE_SECTION = {}
+
 def page(L):
     t = T[L]; A = '' if L == 'ja' else '../'
     img = lambda n, ext='webp': '%sassets/img/%s.%s' % (A, n, ext)
@@ -63,7 +65,7 @@ def page(L):
            loc='ja_JP' if L == 'ja' else 'en_US', ld=json.dumps(ld, ensure_ascii=False),
            skip='本文へ' if L == 'ja' else 'Skip to content'))
     # ---------- nav ----------
-    navlinks = ''.join('<a href="#%s">%s</a>' % (i, n) for i, n in t['nav'])
+    navlinks = ''.join('<a href="%s">%s</a>' % ('profile/' if i == 'profile' else '#' + i, n) for i, n in t['nav'])
     o.append('''<header class="nav" id="nav">
   <a class="nav__logo" href="#top" aria-label="RIO UMEZAWA"><img src="%(lg)s" alt="RIO UMEZAWA" width="800" height="84"><span class="tag">%(tag)s</span></a>
   <nav class="nav__links" aria-label="%(menu)s">%(links)s</nav>
@@ -138,7 +140,8 @@ def page(L):
     # ---------- works ----------
     tabs = ''.join('<button role="tab" aria-selected="%s" aria-controls="wp-%s" id="wt-%s" data-tab="%s">%s</button>' % ('true' if i == 0 else 'false', c, c, c, n) for i, (c, n, _) in enumerate(WORKS))
     i_works = len(o)
-    o.append('<section class="sec sec--r sec--cube wrap" id="works" aria-labelledby="works-h">')
+    o.append('<section class="sec sec--r sec--cube wrap" id="works" aria-labelledby="works-h">' + head('works', t['works_h'], t['works_sub'],
+             '<div class="tabs" role="tablist" aria-label="%s">%s</div>' % (t['series'], tabs)))
     o.append('<div class="sec__body">')
     for i, (c, cn, items) in enumerate(WORKS):
         o.append('<div class="grid grid--works" role="tabpanel" id="wp-%s" aria-labelledby="wt-%s" data-href="works/%s/" data-count="%d"%s>' % (c, c, c, len(series.ALL[c]), '' if i == 0 else ' hidden'))
@@ -154,13 +157,13 @@ def page(L):
 </article>''' % dict(c=c, th=img('w-' + f + '-t'), full=img('w-' + f), alt=e('%s %s (%s)' % (en, ja, cn)), t1=e(t1), t2=e(t2),
                      l2='en' if L == 'ja' else 'ja', cn=cn, sz=t['size'], size=size, md=t['medium'], med=e(mj if L == 'ja' else me)))
         o.append('</div>')
-    o.append('</div>' + head('works', t['works_h'], t['works_sub'],
-             '<div class="tabs" role="tablist" aria-label="%s">%s</div>' % (t['series'], tabs)) + '</section>')
-    # page order: Art Works (cube), the two About cards, hero, News
+    o.append('</div></section>')
+    # page order: Art Works (heading, series buttons, cube), the two About cards, News, hero
     _h, _f, _n, _w = o[i_faces - 1:i_faces], o[i_faces:i_news], o[i_news:i_works], o[i_works:]
-    o[i_faces - 1:] = _w + _f + _h + _n
+    o[i_faces - 1:] = _w + _f + _n + _h
 
-    # ---------- profile ----------
+    # ---------- profile (a page of its own: profile/) ----------
+    i_prof = len(o)
     o.append('<section class="sec sec--l wrap" id="profile" aria-labelledby="profile-h">' + head('profile', t['profile_h'], t['profile_sub']))
     o.append('<div class="sec__body"><div class="prof"><img class="prof__img" src="%s" alt="RIO UMEZAWA" loading="lazy" %s><p class="prof__lead">%s</p></div><div class="grid grid--mini">' % (img('portrait-bw1'), wh('portrait-bw1'), e(t['profile_lead'])))
     for p in PROFILE_CARDS:
@@ -170,6 +173,10 @@ def page(L):
   <div class="card__detail" hidden><p class="meta">%(sub)s</p><h3>%(h)s</h3>%(body)s</div>
 </article>''' % dict(im=img(p['img']), wh=wh(p['img']), h=e(h), sub=e(sub), read=t['read'], body=paras(body)))
     o.append('</div></div></section>')
+
+    _p = ''.join(o[i_prof:]); del o[i_prof:]
+    PROFILE_SECTION[L] = (_p.replace(head('profile', t['profile_h'], t['profile_sub']), '<div class="series__head wrap"><h1 id="profile-h">%s</h1><p class="series__count">%s</p></div>' % (t['profile_h'], e(t['profile_sub'])))
+                          .replace('="%sassets/' % A, '="../%sassets/' % A))
 
     # ---------- exhibition ----------
     o.append('<section class="sec sec--r wrap" id="exhibition" aria-labelledby="exhibition-h">' + head('exhibition', t['ex_h'], t['ex_sub']))
@@ -273,4 +280,5 @@ open(ROOT + '/assets/favicon.svg', 'w').write('<svg xmlns="http://www.w3.org/200
 open(ROOT + '/.nojekyll', 'w').write('')
 open(ROOT + '/robots.txt', 'w').write('User-agent: *\nDisallow: /\n')
 series.build_series(ROOT, BASE_URL, ver)
+series.build_profile(ROOT, BASE_URL, ver, PROFILE_SECTION)
 print('built')
