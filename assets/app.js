@@ -121,6 +121,14 @@
     modal.querySelector('.modal__bg').style.opacity = '';
   }
 
+  /* a link inside the floating card that points to a section of this page: close the card, then go there */
+  modal.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'); if (!a) return;
+    var to = document.getElementById(a.getAttribute('href').slice(1)); if (!to) return;
+    e.preventDefault(); close();
+    setTimeout(function () { to.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' }); }, reduce ? 30 : 320);
+  });
+
   /* open / close triggers */
   var dragged = false;
   document.addEventListener('click', function (e) {
@@ -260,8 +268,9 @@
     cube.appendChild(g);
   });
   var hint = document.createElement('p'); hint.className = 'cube-hint';
-  hint.textContent = ja ? '上下左右にスワイプ・ドラッグすると、くるくる回ります。作品をタップすると拡大し、タイトルが表示されます。' : 'Swipe or drag in any direction to spin the cube. Tap a work to enlarge it and see its title.';
-  wrap.parentNode.insertBefore(hint, wrap.nextSibling);
+  hint.textContent = ja ? 'キューブは上下左右にスワイプすると回ります。作品をタップすると拡大、中央のシリーズ名からそのシリーズの全作品へ。' : 'Swipe the cube in any direction to spin it. Tap a work to enlarge it, or tap the series name in the middle to see every work in that series.';
+  var wh = document.querySelector('#works .sec__head');      /* the hint sits under the series buttons, below the cube */
+  if (wh) wh.appendChild(hint); else wrap.parentNode.insertBefore(hint, wrap.nextSibling);
 
   var tabsEl = document.querySelector('.tabs'), tabs = [];
   if (tabsEl) {
@@ -406,7 +415,7 @@
     }, { passive: true });
     function end() { if (!touching) return; touching = false; set(0, 0, false); }
     el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
-    el.addEventListener('click', function (e) { if (moved) { e.preventDefault(); moved = false; } });
+    el.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } });
   });
 })();
 /* Series pages: every series opens with its own entrance. Acrylics rain down from above, Abstract is dealt in from the right and swings open, Miniature bursts out from the center, Wooden board fans out from a stacked deck, Etching / Lithograph rises from below, Grid sweeps in from the left. */
