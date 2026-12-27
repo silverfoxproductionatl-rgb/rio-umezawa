@@ -156,9 +156,9 @@ def page(L):
         o.append('</div>')
     o.append('</div>' + head('works', t['works_h'], t['works_sub'],
              '<div class="tabs" role="tablist" aria-label="%s">%s</div>' % (t['series'], tabs)) + '</section>')
-    # page order: hero, Art Works (cube), the two About cards, News
-    _f, _n, _w = o[i_faces:i_news], o[i_news:i_works], o[i_works:]
-    o[i_faces:] = _w + _f + _n
+    # page order: Art Works (cube), the two About cards, hero, News
+    _h, _f, _n, _w = o[i_faces - 1:i_faces], o[i_faces:i_news], o[i_news:i_works], o[i_works:]
+    o[i_faces - 1:] = _w + _f + _h + _n
 
     # ---------- profile ----------
     o.append('<section class="sec sec--l wrap" id="profile" aria-labelledby="profile-h">' + head('profile', t['profile_h'], t['profile_sub']))
