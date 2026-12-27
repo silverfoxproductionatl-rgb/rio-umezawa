@@ -140,6 +140,9 @@ PX = {'profile': {'og': 'portrait-bw1', 'main': 'class="series"',
       'news': {'og': 'nw33358-0', 'main': 'class="series"',
                'ja': dict(title='News | RIO UMEZAWA お知らせ(リニューアル提案サンプル)', desc='RIO UMEZAWA(梅澤リオ)のお知らせ。展覧会、アートフェア、声の仕事のニュース一覧。', home='ホームに戻る'),
                'en': dict(title='News | RIO UMEZAWA (Redesign Proposal Sample)', desc='News from RIO UMEZAWA: exhibitions, art fairs, and voice work.', home='Back to home')},
+      'exhibition': {'og': 'ex-solo', 'main': 'class="series"',
+                     'ja': dict(title='Exhibition | RIO UMEZAWA 展覧会の記録(リニューアル提案サンプル)', desc='RIO UMEZAWA(梅澤リオ)の展覧会の記録。個展、グループ展、アートフェア、ワークショップ。', home='ホームに戻る'),
+                     'en': dict(title='Exhibition | RIO UMEZAWA (Redesign Proposal Sample)', desc='Exhibition history of RIO UMEZAWA: solo exhibitions, group exhibitions, art fairs, and workshops.', home='Back to home')},
       'therapy': {'og': 'portrait-bw1', 'main': 'class="series"',
                 'ja': dict(title='Art Therapy | RIO UMEZAWA アートセラピー(リニューアル提案サンプル)', desc='RIO UMEZAWA(梅澤リオ)のアートセラピー。内容、スケジュール、メニュー、アクセスをご覧いただけます。', home='ホームに戻る'),
                 'en': dict(title='Art Therapy | RIO UMEZAWA (Redesign Proposal Sample)', desc='Art therapy sessions with RIO UMEZAWA: what it is, the schedule, the menu, and how to get there.', home='Back to home')},
@@ -185,7 +188,7 @@ def ex_page(L, x, BASE_URL, ver):
     items = ''.join('<li>%s</li>' % e(s.strip()) for s in x[L + '_items'].strip().split('\n') if s.strip())
     return (top(L, A, H, other, path, 'exhibition/%s/' % eid, tx['title'] % name, tx['desc'] % name, x['img'], x['img'], 'page-series page-ex', 'class="series wrap"', None, BASE_URL, ver)
             + '''<div class="series__head">
-  <p class="series__back"><a href="%(H)s#exhibition">‹ %(back)s</a></p>
+  <p class="series__back"><a href="../">‹ %(back)s</a></p>
   <h1>%(name)s</h1>
   <p class="series__count">%(sub)s</p>
   <nav class="tabs" aria-label="%(types)s">%(pills)s</nav>
@@ -194,7 +197,7 @@ def ex_page(L, x, BASE_URL, ver):
   <img class="ex__img" src="%(A)sassets/img/%(img)s.webp" alt="%(name)s RIO UMEZAWA" width="%(w)d" height="%(h)d">
   <ul class="ex__list">%(items)s</ul>
 </div>
-<p class="series__foot"><a class="btn btn--line" href="%(H)s#exhibition">‹ %(back)s</a><a class="btn btn--solid" href="%(H)s#contact">%(contact)s</a></p>
+<p class="series__foot"><a class="btn btn--line" href="../">‹ %(back)s</a><a class="btn btn--solid" href="%(H)s#contact">%(contact)s</a></p>
 ''' % dict(H=H, A=A, back=tx['back'], name=e(name), sub=e(t['ex_sub']), types=tx['types'], pills=pills, img=x['img'], w=im[0], h=im[1], items=items, contact=t['contact'])
             + bottom(L, A, H, ver))
 
