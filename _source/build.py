@@ -266,7 +266,10 @@ def page(L):
            note=e(t['th_note']), ah=t['th_access_h'], acc='<br>'.join(e(a) for a in t['th_access']), cta=t['th_cta'], map=t['th_map'],
            q='%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E4%B8%89%E8%BB%92%E8%8C%B6%E5%B1%8B2-34-1'))
     PAGE_SECTION['therapy'][L] = (_th.replace(head('therapy', t['th_h'], t['th_sub']), '<div class="series__head" style="margin-bottom:clamp(20px,3vw,34px)"><h1 id="therapy-h">%s</h1><p class="series__count">%s</p></div>' % (t['th_h'], e(t['th_sub'])))
-                                  .replace('href="#contact"', 'href="../#contact"').replace('="%sassets/' % A, '="../%sassets/' % A))
+                                  .replace('href="#contact"', 'href="../#contact"'))
+    # the meditation photo behind the whole Art Therapy page at 25 percent (Revision 26)
+    PAGE_SECTION['therapy'][L] = ('<div style="position:relative;overflow:hidden;padding-bottom:clamp(32px,5vw,64px)"><img src="%s" alt="" aria-hidden="true" width="1600" height="1066" style="position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover;object-position:50%% 28%%;opacity:.25"><div style="position:relative">%s</div></div>'
+                                  % (img('therapy-bg'), PAGE_SECTION['therapy'][L])).replace('="%sassets/' % A, '="../%sassets/' % A)
 
     # ---------- contact ----------
     sns = ''.join('<a class="btn btn--line" href="%s" target="_blank" rel="noopener">%s ↗</a>' % (u, n) for n, u in SNS)
