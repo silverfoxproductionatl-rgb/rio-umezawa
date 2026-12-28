@@ -253,9 +253,9 @@ She had given up most of her voice work, but clients kept asking for her voice. 
 Today RIO UMEZAWA works as an artist and also as a radio DJ, event host, and narrator. She teaches communication and practices art therapy as well.'''
 
 PROFILE_CARDS = [
- dict(id='bio', img='portrait-bio', ja=('略歴','Biography',BIO_JA), en=('Biography','RIO UMEZAWA',BIO_EN)),
- dict(id='art', img='portrait-art', ja=('画家としての歩み','Art',ART_JA), en=('Path as an artist','Art',ART_EN)),
- dict(id='voice', img='portrait-voice', ja=('声の仕事の歩み','Voice',VOICE_JA), en=('Path in voice work','Voice',VOICE_EN)),
+ dict(id='bio', img='rio-painter', ja=('略歴','Biography',BIO_JA), en=('Biography','RIO UMEZAWA',BIO_EN)),
+ dict(id='art', img='rio-painter', ja=('画家としての歩み','Art',ART_JA), en=('Path as an artist','Art',ART_EN)),
+ dict(id='voice', img='rio-voice-close', ja=('声の仕事の歩み','Voice',VOICE_JA), en=('Path in voice work','Voice',VOICE_EN)),
 ]
 
 # ---------- EXHIBITIONS ----------

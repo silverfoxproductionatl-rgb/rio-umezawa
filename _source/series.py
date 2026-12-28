@@ -132,10 +132,10 @@ def series_page(L, slug, name, BASE_URL, ver):
     return ''.join(o)
 
 # Pages that used to be sections of the home page (JP: profile/, voice/; EN: en/profile/, en/voice/)
-PX = {'profile': {'og': 'portrait-bw1', 'main': 'class="series"',
+PX = {'profile': {'og': 'rio-profile-share', 'main': 'class="series"',
                   'ja': dict(title='Profile | RIO UMEZAWA プロフィール(リニューアル提案サンプル)', desc='画家・ラジオDJ RIO UMEZAWA(梅澤リオ)のプロフィール。経歴、受賞歴、展覧会歴をご覧いただけます。', home='ホームに戻る'),
                   'en': dict(title='Profile | RIO UMEZAWA (Redesign Proposal Sample)', desc='Profile of RIO UMEZAWA, an artist and radio DJ based in Tokyo: her biography, awards, and exhibition history.', home='Back to home')},
-      'voice': {'og': 'portrait-bw2', 'main': 'class="series"',
+      'voice': {'og': 'rio-voice-card', 'main': 'class="series"',
                 'ja': dict(title='Voice | DJ RIO 声の仕事(リニューアル提案サンプル)', desc='RIO UMEZAWA(梅澤リオ)の声の仕事。ラジオDJ、ナレーター、司会・MC、話し方講師としての経歴をご覧いただけます。', home='ホームに戻る'),
                 'en': dict(title='Voice | DJ RIO (Redesign Proposal Sample)', desc='Voice work by RIO UMEZAWA as a radio DJ, narrator, event host, and communication instructor.', home='Back to home')},
       'news': {'og': 'nw33358-0', 'main': 'class="series"',
@@ -144,7 +144,7 @@ PX = {'profile': {'og': 'portrait-bw1', 'main': 'class="series"',
       'exhibition': {'og': 'ex-solo', 'main': 'class="series"',
                      'ja': dict(title='Exhibition | RIO UMEZAWA 展覧会の記録(リニューアル提案サンプル)', desc='RIO UMEZAWA(梅澤リオ)の展覧会の記録。個展、グループ展、アートフェア、ワークショップ。', home='ホームに戻る'),
                      'en': dict(title='Exhibition | RIO UMEZAWA (Redesign Proposal Sample)', desc='Exhibition history of RIO UMEZAWA: solo exhibitions, group exhibitions, art fairs, and workshops.', home='Back to home')},
-      'therapy': {'og': 'portrait-bw1', 'main': 'class="series"',
+      'therapy': {'og': 'rio-meditation-share', 'main': 'class="series"',
                 'ja': dict(title='Art Therapy | RIO UMEZAWA アートセラピー(リニューアル提案サンプル)', desc='RIO UMEZAWA(梅澤リオ)のアートセラピー。内容、スケジュール、メニュー、アクセスをご覧いただけます。', home='ホームに戻る'),
                 'en': dict(title='Art Therapy | RIO UMEZAWA (Redesign Proposal Sample)', desc='Art therapy sessions with RIO UMEZAWA: what it is, the schedule, session fees, and how to get there.', home='Back to home')},
       'products': {'og': 'prod1', 'main': 'class="series"',
