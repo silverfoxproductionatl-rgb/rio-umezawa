@@ -234,6 +234,7 @@
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest ? ev.target.closest('a') : null;
     if (a && /\/exhibition\/$/.test(a.pathname) && a.textContent.trim() === 'Exhibition') { try { sessionStorage.setItem('exCover', '1'); } catch (e) {} }
+    if (a && /\/products\/$/.test(a.pathname) && !a.classList.contains('lang')) { try { sessionStorage.setItem('prCover', '1'); } catch (e) {} }
   }, true);
   /* remember a press on the Art Works menu button, on every page */
   document.addEventListener('click', function (ev) {
@@ -242,6 +243,7 @@
   }, true);
   if (root.getAttribute('data-cover') === 'pf') { drawCover(); return; }
   if (root.getAttribute('data-cover') === 'ex') { wallCover(); return; }
+  if (root.getAttribute('data-cover') === 'pr') { fallCover(); return; }
   if (grids.length !== 6 || !('PointerEvent' in window)) { if (AW) antsCover(true); else coverDone(); return; }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ja = root.lang === 'ja';
@@ -662,6 +664,68 @@
       };
       craf = requestAnimationFrame(frame);
     }
+  }
+  /* Products cover (Revision 46): the goods, cut out on white, float down slowly, swaying, and settle */
+  function fallCover() {
+    var c, craf = 0, closed = false, timer = 0;
+    var EV = ['click', 'keydown', 'wheel', 'touchmove'];
+    function finish() {
+      if (closed) return; closed = true; clearTimeout(timer); coverDone();
+      EV.forEach(function (ev) { window.removeEventListener(ev, finish); });
+      if (!c) return;
+      c.classList.add('out');
+      setTimeout(function () { cancelAnimationFrame(craf); if (c.parentNode) c.parentNode.removeChild(c); }, 950);
+    }
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { coverDone(); return; }
+      c = document.createElement('div'); c.className = 'cover cover--grid cover--fall'; c.setAttribute('aria-hidden', 'true');
+      var cap = document.createElement('div'); cap.className = 'cover__cap'; cap.textContent = 'PRODUCTS'; c.appendChild(cap);
+      var nm = document.createElement('div'); nm.className = 'cover__name'; nm.textContent = 'RIO UMEZAWA'; c.appendChild(nm);
+      var sk = document.createElement('button'); sk.className = 'cover__skip'; sk.type = 'button'; sk.tabIndex = -1; sk.textContent = 'SKIP'; c.appendChild(sk);
+      document.body.appendChild(c);
+      EV.forEach(function (ev) { window.addEventListener(ev, finish, { passive: true }); });
+      timer = setTimeout(finish, 11000);
+      var base = document.querySelector('script[src*="app.js"]').src.replace(/app\.js.*$/, 'img/fl-');
+      var W = window.innerWidth, H = window.innerHeight, wide = W > H * .9;
+      /* [file, resting x, resting y (share of the screen), size (share of one cell), start delay, goods = 1] */
+      var at = wide
+        ? [['tote1', .2, .25, 1, .1, 1], ['mug', .5, .2, .78, 1.0, 1], ['tote2', .8, .27, 1, .45, 1], ['rice', .22, .62, .98, .8, 1], ['tote3', .5, .57, 1, .25, 1], ['cd', .79, .65, .7, 1.25, 1],
+           ['butterfly', .355, .11, .34, .6], ['ladybug', .645, .42, .16, 1.5], ['cat', .93, .48, .28, 1.1], ['dragonfly', .08, .44, .34, .35]]
+        : [['tote1', .28, .17, 1, .1, 1], ['mug', .74, .2, .8, 1.0, 1], ['rice', .27, .43, .96, .8, 1], ['tote2', .73, .42, 1, .35, 1], ['tote3', .3, .68, 1, .25, 1], ['cd', .73, .66, .72, 1.25, 1],
+           ['butterfly', .52, .07, .36, .6], ['ladybug', .5, .55, .17, 1.5], ['cat', .91, .54, .26, 1.1], ['dragonfly', .09, .3, .34, .5]];
+      var cell = wide ? Math.min(W * .25, H * .34) : Math.min(W * .43, H * .23);
+      var items = at.map(function (d, i) {
+        var im = new Image(); im.alt = ''; im.className = 'cover__fl' + (d[5] ? ' cover__fl--goods' : '');
+        var s = cell * d[3]; im.style.width = im.style.height = s + 'px';
+        im.style.transform = 'translate3d(' + (-2 * s) + 'px,0,0)';
+        c.appendChild(im);
+        return { el: im, x: d[1] * W - s / 2, y: d[2] * H - s / 2, s: s, d: d[4], ph: i * 1.9, side: i % 2 ? 1 : -1, file: d[0] };
+      });
+      var left = items.length, t0 = 0, DUR = 5;
+      function start() {
+        if (closed) return;
+        clearTimeout(timer); timer = setTimeout(finish, 7600);
+        var frame = function (now) {
+          if (!t0) t0 = now;
+          var t = (now - t0) / 1000;
+          items.forEach(function (p) {
+            var k = Math.max(0, Math.min(1, (t - p.d) / DUR)), e = Math.sin(k * Math.PI / 2), calm = 1 - e * .8;
+            var sway = Math.sin(t * 1.7 + p.ph);
+            var y = -p.s - 20 + (p.y + p.s + 20) * e + Math.sin(t * 1.3 + p.ph) * 6 * e;
+            var x = p.x + sway * p.side * (6 + p.s * .22 * calm);
+            p.el.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + (Math.cos(t * 1.7 + p.ph) * p.side * (3 + 9 * calm)).toFixed(2) + 'deg)';
+          });
+          if (t > 3.6) c.classList.add('named');
+          if (!closed) craf = requestAnimationFrame(frame);
+        };
+        craf = requestAnimationFrame(frame);
+      }
+      items.forEach(function (p) {
+        p.el.onload = function () { if (--left === 0) start(); };
+        p.el.onerror = function () { p.el.style.display = 'none'; if (--left === 0) start(); };
+        p.el.src = base + p.file + '.webp?v=1';
+      });
+    } catch (e) { finish(); }
   }
   function antsCover(aw) {
   try {

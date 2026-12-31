@@ -666,3 +666,13 @@ html[data-cover="ex"]:not(.cover-done) body::before{background:#f2efea}
 .cover--wall .cover__cap{bottom:calc(5vh + 40px + env(safe-area-inset-bottom));color:#4a443c}
 .cover--wall.named .cover__name,.cover--wall.named .cover__cap{opacity:1}
 .cover--wall .cover__skip{color:#5f584e}
+
+/* Revision 46: Products cover, cut out goods floating down on white */
+html[data-cover="pr"]:not(.cover-done) body::before{background:#fdfcfa}
+.cover--fall{background:#fdfcfa;overflow:hidden}
+.cover__fl{position:absolute;left:0;top:0;max-width:none;object-fit:contain;will-change:transform;pointer-events:none}
+.cover--fall .cover__fl--goods{filter:drop-shadow(0 14px 18px rgba(90,70,45,.2))}
+.cover--fall .cover__name{bottom:calc(4vh + env(safe-area-inset-bottom));transition:opacity .8s}
+.cover--fall .cover__cap{bottom:calc(4vh + 40px + env(safe-area-inset-bottom));transition:opacity .8s}
+.cover--fall.named .cover__name,.cover--fall.named .cover__cap{opacity:1}
+@media(max-width:600px){.cover--fall .cover__name{bottom:calc(8vh + env(safe-area-inset-bottom))}.cover--fall .cover__cap{bottom:calc(8vh + 40px + env(safe-area-inset-bottom))}}

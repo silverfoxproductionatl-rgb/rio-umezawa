@@ -367,6 +367,13 @@ for _f in ('exhibition/index.html', 'en/exhibition/index.html'):
     assert _s.count('</head>') == 1
     open(_p, 'w', encoding='utf-8').write(_s.replace('</head>', _j))
 
+# Revision 46: any link to the products page opens it behind a cover in which the goods float down on white
+for _f in ('products/index.html', 'en/products/index.html'):
+    _p = os.path.join(ROOT, _f); _s = open(_p, encoding='utf-8').read()
+    _j = "<script>try{if(sessionStorage.getItem('prCover')){sessionStorage.removeItem('prCover');var h=document.documentElement;h.classList.remove('cover-done');h.setAttribute('data-cover','pr')}}catch(e){}</script>\n</head>"
+    assert _s.count('</head>') == 1
+    open(_p, 'w', encoding='utf-8').write(_s.replace('</head>', _j))
+
 # Revision 43: which opening cover the home page shows. 'grid' = GRID works on every visit (current).
 # The first cover (works gathering like ants into RIO) is kept in assets/app.js: set 'ants' to bring it back, or 'alternate' to take turns.
 HOME_COVER = 'grid'
