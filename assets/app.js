@@ -354,6 +354,128 @@
   if ('IntersectionObserver' in window) new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && auto) run(); }).observe(wrap);
   else { visible = true; run(); }
 
+  /* ---------- opening cover 2: a black grid rushes over a white screen, her GRID works surface from it, and one bursts forward ---------- */
+  function gridCover() {
+    var c, craf = 0, closed = false, timer = 0, gl = null;
+    var EV = ['click', 'keydown', 'wheel', 'touchmove'];
+    function fallback() { if (c && c.parentNode) c.parentNode.removeChild(c); root.removeAttribute('data-cover'); antsCover(false); }
+    function finish() {
+      if (closed) return; closed = true; clearTimeout(timer);
+      c.classList.add('out'); coverDone();
+      EV.forEach(function (ev) { window.removeEventListener(ev, finish); });
+      setTimeout(function () {
+        cancelAnimationFrame(craf); if (c.parentNode) c.parentNode.removeChild(c);
+        var x = gl.getExtension('WEBGL_lose_context'); if (x) x.loseContext();
+      }, 950);
+    }
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { coverDone(); return; }
+      c = document.createElement('div'); c.className = 'cover cover--grid'; c.setAttribute('aria-hidden', 'true');
+      var cv = document.createElement('canvas'); cv.className = 'cover__cv'; c.appendChild(cv);
+      var nm = document.createElement('div'); nm.className = 'cover__name'; nm.textContent = 'RIO UMEZAWA'; c.appendChild(nm);
+      var sk = document.createElement('button'); sk.className = 'cover__skip'; sk.type = 'button'; sk.tabIndex = -1; sk.textContent = 'SKIP'; c.appendChild(sk);
+      gl = cv.getContext('webgl');
+      var hp = gl && gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
+      if (!hp || !hp.precision) { antsCover(false); root.removeAttribute('data-cover'); return; }
+      var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
+      var FS = [
+        'precision highp float;',
+        'uniform vec2 R;uniform float T,WT,HA;uniform sampler2D W,H;',
+        'float h(vec2 v){return fract(sin(dot(v,vec2(127.1,311.7)))*43758.5453);}',
+        'float n(vec2 v){vec2 i=floor(v),f=fract(v);f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1,0)),f.x),mix(h(i+vec2(0,1)),h(i+vec2(1,1)),f.x),f.y);}',
+        'vec2 warp(vec2 p,float a,float t){',
+        ' p+=a*vec2(sin(p.y*7.+t*4.1)+.5*sin(p.y*17.-t*3.3+p.x*5.),cos(p.x*6.+t*3.7)+.5*cos(p.x*15.+t*2.9+p.y*4.));',
+        ' p+=a*1.6*(vec2(n(p*3.+t*.8),n(p*3.+9.-t*.7))-.5);return p;}',
+        'void main(){',
+        ' vec2 px=vec2(gl_FragCoord.x,R.y-gl_FragCoord.y);float m=min(R.x,R.y);',
+        ' vec2 p=(px-.5*R)/m;float t=T;',
+        ' vec2 q=warp(p,mix(.075,.012,smoothstep(1.7,3.4,t)),WT);',
+        ' float zoom=mix(2.6,1.,1.-pow(1.-clamp(t/1.3,0.,1.),3.));',
+        ' vec2 g=q*zoom*17.;vec2 f=abs(fract(g)-.5);',
+        ' float lw=mix(.015,.04,smoothstep(0.,1.2,t));',   /* half of the line width, in grid cells */
+        ' float aa=34./m*zoom;',
+        ' float line=max(smoothstep(.5-lw-aa,.5-lw,f.x),smoothstep(.5-lw-aa,.5-lw,f.y));',
+        ' float reach=smoothstep(0.,1.15,t)*(length(R)/m*.75+.3);',
+        ' float front=1.-smoothstep(reach-.08,reach,length(p)+.28*(n(p*5.+t)-.5));',
+        ' vec3 col=vec3(1.-line*front*.93);',
+        ' vec2 uv=q*m/R+.5;',
+        ' float ragged=n(q*4.2)*.75+n(q*13.)*.25;',
+        ' float show=smoothstep(ragged-.04,ragged+.04,smoothstep(.85,2.15,t)*1.12-.05);',
+        ' float a=texture2D(W,1.-abs(1.-mod(uv,2.))).r;a=smoothstep(.12,.80,a);',
+        ' col=mix(col,vec3(a),show);',
+        ' col=mix(col,vec3(1.),smoothstep(2.75,3.5,t)*.93);',
+        ' float u=clamp((t-2.8)/1.15,0.,1.);',
+        ' if(u>0.){',
+        '  float e=1.+2.4*pow(u-1.,3.)+1.4*pow(u-1.,2.);',
+        '  float base=min(R.x*.86,R.y*.62)/m;',
+        '  float s=(R.x>R.y?min(.74,R.x/m*.6):base)*mix(.08,1.,e);',
+        '  vec2 o=vec2(0.,-.045);',
+        '  vec2 huv=(warp(p,.085*pow(1.-u,1.6),WT*1.3)-o)/vec2(s,s*HA)+.5;',
+        '  vec2 d=abs(p-o-vec2(0.,.028))-vec2(s,s*HA)*.5;',
+        '  col*=1.-(1.-smoothstep(-.045,.075,max(d.x,d.y)))*.22*u;',
+        '  float soft=2./(s*m);',
+        '  float inside=smoothstep(0.,soft,huv.x)*smoothstep(0.,soft,1.-huv.x)*smoothstep(0.,soft,huv.y)*smoothstep(0.,soft,1.-huv.y);',
+        '  vec3 hc=texture2D(H,clamp(huv,0.,1.)).rgb;hc=clamp((hc-.04)*1.16,0.,1.);',
+        '  col=mix(col,hc,inside*smoothstep(0.,.18,u));',
+        ' }',
+        ' gl_FragColor=vec4(col,1.);',
+        '}'].join('\n');
+      var pr = gl.createProgram();
+      [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]].forEach(function (x) {
+        var o = gl.createShader(x[0]); gl.shaderSource(o, x[1]); gl.compileShader(o); gl.attachShader(pr, o);
+      });
+      gl.linkProgram(pr);
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { antsCover(false); root.removeAttribute('data-cover'); return; }
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      var at = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
+      var U = function (k) { return gl.getUniformLocation(pr, k); }, uT = U('T'), uWT = U('WT');
+      var tex = function (unit, el) {
+        var t = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        if (el) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, el);
+        else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([255, 255, 255, 255]));
+      };
+      document.body.appendChild(c);
+      var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); gl.viewport(0, 0, cv.width, cv.height);
+      tex(0); tex(1);
+      gl.uniform1i(U('W'), 0); gl.uniform1i(U('H'), 1); gl.uniform1f(U('HA'), 1); gl.uniform2f(U('R'), cv.width, cv.height);
+      EV.forEach(function (ev) { window.addEventListener(ev, finish, { passive: true }); });
+      var ready = false;
+      var js = document.querySelector('script[src*="app.js"]'), base = js.src.replace(/app\.js.*$/, 'img/w-g');
+      var files = [];
+      for (var i = 1; i <= 15; i++) files.push(base + i + '.webp');
+      Promise.all(files.map(function (src) {
+        return new Promise(function (ok, no) { var im = new Image(); im.onload = function () { ok(im); }; im.onerror = no; im.src = src; });
+      })).then(function (im) {
+        if (closed) return;
+        var w = document.createElement('canvas'), k = Math.min(1, 2048 / Math.max(cv.width, cv.height));
+        w.width = Math.round(cv.width * k); w.height = Math.round(cv.height * k);
+        var g = w.getContext('2d'), wide = w.width > w.height, cols = wide ? 5 : 3, rows = wide ? 3 : 5, cw = w.width / cols, ch = w.height / rows;
+        var order = [0, 8, 13, 10, 5, 12, 3, 7, 1, 14, 6, 11, 9, 4, 2];
+        for (var i = 0; i < 15; i++) {
+          var m = im[order[i]], s = Math.max(cw / m.width, ch / m.height), sw = cw / s, sh = ch / s;
+          g.drawImage(m, (m.width - sw) / 2, (m.height - sh) / 2, sw, sh, (i % cols) * cw, Math.floor(i / cols) * ch, cw + 1, ch + 1);
+        }
+        tex(0, w); tex(1, im[3]); gl.uniform1f(U('HA'), im[3].height / im[3].width);   /* the work that comes forward: g4 */
+        ready = true;
+      }).catch(finish);
+      var t = 0, wt = 0, last = 0;
+      var frame = function (now) {
+        var d = last ? Math.min(.05, (now - last) / 1000) : 0; last = now;
+        wt += d; t = ready ? t + d : Math.min(.85, t + d);   /* hold on the grid until the works have loaded */
+        gl.uniform1f(uT, t); gl.uniform1f(uWT, wt); gl.drawArrays(gl.TRIANGLES, 0, 3);
+        nm.style.opacity = Math.max(0, Math.min(1, (t - 3.9) / .6));
+        if (t > 5.1 || (!ready && wt > 6)) finish();
+        if (!closed) craf = requestAnimationFrame(frame);
+      };
+      timer = setTimeout(finish, 12000);
+      craf = requestAnimationFrame(frame);
+    } catch (e) { fallback(); }
+  }
+
   /* ---------- opening cover: every work crawls in from the edges of the screen, like ants gathering, and together they spell RIO ---------- */
   function antsCover(aw) {
   try {
@@ -478,7 +600,7 @@
       .then(function (b) { im.src = 'data:image/webp;base64,' + b.replace(/\s+/g, ''); }).catch(finish);
   } catch (e) { coverDone(); }
   }
-  antsCover(false);
+  if (root.getAttribute('data-cover') === 'grid') gridCover(); else antsCover(false);
 })();
 /* Series pages: every series opens with its own entrance. Acrylics rain down from above, Abstract is dealt in from the right and swings open, Miniature bursts out from the center, Wooden board fans out from a stacked deck, Etching / Lithograph rises from below, Grid sweeps in from the left. */
 (function () {

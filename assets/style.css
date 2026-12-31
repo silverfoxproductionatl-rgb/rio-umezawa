@@ -634,3 +634,9 @@ a.card{display:block;color:inherit;text-decoration:none}
 /* new portraits (2026-12-28): top cards stay black and white, portrait popups in colour */
 .slide__media.cover img[src*="rio-"]{-webkit-filter:none;filter:none}
 .faces .face--art img{object-position:50% 20%}.faces .face--voice img{object-position:50% 40%}
+/* ================= Revision 42 (2026-12-31): second opening cover: GRID works, on white, taking turns with the ants ================= */
+html[data-cover="grid"]:not(.cover-done) body::before{background:#fff}
+.cover--grid{background:#fff}
+.cover--grid.out{transform:none}
+.cover__name{position:absolute;left:0;right:0;bottom:calc(7vh + env(safe-area-inset-bottom));text-align:center;font-weight:300;font-size:clamp(18px,5.6vw,24px);letter-spacing:.42em;padding-left:.42em;color:#111;opacity:0}
+.cover--grid .cover__skip{color:#8e8e93}
