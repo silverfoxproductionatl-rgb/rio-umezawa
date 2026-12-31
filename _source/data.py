@@ -9,12 +9,12 @@ T = {
   desc='画家 RIO UMEZAWA(梅澤リオ)の作品、展覧会情報、プロフィール。ラジオDJ・ナレーター・司会としての活動、アートセラピーのご案内。',
   nav=[('works','Art Works'),('profile','Profile'),('voice','Voice'),('exhibition','Exhibition'),('products','Products'),('therapy','Art Therapy'),('news','News')],
   contact='Contact', menu='メニュー', close='閉じる', prev='前へ', next='次へ',
-  hero_kicker='画家 / ラジオDJ', hero_lead='伊勢和紙と色墨で描く、余白と気配、響き。', hero_cta1='作品を見る', hero_cta2='お問い合わせ',
+  hero_kicker='画家 / ラジオDJ', hero_lead='アクリル画、細密画、版画、そして色墨。', hero_cta1='作品を見る', hero_cta2='お問い合わせ',
   latest='Latest',
-  art_h='画家', art_p='アクリル画、細密画、版画、色墨。作品と展覧会の情報。', art_go='作品へ', face_open='説明を見る', face_more='続きを見る',
+  art_h='画家', art_p='作品と展覧会の情報。', art_go='作品へ', face_open='詳しく見る', face_more='続きを見る',
   voice_h='DJ RIO', voice_p='ラジオDJ、ナレーター、司会・MC、話し方講師、アートセラピスト。', voice_go='声の仕事へ',
-  news_h='News', news_sub='展覧会とアートフェアのお知らせ', news_more='記事を読む', news_all='すべてのお知らせ', news_page_sub='展覧会、アートフェア、声の仕事のお知らせ', news_tap='カードをタップすると記事が開きます', news_rest='この記事の写真はほかに %d 枚あります。',
-  works_h='Art Works', works_sub='伊勢和紙と色墨で描く、余白と気配、響き。', works_note='キューブには各シリーズ6点まで載せています。シリーズ名をタップすると、そのシリーズの全作品をご覧いただけます。', works_all='シリーズごとの全作品',
+  news_h='News', news_sub='展覧会とアートフェアのお知らせ', news_more='記事を読む', news_all='すべてのお知らせ', news_page_sub='展覧会、アートフェア、声の仕事のお知らせ', news_tap='タップで記事を表示', news_rest='この記事の写真はほかに %d 枚あります。',
+  works_h='Art Works', works_sub='アクリル画、細密画、版画、そして色墨。', works_note='キューブには各シリーズ6点まで載せています。シリーズ名をタップすると、そのシリーズの全作品をご覧いただけます。', works_all='シリーズごとの全作品',
   profile_h='Profile', profile_sub='RIO UMEZAWA(リオ・ウメザワ)',
   profile_lead='1974年、三重県津市生まれ。1989年に単身渡米し、アメリカの芸術高校とアートカレッジで美術を学ぶ。帰国後はラジオDJとして活動し、2014年、40歳を機に画業を中心とした活動へ。現在は東京を拠点に、伊勢和紙と色墨を主な素材として「余白」「気配」「響き」「見えないつながり」をテーマに制作している。',
   read='全文を読む', ex_more='続きを読む',
@@ -47,12 +47,12 @@ T = {
   desc='Paintings, exhibitions, and biography of RIO UMEZAWA, an artist based in Tokyo, plus her work as a radio DJ, narrator, and event host and her art therapy sessions.',
   nav=[('works','Art Works'),('profile','Profile'),('voice','Voice'),('exhibition','Exhibition'),('products','Products'),('therapy','Art Therapy'),('news','News')],
   contact='Contact', menu='Menu', close='Close', prev='Previous', next='Next',
-  hero_kicker='Artist / Radio DJ', hero_lead='Space, presence, and resonance in colored sumi ink on Ise washi paper.', hero_cta1='View works', hero_cta2='Contact',
+  hero_kicker='Artist / Radio DJ', hero_lead='Acrylics, fine line drawings, prints, and colored sumi ink.', hero_cta1='View works', hero_cta2='Contact',
   latest='Latest',
-  art_h='Artist', art_p='Acrylic paintings, fine line drawings, prints, and colored sumi ink. Works and exhibitions.', art_go='to the works', face_open='About', face_more='Continue',
+  art_h='Artist', art_p='Works and exhibitions.', art_go='to the works', face_open='More', face_more='Continue',
   voice_h='DJ RIO', voice_p='Radio DJ, narrator, event host, communication instructor, and art therapist.', voice_go='to the voice work',
-  news_h='News', news_sub='Exhibitions and art fairs', news_more='Read the article', news_all='All news', news_page_sub='Exhibitions, art fairs, and voice work', news_tap='Tap a card to read the article', news_rest='More photos in the original post: %d', news_ja='The article below is in Japanese, as originally posted.',
-  works_h='Art Works', works_sub='Paintings in colored sumi ink on Ise washi paper.', works_note='The cube shows up to six works from each series. Tap a series name to see all of them.', works_all='All works by series',
+  news_h='News', news_sub='Exhibitions and art fairs', news_more='Read the article', news_all='All news', news_page_sub='Exhibitions, art fairs, and voice work', news_tap='Tap a card to read', news_rest='More photos in the original post: %d', news_ja='The article below is in Japanese, as originally posted.',
+  works_h='Art Works', works_sub='Acrylics, fine line drawings, prints, and colored sumi ink.', works_note='The cube shows up to six works from each series. Tap a series name to see all of them.', works_all='All works by series',
   profile_h='Profile', profile_sub='RIO UMEZAWA',
   profile_lead='Born in 1974 in Tsu, Mie Prefecture, Japan. In 1989 she moved to the United States on her own and studied art at an arts high school and an art college. Back in Japan she worked as a radio DJ, and in 2014, at forty, she turned her focus to painting. She lives in Tokyo and works mainly in colored Suzuka sumi ink on Ise washi paper. Her subjects are space, presence, resonance, and the ties we cannot see.',
   read='Read more', ex_more='Continue reading',
@@ -63,7 +63,7 @@ T = {
   th_what_h='What is art therapy?',
   th_what='Art therapy is a form of psychotherapy that uses creative expression to reach and strengthen the unconscious mind. It started mainly as a treatment in psychiatric care in Europe and the United States. Today people also use it for everyday concerns such as work, relationships, love, and parenting.',
   th_how_h='Find your true self through art therapy',
-  th_how='You talk with the art therapist and draw whatever you like, and the two of you work through what is troubling you. You do not need to be good at drawing. With the therapist guiding you, you draw the images that come to mind, which helps clear your head and let go of worries and painful feelings. As you get your sense of self back, you may find a truer version of yourself, one for whom life comes easier.',
+  th_how='You talk with the art therapist and draw whatever you like, and the two of you work through what is troubling you. You do not need to be good at drawing. With the therapist guiding you, you draw the images that come to mind, which helps clear your head and let go of worries and painful feelings. As you get your sense of self back, you may feel more like yourself and find life a little easier.',
   th_who='Art Therapy and Mental Care Counselor: Rio Umezawa (梅澤 璃桜)',
   th_cert=['Art Therapy and Mental Care Advisor, certified by Quest Research Institute (クエスト総合研究所)','Art Therapy and Mental Care Counselor, Beginner Level, certified by Quest Research Institute'],
   th_sched_h='Schedule', th_sched='Thursdays, 12:00 pm to 8:00 pm (by appointment only)',
@@ -197,8 +197,8 @@ ART_JA = '''1974年　三重県津市生まれ
 1998年、趣味で活動していたバンドで歌っていたところをスカウトされ、吉本興業が運営するコミュニティFM「YES-fm」にてラジオDJとしてデビュー。
 以降、FM大阪、ZIP-FM、JFN全国ネットなどでレギュラー番組を担当。テレビ出演、イベントMC、CM・番組ナレーションなど活動の幅を広げる。
 その一方で制作活動も継続し、油彩やアクリル画による作品を発表。
-2013年、マジックマーカー1本のみを用いて描くモノクロ作品「GRID」シリーズを発表。大阪・東京で展覧会を開催する。
-その後、「GRID」シリーズはより繊細な線による表現へと発展し、幼少期から無意識に描き続けていた細胞や微生物を思わせるモチーフを取り入れた細密画「MINIATURE」シリーズへと展開していく。
+2013年、マジックマーカー1本のみを用いて描くモノクロ作品「GRID」シリーズを発表。大阪・東京で展覧会を開催する。東京の画廊からも声がかかり、個展を開催。
+その後、「GRID」シリーズは、より細いミリペンによる繊細な表現へと発展し、幼少期から無意識に描き続けていた細胞や微生物を思わせるモチーフを取り入れた細密画「MINIATURE」シリーズへと展開していく。
 2014年、40歳を機に画業を中心とした活動へ転向。東京へ拠点を移し、本格的にアーティストとしての活動を開始。
 同年、ニューヨーク・インターナショナル・アートフェスティバルのファイナリストに選出され、ニューヨークで作品を発表。
 以降、国内外で個展、アートフェア、グループ展への出展を重ねる。
@@ -206,6 +206,7 @@ ART_JA = '''1974年　三重県津市生まれ
 また、自身の小作品やアンティーク素材を木箱に収めたアッサンブラージュ作品も発表し、表現領域を広げる。
 2021年、地元三重県の伝統工芸である鈴鹿墨の色墨と出会う。墨特有の滲みや余白、偶然性に魅了され、新たな表現の可能性を見出す。
 2024年より本格的に色墨作品の制作を開始。伊勢和紙と色墨を主な素材とし、「余白」「気配」「響き」「見えないつながり」をテーマに制作を続けている。
+日本の伝統素材と海外で培った感性を融合させながら、日本的な精神性と現代的な抽象表現を探求し続けている。
 現在は東京を拠点に、国内外で展覧会やアートフェアへの出展を続ける。台湾、香港、シンガポール、韓国、フランスなど海外での発表も積極的に行っている。
 また、画家としての活動に加え、ラジオDJ、ナレーター、MC、コミュニケーション講師、日本瞑想協会認定コーチとしても活動している。'''
 
@@ -220,12 +221,13 @@ She returned to Japan in 1995 and worked briefly at an international trading com
 In 1998 she was singing in a band for fun when a producer from YES-fm, a community radio station run by Yoshimoto Kogyo, noticed her. Before she knew it she was a radio DJ.
 She went on to host regular shows on major Japanese radio stations, including FM Osaka, ZIP-FM, and the nationwide JFN network. Television appearances, event hosting, commercial narration, and voiceover work followed.
 She kept painting in oil and acrylic the whole time.
-In 2013 she showed the GRID series, black and white works drawn entirely with a single permanent marker, in Osaka and Tokyo.
-Over time the fine lines of GRID grew into the MINIATURE series. These detailed drawings are full of organic forms that suggest cells, microorganisms, and living structures too small to see, shapes she had been drawing by instinct since childhood.
+In 2013 she showed the GRID series, black and white works drawn entirely with a single permanent marker, in Osaka and Tokyo. A Tokyo gallery took notice, and that led to a solo exhibition.
+Over time the fine lines of GRID grew into the MINIATURE series. These detailed drawings, made with extremely fine technical pens, are full of organic forms that suggest cells, microorganisms, and living structures too small to see, shapes she had been drawing by instinct since childhood.
 In 2014, at forty, UMEZAWA decided to commit fully to art and moved to Tokyo.
 That same year she was a finalist at the International Art Festival in New York, and her work was shown in New York City.
 In 2020 she took up printmaking, including etching, wood engraving, and traditional woodblock printing. She also began building assemblages in wooden boxes that combine her own miniature works with antique materials.
 Since 2024 her focus has been colored sumi ink. Working mainly with colored ink on traditional Ise washi paper, she explores space, presence, resonance, and the unseen ties between people and nature.
+She paints with traditional Japanese materials, and her years abroad show in the way she sees. The work sits between a Japanese sense of spirit and contemporary abstraction.
 UMEZAWA shows her work regularly in Japan and abroad, including Taiwan, Hong Kong, Singapore, South Korea, and France.
 She also continues to work as a radio personality, narrator, event host, communication instructor, and certified meditation coach.'''
 
@@ -239,7 +241,7 @@ VOICE_JA = '''ラジオDJ / 司会・MC / CM・番組ナレーター / コミュ
 タレントとしての仕事がどんどん増える一方、忙しくて満足に筆を持つことすらできない状況に悩み続ける。
 そして2014年、画家としての活動に専念するため、関西の主要レギュラー番組を全て辞め、FM大阪の30分間の収録番組だけを持って上京。
 その後インターナショナルアートフェスティバルファイナリストとしてニューヨークで作品が展示されるなど、鮮やかな色遣いと、優美で繊細な線、独特な感性から生み出される作品は国内外で高く評価される。
-また、一度は手放してしまった声の仕事も、依頼が後をたたず、東京のラジオ局でのDJの他、海外のラグジュアリーコスメブランドのCMナレーションや、国内を代表するアーティストのPVナレーションを担当するなど精力的に活動。
+また、一度は手放してしまった声の仕事も、依頼が後を絶たず、東京のラジオ局でのDJの他、海外のラグジュアリーコスメブランドのCMナレーションや、国内を代表するアーティストのPVナレーションを担当するなど精力的に活動。
 現在は東京で画家RIO UMEZAWAとして国内外で活躍しながら、ラジオDJやイベントMC、ナレーションの仕事も続け、コミュニケーション・話し方講師、アートセラピストとしても活動を続けている。'''
 
 VOICE_EN = '''RIO was born in 1974 in Tsu, Mie Prefecture. Her father loved art, and at three she began studying painting and crafts with a local artist, Mineo Oura. That is when she first wanted to be an artist.
@@ -248,7 +250,7 @@ In 1998 she was singing in a band she had started with friends for fun when a pr
 From 1999 to 2000 she worked as an assistant on a musician’s show on FM802. She then won an audition, and her love of music soon had her hosting regular shows on FM Osaka and ZIP-FM in Nagoya.
 RIO became a popular radio DJ, mostly in the Osaka area. For more than 15 years she hosted shows on FM Osaka, FM802, ZIP-FM, and the nationwide JFN network. TV appearances, event hosting, and narration filled the rest of her schedule.
 The busier her voice work got, the less time she had to paint. She could only manage an exhibition every few years, and that was not enough.
-After many sleepless nights, in 2014 she chose to put her art career first and moved to Tokyo. She kept just one radio show, a recorded 30 minute program on FM Osaka. Since then her colorful, delicate work has been shown internationally, including at the finalist exhibition of the International Art Festival in New York.
+After struggling with this for a long time, in 2014 she chose to put her art career first and moved to Tokyo. She kept just one radio show, a recorded 30 minute program on FM Osaka. Since then her colorful, delicate work has been shown internationally, including at the finalist exhibition of the International Art Festival in New York.
 She had given up most of her voice work, but clients kept asking for her voice. She has narrated advertising for an internationally known cosmetics brand and music videos by leading artists.
 Today RIO UMEZAWA works as an artist and also as a radio DJ, event host, and narrator. She teaches communication and practices art therapy as well.'''
 
@@ -350,7 +352,7 @@ February 10 to 15, 2010: HORIPRO ART in Osaka RIO 晃凰、滝口ミラ あり�
 October 1 to 31, 2000: RIO×木村まさよ 二人展 Drops, café RODEO, Amerikamura, Osaka'''),
  dict(id='fair', img='ex-fair', ja='アートフェア', en='Art fairs',
   ja_items='''2026年、2025年、2024年、2023年、2019年、2018年、2016年　台湾アートフェア「Infinity Japan Contemporary Art Show」
-2026年、2025年　台湾アートフェア「One Art Taipei2026」
+2026年、2025年　台湾アートフェア「One Art Taipei」
 2024年12月 「マイファーストアート」＠伊勢丹新宿店
 2024年10月 「ART365」＠大阪大丸梅田店　大丸ミュージアム
 2018年9月28日～9月30日「KOBE ART FAIR2018」＠兵庫・神戸 神戸メリケンパークオリエンタルホテル
@@ -395,11 +397,11 @@ March 2017: Crayon scratch art workshop, カフェコンレマーニ, Yokohama''
 SAN_J='三省堂書店コラボグッズ第{}弾「feel World～feel Japan～feel Tokyo」クリエイターによる『感じるTOKYO』プロジェクト'
 SAN_E='Merchandise made with Sanseido Bookstore, series {}, for “feel World～feel Japan～feel Tokyo”, a project where creators show Tokyo as they feel it (感じるTOKYO).'
 PRODUCTS = [
- ('prod1','トートバック(ヤモリと本)','Tote bag (gecko and book)','2014年3月','March 2014',SAN_J.format('1'),SAN_E.format('1')),
- ('prod2','トートバック(虫と本)','Tote bag (insects and book)','2015年','2015',SAN_J.format('2'),SAN_E.format('2')),
- ('prod3','トートバック(猫と本)','Tote bag (cats and book)','2015年','2015',SAN_J.format('2'),SAN_E.format('2')),
+ ('prod1','トートバッグ(ヤモリと本)','Tote bag (gecko and book)','2014年3月','March 2014',SAN_J.format('1'),SAN_E.format('1')),
+ ('prod2','トートバッグ(虫と本)','Tote bag (insects and book)','2015年','2015',SAN_J.format('2'),SAN_E.format('2')),
+ ('prod3','トートバッグ(猫と本)','Tote bag (cats and book)','2015年','2015',SAN_J.format('2'),SAN_E.format('2')),
  ('prod4','2B鉛筆(RIO柄)','2B pencils (RIO pattern)','2015年','2015',SAN_J.format('2'),SAN_E.format('2')),
- ('prod5','マグカップ(パプルポピー)','Mug (purple poppy)','2015年','2015',SAN_J.format('2'),SAN_E.format('2')),
+ ('prod5','マグカップ(パープルポピー)','Mug (purple poppy)','2015年','2015',SAN_J.format('2'),SAN_E.format('2')),
  ('prod6','ジャケットデザイン','Album cover design','2015年','2015','シンガーソングライター金 祐龍(キム・ウリョン)ニューアルバムのジャケットデザイン','Cover design for a new album by the singer and songwriter Kim Wooyong (金 祐龍).'),
  ('prod7','魚沼産コシヒカリ米袋','Rice bags for Uonuma Koshihikari','2018年','2018','魚沼産コシヒカリ米袋 2種デザイン','Two bag designs for Koshihikari rice from Uonuma.'),
 ]
@@ -495,16 +497,16 @@ Narration for the live event DOVETAIL <a href="%s" target="_blank" rel="noopener
 神戸コレクションMC
 UGG 大阪心斎橋店ローンチパーティーMC
 Dsquared2 銀座本店 デザイナー来日パーティーMC
-YVES SAINT LAURANT ファッション＆コスメティックトークショーMC
+YVES SAINT LAURENT ファッション＆コスメティックトークショーMC
 ファッションショー＆パンツェッタジローラモトークショーMC
 UNTITLED(ワールド)x WWD JAPAN(週刊ファッション誌)WWD編集長 向千鶴トークショーMC''')+'<p>※その他ライブイベント、映画試写会、舞台挨拶など MC 多数</p>',
   '<h4>Music</h4>'+ul('''Host of live shows and talk events with international artists including Michelle Branch, Zebrahead, and Wayne Wonder
-Host of special live shows and talk events with Koda Kumi, Namie Amuro, Sukima Switch, Motohiro Hata, Taemin (SHINee), Keita Tachibana (w-inds.), Ms.OOJA, TUBE, and others''')+'<h4>Film and actors</h4>'+ul('''Host, cast appearance for “The Incite Mill” (インシテミル), the Horipro 50th anniversary film starring Tatsuya Fujiwara, Satoshi Tsumabuki, and Satomi Ishihara
+Host of special live shows and talk events with Koda Kumi, Namie Amuro, Sukima Switch, Motohiro Hata, Taemin (SHINee), Keita Tachibana (w-inds.), Ms.OOJA, TUBE, and others''')+'<h4>Film and actors</h4>'+ul('''Host, cast stage greeting for “The Incite Mill” (インシテミル), the Horipro 50th anniversary film starring Tatsuya Fujiwara, Satoshi Tsumabuki, and Satomi Ishihara
 Host, film screening appearance by Ryohei Suzuki
 Talk show host for Mocomichi Hayami, Shunsuke Nakamura, Tomomi Itano, Takashi Tsukamoto, Kento Handa, and others
-Host, cast appearance for the film “Pacchigi!” with director Kazuyuki Izutsu, Shun Shioya, Erika Sawajiri, and Sosuke Takaoka
-Host, cast appearance for the film “Zebraman” with director Takashi Miike
-Host, cast appearance for “劇場版 銀魂 完結篇 万事屋よ永遠なれ” with voice actors Tomokazu Sugita, Daisuke Sakaguchi, Rie Kugimiya, and Mikako Takahashi''')+'<h4>Fashion</h4>'+ul('''Rinka, MAISON DE REEFUR Osaka POP UP SHOP talk event, host
+Host, cast stage greeting for the film “Pacchigi!” with director Kazuyuki Izutsu, Shun Shioya, Erika Sawajiri, and Sosuke Takaoka
+Host, cast stage greeting for the film “Zebraman” with director Takashi Miike
+Host, cast stage greeting for “劇場版 銀魂 完結篇 万事屋よ永遠なれ” with voice actors Tomokazu Sugita, Daisuke Sakaguchi, Rie Kugimiya, and Mikako Takahashi''')+'<h4>Fashion</h4>'+ul('''Rinka, MAISON DE REEFUR Osaka POP UP SHOP talk event, host
 Rinka, Christmas party events and others, host
 Rinka, fashion talk shows (Aichi), host on many occasions
 Kobe Collection, host
@@ -512,9 +514,9 @@ UGG Osaka Shinsaibashi store launch party, host
 Dsquared2 Ginza flagship store, party for the designers’ visit to Japan, host
 YVES SAINT LAURENT fashion and cosmetics talk show, host
 Fashion show and Girolamo Panzetta talk show, host
-UNTITLED (World) x WWD JAPAN, talk show with WWD editor in chief Chizuru Muko, host''')+'<p>She has hosted many other live events, film previews, and cast appearances.</p>'),
+UNTITLED (World) x WWD JAPAN, talk show with WWD editor in chief Chizuru Muko, host''')+'<p>She has hosted many other live events, film previews, and cast stage greetings.</p>'),
  ('interview','番組内インタビュー','Interviews','国内外のミュージシャン、俳優、映画監督','Musicians, actors, and film directors',
-  '<h4>海外ミュージシャン</h4><p>マライア・キャリー、エルヴィス・コステロ、ダイアナ・クラール、トゥーツ・シールマンス、ジェイソン・ムラーズ、ジェイミー・カラム、ジョン・レジェンド、カサビアン、フーバスタンク、SUM41、ドノヴァン・フランケンレイター、ブルーイ・モーニック(インコグニート)、ジョヴァンニ・アレヴィ、ダフィー、ブライアン(バックストリートボーイズ)、エイメリー、シェネル、ジェシーハリス、ジョヴァンカ、ウーターへメル、ロジャージョセフマニングJr</p><h4>国内ミュージシャン</h4><p>桑田佳祐、原由子、松任谷由実、Mr.Children、佐野元春、長渕剛、矢沢永吉、山下達郎、竹内まりや、甲本ヒロト、奥田民生、福山雅治、東方神起、EXILE、三代目J SOUL BROTHERS from EXILE TRIBE、GENERATIONS from EXILE TRIBE、テミン(SHINee)、B’z、GLAY、KinKi Kids、LiSA、MISIA、Perfume、ゆず、THE BOOM、スガシカオ、スキマスイッチ、秦基博、山崎まさよし、斉藤和義、チバユウスケ、小林武史</p><h4>俳優・タレント・映画監督</h4>'+ul('''樹木希林「ツナグ」プロモーション
+  '<h4>海外ミュージシャン</h4><p>マライア・キャリー、エルヴィス・コステロ、ダイアナ・クラール、トゥーツ・シールマンス、ジェイソン・ムラーズ、ジェイミー・カラム、ジョン・レジェンド、カサビアン、フーバスタンク、SUM41、ドノヴァン・フランケンレイター、ブルーイ・モーニック(インコグニート)、ジョヴァンニ・アレヴィ、ダフィー、ブライアン(バックストリートボーイズ)、エイメリー、シェネル、ジェシーハリス、ジョヴァンカ、ウーターヘメル、ロジャージョセフマニングJr</p><h4>国内ミュージシャン</h4><p>桑田佳祐、原由子、松任谷由実、Mr.Children、佐野元春、長渕剛、矢沢永吉、山下達郎、竹内まりや、甲本ヒロト、奥田民生、福山雅治、東方神起、EXILE、三代目J SOUL BROTHERS from EXILE TRIBE、GENERATIONS from EXILE TRIBE、テミン(SHINee)、B’z、GLAY、KinKi Kids、LiSA、MISIA、Perfume、ゆず、THE BOOM、スガシカオ、スキマスイッチ、秦基博、山崎まさよし、斉藤和義、チバユウスケ、小林武史</p><h4>俳優・タレント・映画監督</h4>'+ul('''樹木希林「ツナグ」プロモーション
 織田裕二「椿三十郎」プロモーション
 蜷川幸雄・吉高百合子「蛇にピアス」プロモーション
 吉高百合子「ユリゴコロ」プロモーション
@@ -579,7 +581,7 @@ VOICE_PAGE = {
                    ('15年以上', 'FM大阪、FM802、ZIP-FM、東京FM系列全国ネットなどでレギュラー番組を担当。テレビ出演、イベントMC、ナレーションへ。'),
                    ('2014', '画家としての活動に専念するため上京。'),
                    ('現在', '東京でラジオDJ、イベントMC、ナレーションの仕事を続けている。')],
-            int_h='Interviews', int_sub='番組内でインタビューした国内外のミュージシャン', car_h='Career', car_sub='項目を選ぶと一覧が切り替わります', news_h='News', news_sub='声の仕事のお知らせ'),
+            int_h='Interviews', int_sub='番組内でインタビューした国内外のミュージシャン', car_h='Career', car_sub='項目を選んでください', news_h='News', news_sub='声の仕事のお知らせ'),
  'en': dict(live='ON AIR', station='Inter FM', prog='“はなさく生命 presents Bloom Your Life”', cast='with Anna Umemiya and Rio Umezawa',
             quote='Her vocals were horrible, but her talk between songs was hilarious and I loved her voice.', by='Producer at community radio station YES-fm, 1998',
             steps=[('1998', 'A producer heard her singing in a band, and she suddenly found herself on the air as a radio DJ.'),
@@ -587,7 +589,7 @@ VOICE_PAGE = {
                    ('15+ years', 'Regular shows on FM Osaka, FM802, ZIP-FM, and the nationwide JFN network, plus TV appearances, event hosting, and narration.'),
                    ('2014', 'Moved to Tokyo to put her art career first.'),
                    ('Now', 'Still works in Tokyo as a radio DJ, event host, and narrator.')],
-            int_h='Interviews', int_sub='Musicians from Japan and abroad she has interviewed on the air', car_h='Career', car_sub='Pick a category to see the credits', news_h='News', news_sub='Voice work news'),
+            int_h='Interviews', int_sub='Musicians from Japan and abroad she has interviewed on the air', car_h='Career', car_sub='Choose a category', news_h='News', news_sub='Voice work news'),
 }
 
 # Voice news (the two posts of the old site's "News - Voice"): image, date, title, note, links (label, url)
@@ -618,7 +620,7 @@ NEWS_EN = {
  '33119': 'Infinity Japan Contemporary Art Show 2024',
  '33106': 'RIO UMEZAWA solo exhibition: 聲(声)の波 Waves of voices',
  '33096': 'Art salon Place of Artrio opens',
- '33080': 'RIO UMEZAWA solo exhibition: 心象と心像 Mental images and images',
+ '33080': 'RIO UMEZAWA solo exhibition: 心象と心像 (Shinsho to Shinzo)',
  '33071': 'Exhibiting at Infinity Japan 2023 in Taipei, Taiwan',
  '33052': 'Art lessons with RIO UMEZAWA at Art studio FONS',
  '33027': 'RIO UMEZAWA x dining room La table: Vent de printemps, a third anniversary exhibition',

@@ -8,10 +8,10 @@ ALL = json.load(open(os.path.join(HERE, 'works_all.json')))
 SP = json.load(open(os.path.join(HERE, 'sprites.json')))
 NAMES = [(c, n) for c, n, _ in WORKS]
 TX = {
- 'ja': dict(count='全%d点', back='Art Works に戻る', hint='作品をタップすると拡大し、タイトルと詳細が表示されます。左右にスワイプで次の作品へ、下にスワイプで閉じます。',
+ 'ja': dict(count='全%d点', back='Art Works に戻る', hint='作品をタップで拡大。左右にスワイプで次へ、下にスワイプで閉じます。',
             desc='画家 RIO UMEZAWA(梅澤リオ)の「%s」シリーズ全%d点。作品をタップすると、タイトル、サイズ、素材・技法をご覧いただけます。',
             ask='作品についてのお問い合わせ', series='シリーズ', title='%s | RIO UMEZAWA 作品一覧(リニューアル提案サンプル)'),
- 'en': dict(count='%d works', back='Back to Art Works', hint='Tap a work to enlarge it and see its title and details. Swipe left or right for the next work, and swipe down to close.',
+ 'en': dict(count='%d works', back='Back to Art Works', hint='Tap a work to enlarge it. Swipe sideways for the next one, or down to close.',
             desc='All %d works in the %s series by RIO UMEZAWA, an artist based in Tokyo. Tap a work to see its title, size, and medium.',
             ask='Ask about a work', series='Series', title='%s | Works by RIO UMEZAWA (Redesign Proposal Sample)'),
 }

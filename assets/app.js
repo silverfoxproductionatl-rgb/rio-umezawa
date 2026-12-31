@@ -275,7 +275,7 @@
     cube.appendChild(g);
   });
   var hint = document.createElement('p'); hint.className = 'cube-hint';
-  hint.textContent = ja ? 'キューブは上下左右にスワイプすると回ります。作品をタップすると拡大、中央のシリーズ名からそのシリーズの全作品へ。' : 'Swipe the cube in any direction to spin it. Tap a work to enlarge it, or tap the series name in the middle to see every work in that series.';
+  hint.textContent = ja ? 'スワイプでキューブが回ります。作品をタップで拡大、シリーズ名で全作品へ。' : 'Swipe to turn the cube. Tap a work to enlarge it, or a series name to see them all.';
   var wh = document.querySelector('#works .sec__head');      /* the hint sits under the series buttons, below the cube */
   if (wh) wh.appendChild(hint); else wrap.parentNode.insertBefore(hint, wrap.nextSibling);
 
@@ -479,37 +479,6 @@
   } catch (e) { coverDone(); }
   }
   antsCover(false);
-})();
-/* About Art / About Voice cards: the two cards meet at a center spine that stands out toward the viewer (set in CSS). With the pointer or a sideways swipe a card comes further forward and swings left and right around the spine; it springs back on release. */
-(function () {
-  'use strict';
-  var cards = Array.prototype.slice.call(document.querySelectorAll('.face'));
-  if (!cards.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  function lim(v) { return Math.max(-1, Math.min(1, v)); }
-  cards.forEach(function (el) {
-    var base = el.classList.contains('face--voice') ? 17 : -17;      /* resting angle, same as the CSS */
-    var sx = 0, moved = false, touching = false;
-    function set(px, py, on) {
-      el.style.transform = on ? 'translateZ(84px) rotateY(' + (base + px * 15).toFixed(2) + 'deg) rotateX(' + (-py * 5).toFixed(2) + 'deg)' : '';
-      el.classList.toggle('is-tilt', on);
-    }
-    el.addEventListener('pointermove', function (e) {
-      if (e.pointerType === 'touch') return;
-      var r = el.getBoundingClientRect();
-      set(lim(((e.clientX - r.left) / r.width - .5) * 2), lim(((e.clientY - r.top) / r.height - .5) * 2), true);
-    });
-    el.addEventListener('pointerleave', function (e) { if (e.pointerType !== 'touch') set(0, 0, false); });
-    el.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; moved = false; touching = true; set(0, 0, true); }, { passive: true });
-    el.addEventListener('touchmove', function (e) {
-      if (!touching) return;
-      var dx = e.touches[0].clientX - sx;
-      if (Math.abs(dx) > 8) moved = true;
-      set(lim(dx / (el.offsetWidth * .45)), 0, true);
-    }, { passive: true });
-    function end() { if (!touching) return; touching = false; set(0, 0, false); }
-    el.addEventListener('touchend', end); el.addEventListener('touchcancel', end);
-    el.addEventListener('click', function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } });
-  });
 })();
 /* Series pages: every series opens with its own entrance. Acrylics rain down from above, Abstract is dealt in from the right and swings open, Miniature bursts out from the center, Wooden board fans out from a stacked deck, Etching / Lithograph rises from below, Grid sweeps in from the left. */
 (function () {
