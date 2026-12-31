@@ -291,8 +291,8 @@ def page(L):
            q='%E6%9D%B1%E4%BA%AC%E9%83%BD%E4%B8%96%E7%94%B0%E8%B0%B7%E5%8C%BA%E4%B8%89%E8%BB%92%E8%8C%B6%E5%B1%8B2-34-1'))
     PAGE_SECTION['therapy'][L] = (_th.replace(head('therapy', t['th_h'], t['th_sub']), '<div class="series__head" style="margin-bottom:clamp(20px,3vw,34px)"><h1 id="therapy-h">%s</h1><p class="series__count">%s</p></div>' % (t['th_h'], e(t['th_sub'])))
                                   .replace('href="#contact"', 'href="../#contact"'))
-    # the meditation photo behind the whole Art Therapy page at 25 percent (Revision 26)
-    PAGE_SECTION['therapy'][L] = ('<div style="position:relative;overflow:hidden;padding-bottom:clamp(32px,5vw,64px)"><img src="%s" alt="" aria-hidden="true" width="1600" height="1066" style="position:absolute;inset:0;width:100%%;height:100%%;object-fit:cover;object-position:50%% 28%%;opacity:.25"><div style="position:relative">%s</div></div>'
+    # the meditation photo behind the Art Therapy page at 25 percent (Revision 26); the whole photo stays on screen while scrolling (Revision 48)
+    PAGE_SECTION['therapy'][L] = ('<div class="thbg"><div class="thbg__layer" aria-hidden="true"><div class="thbg__view"><img src="%s" alt="" width="1600" height="1066"></div></div><div class="thbg__body">%s</div></div>'
                                   % (img('therapy-bg'), PAGE_SECTION['therapy'][L])).replace('="%sassets/' % A, '="../%sassets/' % A)
 
     # ---------- contact ----------
@@ -378,6 +378,13 @@ for _f in ('products/index.html', 'en/products/index.html'):
 for _f in ('therapy/index.html', 'en/therapy/index.html'):
     _p = os.path.join(ROOT, _f); _s = open(_p, encoding='utf-8').read()
     _j = "<script>try{if(sessionStorage.getItem('thCover')){sessionStorage.removeItem('thCover');var h=document.documentElement;h.classList.remove('cover-done');h.setAttribute('data-cover','th')}}catch(e){}</script>\n</head>"
+    assert _s.count('</head>') == 1
+    open(_p, 'w', encoding='utf-8').write(_s.replace('</head>', _j))
+
+# Revision 48: any link to the voice page opens it behind the ON AIR cover
+for _f in ('voice/index.html', 'en/voice/index.html'):
+    _p = os.path.join(ROOT, _f); _s = open(_p, encoding='utf-8').read()
+    _j = "<script>try{if(sessionStorage.getItem('voCover')){sessionStorage.removeItem('voCover');var h=document.documentElement;h.classList.remove('cover-done');h.setAttribute('data-cover','vo')}}catch(e){}</script>\n</head>"
     assert _s.count('</head>') == 1
     open(_p, 'w', encoding='utf-8').write(_s.replace('</head>', _j))
 

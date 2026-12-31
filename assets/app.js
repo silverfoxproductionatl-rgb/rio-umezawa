@@ -236,6 +236,7 @@
     if (a && /\/exhibition\/$/.test(a.pathname) && a.textContent.trim() === 'Exhibition') { try { sessionStorage.setItem('exCover', '1'); } catch (e) {} }
     if (a && /\/products\/$/.test(a.pathname) && !a.classList.contains('lang')) { try { sessionStorage.setItem('prCover', '1'); } catch (e) {} }
     if (a && /\/therapy\/$/.test(a.pathname) && !a.classList.contains('lang')) { try { sessionStorage.setItem('thCover', '1'); } catch (e) {} }
+    if (a && /\/voice\/$/.test(a.pathname) && !a.classList.contains('lang')) { try { sessionStorage.setItem('voCover', '1'); } catch (e) {} }
   }, true);
   /* remember a press on the Art Works menu button, on every page */
   document.addEventListener('click', function (ev) {
@@ -246,6 +247,7 @@
   if (root.getAttribute('data-cover') === 'ex') { wallCover(); return; }
   if (root.getAttribute('data-cover') === 'pr') { fallCover(); return; }
   if (root.getAttribute('data-cover') === 'th') { openCover(); return; }
+  if (root.getAttribute('data-cover') === 'vo') { onAirCover(); return; }
   if (grids.length !== 6 || !('PointerEvent' in window)) { if (AW) antsCover(true); else coverDone(); return; }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ja = root.lang === 'ja';
@@ -760,6 +762,42 @@
       img.src = document.querySelector('script[src*="app.js"]').src.replace(/app\.js.*$/, 'img/therapy-bg.webp');
     } catch (e) { finish(); }
   }
+  /* Voice cover (Revision 48): the ON AIR lamp lights and a voice waveform moves; silent */
+  function onAirCover() {
+    var c, closed = false, timer = 0;
+    var EV = ['click', 'keydown', 'wheel', 'touchmove'];
+    function finish() {
+      if (closed) return; closed = true; clearTimeout(timer); coverDone();
+      EV.forEach(function (ev) { window.removeEventListener(ev, finish); });
+      if (!c) return;
+      c.classList.add('out');
+      setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 950);
+    }
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { coverDone(); return; }
+      c = document.createElement('div'); c.className = 'cover cover--grid cover--air'; c.setAttribute('aria-hidden', 'true');
+      var box = document.createElement('div'); box.className = 'air'; c.appendChild(box);
+      var lamp = document.createElement('div'); lamp.className = 'air__lamp'; lamp.textContent = 'ON AIR'; box.appendChild(lamp);
+      var wave = document.createElement('div'); wave.className = 'air__wave'; box.appendChild(wave);
+      var N = 56;
+      for (var i = 0; i < N; i++) {
+        var b = document.createElement('i');
+        var env = Math.sin(Math.PI * (i + .5) / N);
+        var h = .12 + env * (.45 + .55 * Math.abs(Math.sin(i * 2.17) * Math.cos(i * .73)));
+        b.style.height = Math.round(h * 100) + '%';
+        b.style.animationDuration = (.55 + (i * 37 % 11) / 20) + 's';
+        b.style.animationDelay = (1 + i * .012) + 's, ' + (-(i * 53 % 17) / 17) + 's';
+        wave.appendChild(b);
+      }
+      var cap = document.createElement('div'); cap.className = 'air__cap'; cap.textContent = 'VOICE'; box.appendChild(cap);
+      var nm = document.createElement('div'); nm.className = 'air__name'; nm.textContent = 'RIO UMEZAWA'; box.appendChild(nm);
+      var sk = document.createElement('button'); sk.className = 'cover__skip'; sk.type = 'button'; sk.tabIndex = -1; sk.textContent = 'SKIP'; c.appendChild(sk);
+      document.body.appendChild(c);
+      EV.forEach(function (ev) { window.addEventListener(ev, finish, { passive: true }); });
+      timer = setTimeout(finish, 4200);
+    } catch (e) { finish(); }
+  }
+
   function antsCover(aw) {
   try {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { coverDone(); return; }

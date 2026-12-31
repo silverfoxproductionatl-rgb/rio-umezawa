@@ -695,3 +695,25 @@ html[data-cover="th"]:not(.cover-done) body::before{background:#f6ecda}
 }
 @media(min-aspect-ratio:1/1){.cover--open .cover__name,.cover--open .cover__cap{left:7vw;right:auto;text-align:left}.cover--open .cover__name{bottom:44vh}.cover--open .cover__cap{bottom:calc(44vh + 42px)}}
 .cover.cover--open{inset:0;margin:0}
+
+/* Revision 48: Voice cover, ON AIR lamp and voice waveform */
+html[data-cover="vo"]:not(.cover-done) body::before{background:#000}
+.cover.cover--air{inset:0;margin:0;background:#000}
+.air{display:flex;flex-direction:column;align-items:center;width:min(86vw,720px);color:#fff;text-align:center}
+.air__lamp{font-size:clamp(20px,5vw,30px);font-weight:700;letter-spacing:.3em;padding:12px 22px 12px calc(22px + .3em);border:2px solid #3a3a3c;border-radius:10px;color:#48484a;animation:airlamp .7s .35s forwards}
+@keyframes airlamp{0%{color:#48484a}20%{color:#fff;border-color:#ff3b30;background:#ff3b30;box-shadow:0 0 36px rgba(255,59,48,.55)}35%{color:#8e8e93;border-color:#5a2320;background:transparent;box-shadow:none}55%,100%{color:#fff;border-color:#ff3b30;background:#ff3b30;box-shadow:0 0 36px rgba(255,59,48,.55)}}
+.air__wave{display:flex;align-items:center;justify-content:space-between;width:100%;height:min(24vh,170px);margin:6vh 0}
+.air__wave i{display:block;width:clamp(2px,.7vw,5px);border-radius:3px;background:#f5f5f7;opacity:0;animation-name:airon,airwave;animation-timing-function:ease-out,ease-in-out;animation-iteration-count:1,infinite;animation-fill-mode:forwards,none;animation-direction:normal,alternate}
+@keyframes airon{from{opacity:.3}to{opacity:1}}
+@keyframes airwave{from{transform:scaleY(.2)}to{transform:scaleY(1)}}
+.air__cap{font-size:12px;letter-spacing:.34em;padding-left:.34em;color:#a1a1a6}
+.air__name{margin-top:12px;font-weight:300;font-size:clamp(18px,5.6vw,24px);letter-spacing:.42em;padding-left:.42em}
+
+/* Revision 48: the whole Art Therapy photograph stays visible, at the same faint strength */
+.thbg{position:relative;padding-bottom:clamp(32px,5vw,64px)}
+.thbg__layer{position:absolute;inset:0;pointer-events:none}
+.thbg__view{position:sticky;top:0;height:100vh;height:100svh;max-height:100%;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.thbg__view img{width:100%;height:100%;max-width:none;object-fit:contain;opacity:.25;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
+.thbg__body{position:relative}
+.thbg .th__who,.thbg .th__box{background:rgba(255,255,255,.45)}
+@media(max-aspect-ratio:1/1){.thbg__view img{width:auto;height:66%;flex:none;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}}
