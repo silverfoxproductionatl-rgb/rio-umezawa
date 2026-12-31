@@ -388,10 +388,10 @@ for _f in ('voice/index.html', 'en/voice/index.html'):
     assert _s.count('</head>') == 1
     open(_p, 'w', encoding='utf-8').write(_s.replace('</head>', _j))
 
-# Revision 43: which opening cover the home page shows. 'grid' = GRID works on every visit (current).
+# Revision 43: which opening cover the home page shows. 'grid' = GRID works, once a day per visitor (current, Revision 49).
 # The first cover (works gathering like ants into RIO) is kept in assets/app.js: set 'ants' to bring it back, or 'alternate' to take turns.
 HOME_COVER = 'grid'
-_JS = {'grid': "document.documentElement.setAttribute('data-cover','grid')",
+_JS = {'grid': "var h=document.documentElement;try{var k='rioHomeCover',d=new Date(),t=d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate();if(localStorage.getItem(k)===t)h.classList.add('cover-done');else{localStorage.setItem(k,t);h.setAttribute('data-cover','grid')}}catch(e){h.setAttribute('data-cover','grid')}",
        'ants': "",
        'alternate': "try{var k='rioCover',n=localStorage.getItem(k)==='grid'?'ants':'grid';localStorage.setItem(k,n);if(n==='grid')document.documentElement.setAttribute('data-cover','grid')}catch(e){}"}
 for _f in ('index.html', 'en/index.html'):

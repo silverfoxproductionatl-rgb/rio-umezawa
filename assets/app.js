@@ -921,7 +921,7 @@
       .then(function (b) { im.src = 'data:image/webp;base64,' + b.replace(/\s+/g, ''); }).catch(finish);
   } catch (e) { coverDone(); }
   }
-  if (root.getAttribute('data-cover') === 'grid') gridCover(); else antsCover(false);
+  if (root.getAttribute('data-cover') === 'grid') gridCover(); else if (!root.classList.contains('cover-done')) antsCover(false);
 })();
 /* Series pages: every series opens with its own entrance. Acrylics rain down from above, Abstract is dealt in from the right and swings open, Miniature bursts out from the center, Wooden board fans out from a stacked deck, Etching / Lithograph rises from below, Grid sweeps in from the left. */
 (function () {
