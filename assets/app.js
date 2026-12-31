@@ -225,10 +225,15 @@
   var grids = Array.prototype.slice.call(document.querySelectorAll('.grid--works[role=tabpanel]'));
   var AW = false;   /* Art Works cover (Revision 32): set by the inline script of works/acrylics/ when the visitor came through the Art Works menu button */
   try { AW = root.getAttribute('data-cover') === 'aw'; } catch (e) {}
-  /* remember a press on the Profile menu button (Revision 44) */
+  /* remember a press on any link to the profile page: menu, footer, the Artist card on the home page (Revision 44) */
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest ? ev.target.closest('a') : null;
-    if (a && /\/profile\/$/.test(a.pathname) && a.textContent.trim() === 'Profile') { try { sessionStorage.setItem('pfCover', '1'); } catch (e) {} }
+    if (a && /\/profile\/$/.test(a.pathname) && !a.classList.contains('lang')) { try { sessionStorage.setItem('pfCover', '1'); } catch (e) {} }
+  }, true);
+  /* remember a press on the Exhibition menu button (Revision 45) */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a') : null;
+    if (a && /\/exhibition\/$/.test(a.pathname) && a.textContent.trim() === 'Exhibition') { try { sessionStorage.setItem('exCover', '1'); } catch (e) {} }
   }, true);
   /* remember a press on the Art Works menu button, on every page */
   document.addEventListener('click', function (ev) {
@@ -236,6 +241,7 @@
     if (a && a.closest('.nav,.drawer,.foot,header,footer,nav')) { try { sessionStorage.setItem('awCover', '1'); } catch (e) {} }
   }, true);
   if (root.getAttribute('data-cover') === 'pf') { drawCover(); return; }
+  if (root.getAttribute('data-cover') === 'ex') { wallCover(); return; }
   if (grids.length !== 6 || !('PointerEvent' in window)) { if (AW) antsCover(true); else coverDone(); return; }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ja = root.lang === 'ja';
@@ -580,6 +586,78 @@
         var f = Math.max(0, Math.min(1, (t - DUR + .5) / .8));       /* the finished painting settles in */
         if (f > 0) { g.globalAlpha = f; g.drawImage(img, (W - w) / 2, (H - h) / 2 - H * .045, w, h); g.globalAlpha = 1; }
         if (t > DUR - .2) c.classList.add('named');
+        if (!closed) craf = requestAnimationFrame(frame);
+      };
+      craf = requestAnimationFrame(frame);
+    }
+  }
+  /* ---------- Exhibition cover (Revision 45): all 175 works, one size, hung across a museum wall ---------- */
+  function wallCover() {
+    var c, craf = 0, closed = false, timer = 0;
+    var EV = ['click', 'keydown', 'wheel', 'touchmove'];
+    function finish() {
+      if (closed) return; closed = true; clearTimeout(timer); coverDone();
+      EV.forEach(function (ev) { window.removeEventListener(ev, finish); });
+      if (!c) return;
+      c.classList.add('out');
+      setTimeout(function () { cancelAnimationFrame(craf); if (c.parentNode) c.parentNode.removeChild(c); }, 950);
+    }
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { coverDone(); return; }
+      c = document.createElement('div'); c.className = 'cover cover--grid cover--wall'; c.setAttribute('aria-hidden', 'true');
+      var cv = document.createElement('canvas'); cv.className = 'cover__cv'; c.appendChild(cv);
+      var cap = document.createElement('div'); cap.className = 'cover__cap'; cap.textContent = 'EXHIBITION'; c.appendChild(cap);
+      var nm = document.createElement('div'); nm.className = 'cover__name'; nm.textContent = 'RIO UMEZAWA'; c.appendChild(nm);
+      var sk = document.createElement('button'); sk.className = 'cover__skip'; sk.type = 'button'; sk.tabIndex = -1; sk.textContent = 'SKIP'; c.appendChild(sk);
+      document.body.appendChild(c);
+      EV.forEach(function (ev) { window.addEventListener(ev, finish, { passive: true }); });
+      timer = setTimeout(finish, 9000);
+      var img = new Image(), js = document.querySelector('script[src*="app.js"]');
+      img.onerror = finish;
+      img.onload = function () { try { hang(img); } catch (e) { finish(); } };
+      img.src = js.src.replace(/app\.js.*$/, 'img/wall-sprite.webp?v=1');
+    } catch (e) { finish(); }
+
+    function hang(img) {
+      if (closed) return;
+      var N = 175, SC = 16, ST = 112;
+      var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      var g = cv.getContext('2d'), floor = H * .8, aw = W * .95, ah = floor - H * .08, cell = 0, cols = 1, i, j;
+      for (i = 5; i <= 40; i++) { var s = Math.min(aw / i, ah / Math.ceil(N / i)); if (s > cell) { cell = s; cols = i; } }
+      var rows = Math.ceil(N / cols), top = H * .04 + (floor - H * .04 - rows * cell) / 2, size = cell * .82;
+      var order = []; for (i = 0; i < N; i++) order.push(i);
+      for (i = N - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); var t = order[i]; order[i] = order[j]; order[j] = t; }
+      var works = order.map(function (w, n) {
+        var r = n / cols | 0, q = n % cols, inRow = Math.min(cols, N - r * cols);
+        var x = (W - inRow * cell) / 2 + (q + .5) * cell, y = top + (r + .5) * cell;
+        var far = Math.hypot(x - W / 2, y - floor / 2) / Math.hypot(W / 2, floor / 2);
+        return { x: x, y: y, u: (w % SC) * ST, v: (w / SC | 0) * ST, d: .1 + far * 2.1 + Math.random() * .45 };
+      });
+      var t0 = 0, DUR = 4.2;
+      clearTimeout(timer); timer = setTimeout(finish, (DUR + 1.6) * 1000);
+      var frame = function (now) {
+        if (!t0) t0 = now;
+        var t = (now - t0) / 1000, u = Math.min(1, t / (DUR - .6)), e = 1 - Math.pow(1 - u, 3), z = 2.6 - 1.6 * e;   /* start close to the wall, then step back */
+        g.setTransform(dpr, 0, 0, dpr, 0, 0);
+        var wall = g.createLinearGradient(0, 0, 0, H); wall.addColorStop(0, '#e9e6e0'); wall.addColorStop(.5, '#f7f5f1'); wall.addColorStop(1, '#e4e0d9');
+        g.fillStyle = wall; g.fillRect(0, 0, W, H);
+        var cx = W / 2, cy = floor / 2;
+        g.setTransform(dpr * z, 0, 0, dpr * z, dpr * cx * (1 - z), dpr * cy * (1 - z));
+        var fl = g.createLinearGradient(0, floor, 0, H); fl.addColorStop(0, '#b9aa96'); fl.addColorStop(1, '#d8cebf');
+        g.fillStyle = fl; g.fillRect(-W, floor, W * 3, H);
+        g.fillStyle = '#fff'; g.fillRect(-W, floor - 6, W * 3, 6);
+        for (var i = 0; i < N; i++) {
+          var p = works[i], k = Math.min(1, (t - p.d) / .45); if (k <= 0) continue;
+          var o = 1 - Math.pow(1 - k, 3), s = size * (1.5 - .5 * o), mat = s * .07, x = p.x - s / 2, y = p.y - s / 2;
+          g.globalAlpha = o;
+          g.fillStyle = 'rgba(40,30,20,.16)'; g.fillRect(x + s * .04, y + s * .08, s, s);
+          g.fillStyle = '#1d1b19'; g.fillRect(x, y, s, s);
+          g.fillStyle = '#fff'; g.fillRect(x + s * .03, y + s * .03, s * .94, s * .94);
+          g.drawImage(img, p.u, p.v, ST, ST, x + mat, y + mat, s - mat * 2, s - mat * 2);
+          g.globalAlpha = 1;
+        }
+        if (t > DUR - 1.1) c.classList.add('named');
         if (!closed) craf = requestAnimationFrame(frame);
       };
       craf = requestAnimationFrame(frame);

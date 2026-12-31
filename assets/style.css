@@ -657,3 +657,12 @@ html[data-cover="pf"]:not(.cover-done) body::before{background:#fff}
 .cover--draw .cover__name,.cover__cap{transition:opacity .6s}
 .cover__cap{position:absolute;left:0;right:0;bottom:calc(7vh + 40px + env(safe-area-inset-bottom));text-align:center;font-size:12px;letter-spacing:.2em;color:#6e6e73;opacity:0}
 .cover--draw.named .cover__name,.cover--draw.named .cover__cap{opacity:1}
+
+/* Revision 45: Exhibition cover, every work on a museum wall */
+html[data-cover="ex"]:not(.cover-done) body::before{background:#f2efea}
+.cover--wall{background:#f2efea}
+.cover--wall .cover__cv{position:absolute;inset:0;width:100%;height:100%}
+.cover--wall .cover__name{bottom:calc(5vh + env(safe-area-inset-bottom));transition:opacity .6s}
+.cover--wall .cover__cap{bottom:calc(5vh + 40px + env(safe-area-inset-bottom));color:#4a443c}
+.cover--wall.named .cover__name,.cover--wall.named .cover__cap{opacity:1}
+.cover--wall .cover__skip{color:#5f584e}
