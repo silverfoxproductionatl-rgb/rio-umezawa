@@ -676,3 +676,22 @@ html[data-cover="pr"]:not(.cover-done) body::before{background:#fdfcfa}
 .cover--fall .cover__cap{bottom:calc(4vh + 40px + env(safe-area-inset-bottom));transition:opacity .8s}
 .cover--fall.named .cover__name,.cover--fall.named .cover__cap{opacity:1}
 @media(max-width:600px){.cover--fall .cover__name{bottom:calc(8vh + env(safe-area-inset-bottom))}.cover--fall .cover__cap{bottom:calc(8vh + 40px + env(safe-area-inset-bottom))}}
+
+/* Revision 47: Art Therapy cover, the photograph opens from the middle to both sides */
+html[data-cover="th"]:not(.cover-done) body::before{background:#f6ecda}
+.cover--open{background:#f6ecda;overflow:hidden}
+.cover__ph{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;clip-path:inset(0 50% 0 50%)}
+.cover__ph img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 40%;transform:scale(1.12)}
+.cover--open.go .cover__ph{clip-path:inset(0 0 0 0);transition:clip-path 1.5s cubic-bezier(.7,0,.2,1) .15s}
+.cover--open.go .cover__ph img{transform:scale(1);transition:transform 4s cubic-bezier(.2,.7,.2,1)}
+.cover--open .cover__name,.cover--open .cover__cap{color:#4a3f30;transition:opacity .8s 1.4s}
+.cover--open .cover__name{bottom:calc(5vh + env(safe-area-inset-bottom))}
+.cover--open .cover__cap{bottom:calc(5vh + 40px + env(safe-area-inset-bottom))}
+.cover--open.go .cover__name,.cover--open.go .cover__cap{opacity:1}
+@media(max-aspect-ratio:1/1){
+.cover__ph img{position:relative;inset:auto;width:auto;height:64vh;flex:none;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.cover--open .cover__name{bottom:calc(8vh + env(safe-area-inset-bottom))}
+.cover--open .cover__cap{bottom:calc(8vh + 40px + env(safe-area-inset-bottom))}
+}
+@media(min-aspect-ratio:1/1){.cover--open .cover__name,.cover--open .cover__cap{left:7vw;right:auto;text-align:left}.cover--open .cover__name{bottom:44vh}.cover--open .cover__cap{bottom:calc(44vh + 42px)}}
+.cover.cover--open{inset:0;margin:0}

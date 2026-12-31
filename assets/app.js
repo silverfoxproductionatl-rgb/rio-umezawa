@@ -235,6 +235,7 @@
     var a = ev.target.closest ? ev.target.closest('a') : null;
     if (a && /\/exhibition\/$/.test(a.pathname) && a.textContent.trim() === 'Exhibition') { try { sessionStorage.setItem('exCover', '1'); } catch (e) {} }
     if (a && /\/products\/$/.test(a.pathname) && !a.classList.contains('lang')) { try { sessionStorage.setItem('prCover', '1'); } catch (e) {} }
+    if (a && /\/therapy\/$/.test(a.pathname) && !a.classList.contains('lang')) { try { sessionStorage.setItem('thCover', '1'); } catch (e) {} }
   }, true);
   /* remember a press on the Art Works menu button, on every page */
   document.addEventListener('click', function (ev) {
@@ -244,6 +245,7 @@
   if (root.getAttribute('data-cover') === 'pf') { drawCover(); return; }
   if (root.getAttribute('data-cover') === 'ex') { wallCover(); return; }
   if (root.getAttribute('data-cover') === 'pr') { fallCover(); return; }
+  if (root.getAttribute('data-cover') === 'th') { openCover(); return; }
   if (grids.length !== 6 || !('PointerEvent' in window)) { if (AW) antsCover(true); else coverDone(); return; }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ja = root.lang === 'ja';
@@ -725,6 +727,37 @@
         p.el.onerror = function () { p.el.style.display = 'none'; if (--left === 0) start(); };
         p.el.src = base + p.file + '.webp?v=1';
       });
+    } catch (e) { finish(); }
+  }
+  /* Art Therapy cover (Revision 47): the page's photograph opens from the middle to both sides */
+  function openCover() {
+    var c, closed = false, timer = 0;
+    var EV = ['click', 'keydown', 'wheel', 'touchmove'];
+    function finish() {
+      if (closed) return; closed = true; clearTimeout(timer); coverDone();
+      EV.forEach(function (ev) { window.removeEventListener(ev, finish); });
+      if (!c) return;
+      c.classList.add('out');
+      setTimeout(function () { if (c.parentNode) c.parentNode.removeChild(c); }, 950);
+    }
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { coverDone(); return; }
+      c = document.createElement('div'); c.className = 'cover cover--grid cover--open'; c.setAttribute('aria-hidden', 'true');
+      var box = document.createElement('div'); box.className = 'cover__ph'; c.appendChild(box);
+      var img = new Image(); img.alt = ''; box.appendChild(img);
+      var cap = document.createElement('div'); cap.className = 'cover__cap'; cap.textContent = 'ART THERAPY'; c.appendChild(cap);
+      var nm = document.createElement('div'); nm.className = 'cover__name'; nm.textContent = 'RIO UMEZAWA'; c.appendChild(nm);
+      var sk = document.createElement('button'); sk.className = 'cover__skip'; sk.type = 'button'; sk.tabIndex = -1; sk.textContent = 'SKIP'; c.appendChild(sk);
+      document.body.appendChild(c);
+      EV.forEach(function (ev) { window.addEventListener(ev, finish, { passive: true }); });
+      timer = setTimeout(finish, 9000);
+      img.onerror = finish;
+      img.onload = function () {
+        if (closed) return;
+        c.classList.add('go');
+        clearTimeout(timer); timer = setTimeout(finish, 4200);
+      };
+      img.src = document.querySelector('script[src*="app.js"]').src.replace(/app\.js.*$/, 'img/therapy-bg.webp');
     } catch (e) { finish(); }
   }
   function antsCover(aw) {
