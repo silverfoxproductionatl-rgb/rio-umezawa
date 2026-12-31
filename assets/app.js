@@ -225,11 +225,17 @@
   var grids = Array.prototype.slice.call(document.querySelectorAll('.grid--works[role=tabpanel]'));
   var AW = false;   /* Art Works cover (Revision 32): set by the inline script of works/acrylics/ when the visitor came through the Art Works menu button */
   try { AW = root.getAttribute('data-cover') === 'aw'; } catch (e) {}
+  /* remember a press on the Profile menu button (Revision 44) */
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest ? ev.target.closest('a') : null;
+    if (a && /\/profile\/$/.test(a.pathname) && a.textContent.trim() === 'Profile') { try { sessionStorage.setItem('pfCover', '1'); } catch (e) {} }
+  }, true);
   /* remember a press on the Art Works menu button, on every page */
   document.addEventListener('click', function (ev) {
     var a = ev.target.closest ? ev.target.closest('a[href$="works/acrylics/"]') : null;
     if (a && a.closest('.nav,.drawer,.foot,header,footer,nav')) { try { sessionStorage.setItem('awCover', '1'); } catch (e) {} }
   }, true);
+  if (root.getAttribute('data-cover') === 'pf') { drawCover(); return; }
   if (grids.length !== 6 || !('PointerEvent' in window)) { if (AW) antsCover(true); else coverDone(); return; }
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var ja = root.lang === 'ja';
@@ -477,6 +483,108 @@
   }
 
   /* ---------- opening cover 1 (stored, not shown on the home page since 2026-12-31; see HOME_COVER in _source/build.py): every work crawls in from the edges of the screen, like ants gathering, and together they spell RIO ---------- */
+  /* ---------- Profile cover (Revision 44): her pen drawing "Aphrodite" draws itself, line by line ---------- */
+  function drawCover() {
+    var c, craf = 0, closed = false, timer = 0;
+    var EV = ['click', 'keydown', 'wheel', 'touchmove'];
+    function finish() {
+      if (closed) return; closed = true; clearTimeout(timer); coverDone();
+      EV.forEach(function (ev) { window.removeEventListener(ev, finish); });
+      if (!c) return;
+      c.classList.add('out');
+      setTimeout(function () { cancelAnimationFrame(craf); if (c.parentNode) c.parentNode.removeChild(c); }, 950);
+    }
+    try {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { coverDone(); return; }
+      var ja = (root.lang || '').indexOf('ja') === 0;
+      c = document.createElement('div'); c.className = 'cover cover--grid cover--draw'; c.setAttribute('aria-hidden', 'true');
+      var cv = document.createElement('canvas'); cv.className = 'cover__cv'; c.appendChild(cv);
+      var cap = document.createElement('div'); cap.className = 'cover__cap'; cap.textContent = ja ? 'アフロディーテ' : 'Aphrodite'; c.appendChild(cap);
+      var nm = document.createElement('div'); nm.className = 'cover__name'; nm.textContent = 'RIO UMEZAWA'; c.appendChild(nm);
+      var sk = document.createElement('button'); sk.className = 'cover__skip'; sk.type = 'button'; sk.tabIndex = -1; sk.textContent = 'SKIP'; c.appendChild(sk);
+      document.body.appendChild(c);
+      EV.forEach(function (ev) { window.addEventListener(ev, finish, { passive: true }); });
+      timer = setTimeout(finish, 9000);
+      var img = new Image(), js = document.querySelector('script[src*="app.js"]');
+      img.onerror = finish;
+      img.onload = function () { try { draw(img); } catch (e) { finish(); } };
+      img.src = js.src.replace(/app\.js.*$/, 'img/w-m2.webp');
+    } catch (e) { finish(); }
+
+    function draw(img) {
+      if (closed) return;
+      var W = window.innerWidth, H = window.innerHeight, dpr = Math.min(2, window.devicePixelRatio || 1);
+      var iw = Math.min(img.naturalWidth, 1100), ih = Math.round(iw * img.naturalHeight / img.naturalWidth), n = iw * ih;
+      var src = document.createElement('canvas'); src.width = iw; src.height = ih;
+      var sg = src.getContext('2d'); sg.drawImage(img, 0, 0, iw, ih);
+      var S = sg.getImageData(0, 0, iw, ih).data;
+      var ink = new Uint8Array(n), left = 0, i;
+      for (i = 0; i < n; i++) if (S[i * 4] * .3 + S[i * 4 + 1] * .59 + S[i * 4 + 2] * .11 < 175) { ink[i] = 1; left++; }
+      /* several pens, each following the lines from its own starting place: the woman, the faces, then the plants around them */
+      var B = 14, bw = Math.ceil(iw / B), bh = Math.ceil(ih / B), box = [];
+      for (i = 0; i < bw * bh; i++) box.push([]);
+      for (i = 0; i < n; i++) if (ink[i]) box[((i / iw | 0) / B | 0) * bw + ((i % iw) / B | 0)].push(i);
+      var near = function (x, y) {
+        var bx = x / B | 0, by = y / B | 0;
+        for (var r = 0; r < Math.max(bw, bh); r++) {
+          for (var dy = -r; dy <= r; dy++) for (var dx = -r; dx <= r; dx += (Math.abs(dy) === r ? 1 : 2 * r || 1)) {
+            var X = bx + dx, Y = by + dy; if (X < 0 || Y < 0 || X >= bw || Y >= bh) continue;
+            var L = box[Y * bw + X];
+            while (L.length) { var q = L.pop(); if (ink[q]) return q; }
+          }
+        }
+        return -1;
+      };
+      var pens = [[.40, .14], [.64, .34], [.14, .12], [.86, .10], [.12, .80], [.60, .78], [.88, .70]].map(function (p) { return { st: [], x: p[0] * iw, y: p[1] * ih }; });
+      var order = new Int32Array(left), m = 0, DX = [1, 1, 0, -1, -1, -1, 0, 1], DY = [0, 1, 1, 1, 0, -1, -1, -1];
+      while (m < left) {
+        var moved = false;
+        for (var k = 0; k < pens.length && m < left; k++) {
+          var p = pens[k];
+          for (var step = 0; step < 40 && m < left; step++) {
+            var cur = -1;
+            while (p.st.length && cur < 0) {
+              var t = p.st[p.st.length - 1], tx = t % iw, ty = t / iw | 0, d0 = p.dir || 0;
+              for (var a = 0; a < 8; a++) {
+                var d = (d0 + [0, 1, 7, 2, 6, 3, 5, 4][a]) % 8, x = tx + DX[d], y = ty + DY[d];
+                if (x >= 0 && y >= 0 && x < iw && y < ih && ink[y * iw + x]) { cur = y * iw + x; p.dir = d; break; }
+              }
+              if (cur < 0) p.st.pop();
+            }
+            if (cur < 0) cur = near(p.x, p.y);
+            if (cur < 0) break;
+            ink[cur] = 0; p.st.push(cur); p.x = cur % iw; p.y = cur / iw | 0; order[m++] = cur; moved = true;
+          }
+        }
+        if (!moved) break;
+      }
+      var paper = document.createElement('canvas'); paper.width = iw; paper.height = ih;
+      var pg = paper.getContext('2d'), P = pg.createImageData(iw, ih), D = P.data;
+      for (i = 0; i < D.length; i++) D[i] = 255;
+      var put = function (q) { var j = q * 4; D[j] = S[j]; D[j + 1] = S[j + 1]; D[j + 2] = S[j + 2]; };
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      var g = cv.getContext('2d');
+      var fit = Math.min(W * .94 / iw, H * .7 / ih), zoom = W < H ? 1.7 : 1.18, t0 = 0, done = 0, DUR = 4.6;
+      clearTimeout(timer); timer = setTimeout(finish, (DUR + 2) * 1000);
+      var frame = function (now) {
+        if (!t0) t0 = now;
+        var t = (now - t0) / 1000, u = Math.min(1, t / DUR), upto = Math.floor(m * (.25 * u + .75 * u * u));
+        for (; done < upto; done++) {
+          var q = order[done]; put(q);
+          if (q % iw > 0) put(q - 1); if (q % iw < iw - 1) put(q + 1); if (q >= iw) put(q - iw); if (q < n - iw) put(q + iw);
+        }
+        pg.putImageData(P, 0, 0);
+        var e = u * u * (3 - 2 * u), s = fit * (zoom + (1 - zoom) * e), w = iw * s, h = ih * s;
+        g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
+        g.drawImage(paper, (W - w) / 2, (H - h) / 2 - H * .045, w, h);
+        var f = Math.max(0, Math.min(1, (t - DUR + .5) / .8));       /* the finished painting settles in */
+        if (f > 0) { g.globalAlpha = f; g.drawImage(img, (W - w) / 2, (H - h) / 2 - H * .045, w, h); g.globalAlpha = 1; }
+        if (t > DUR - .2) c.classList.add('named');
+        if (!closed) craf = requestAnimationFrame(frame);
+      };
+      craf = requestAnimationFrame(frame);
+    }
+  }
   function antsCover(aw) {
   try {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { coverDone(); return; }

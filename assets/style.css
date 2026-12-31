@@ -650,3 +650,10 @@ html[data-cover="grid"]:not(.cover-done) body::before{background:#fff}
 .grid--ex .card__panel h3{font-size:clamp(14px,2vw,23px)}
 .grid.grid--ex .card__panel{padding:clamp(11px,1.8vw,22px) clamp(12px,2vw,26px)}
 .grid--ex .card--photo .card__panel .go{font-size:clamp(12px,1.3vw,16px)}
+
+/* Revision 44: Profile cover, a pen drawing that draws itself */
+html[data-cover="pf"]:not(.cover-done) body::before{background:#fff}
+.cover--draw .cover__cv{position:absolute;inset:0;width:100%;height:100%}
+.cover--draw .cover__name,.cover__cap{transition:opacity .6s}
+.cover__cap{position:absolute;left:0;right:0;bottom:calc(7vh + 40px + env(safe-area-inset-bottom));text-align:center;font-size:12px;letter-spacing:.2em;color:#6e6e73;opacity:0}
+.cover--draw.named .cover__name,.cover--draw.named .cover__cap{opacity:1}
