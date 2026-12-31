@@ -640,3 +640,13 @@ html[data-cover="grid"]:not(.cover-done) body::before{background:#fff}
 .cover--grid.out{transform:none}
 .cover__name{position:absolute;left:0;right:0;bottom:calc(7vh + env(safe-area-inset-bottom));text-align:center;font-weight:300;font-size:clamp(18px,5.6vw,24px);letter-spacing:.42em;padding-left:.42em;color:#111;opacity:0}
 .cover--grid .cover__skip{color:#8e8e93}
+
+/* Revision 43: Exhibition page, two large cards a row over a faint installation view */
+.exb{padding-bottom:clamp(40px,6vw,80px)}
+.exb__stage{position:relative;overflow:hidden;margin-top:clamp(20px,3vw,34px);padding:clamp(24px,5vw,72px) 0;background:#fff}
+.exb__bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.4}
+.exb__stage>.wrap{position:relative}
+.grid.grid--ex{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,2.8vw,36px);max-width:1080px}
+.grid--ex .card__panel h3{font-size:clamp(14px,2vw,23px)}
+.grid.grid--ex .card__panel{padding:clamp(11px,1.8vw,22px) clamp(12px,2vw,26px)}
+.grid--ex .card--photo .card__panel .go{font-size:clamp(12px,1.3vw,16px)}

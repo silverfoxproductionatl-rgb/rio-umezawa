@@ -193,8 +193,9 @@ def page(L):
     # ---------- exhibition ----------
     # a page of its own: exhibition/ (Revision 28); the four type cards open the pages exhibition/<type>/
     i_ex = len(o)
-    o.append('<section class="wrap" id="exhibition" aria-labelledby="exhibition-h"><div class="series__head"><h1 id="exhibition-h">%s</h1><p class="series__count">%s</p></div>' % (t['ex_h'], e(t['ex_sub'])))
-    o.append('<div class="sec__body" style="margin-top:clamp(22px,3.4vw,38px)"><div class="grid grid--4">')
+    o.append('<section class="exb" id="exhibition" aria-labelledby="exhibition-h"><div class="series__head wrap"><h1 id="exhibition-h">%s</h1><p class="series__count">%s</p></div>' % (t['ex_h'], e(t['ex_sub'])))
+    # her own solo show (Wacoal x RIO UMEZAWA, Feb 2022), faint behind two large cards a row
+    o.append('<div class="exb__stage"><img class="exb__bg" src="%s" alt="" aria-hidden="true" width="1000" height="1000"><div class="wrap"><div class="grid grid--4 grid--ex">' % img('nw32760-0'))
     for x in EX:
         items = x[L + '_items']; rows = items.strip().split('\n'); n = len(rows)
         # the card floats up with the four most recent entries; "continue reading" opens the page of that type (Revision 22)
@@ -203,7 +204,7 @@ def page(L):
   <div class="glass card__panel"><h3>%(h)s</h3><span class="go">%(n)d <i>›</i></span></div>
   <div class="card__detail" hidden data-img="%(im)s" data-fit="cover"><p class="meta">Exhibition</p><h3>%(h)s</h3>%(body)s<p class="ex__more" style="position:sticky;bottom:-30px;background:#fff;margin:0;padding:10px 0 30px"><a class="btn btn--solid" href="exhibition/%(id)s/">%(more)s ›</a></p></div>
 </article>''' % dict(id=x['id'], im=img(x['img']), wh=wh(x['img']), h=e(x[L]), n=n, body=lis('\n'.join(rows[:4])), more=t['ex_more']))
-    o.append('</div></div></section>')
+    o.append('</div></div></div></section>')
     _e = ''.join(o[i_ex:]); del o[i_ex:]
     PAGE_SECTION['exhibition'][L] = _e.replace('href="exhibition/', 'href="').replace('="%sassets/' % A, '="../%sassets/' % A)
 
