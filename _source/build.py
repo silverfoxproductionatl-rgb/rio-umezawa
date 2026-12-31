@@ -351,9 +351,13 @@ for _f in ('works/acrylics/index.html', 'en/works/acrylics/index.html'):
     assert _s.count('</head>') == 1
     open(_p, 'w', encoding='utf-8').write(_s.replace('</head>', _j))
 
-# Revision 42: the home cover takes turns: the GRID works on one visit, the ants spelling RIO on the next
+# Revision 43: which opening cover the home page shows. 'grid' = GRID works on every visit (current).
+# The first cover (works gathering like ants into RIO) is kept in assets/app.js: set 'ants' to bring it back, or 'alternate' to take turns.
+HOME_COVER = 'grid'
+_JS = {'grid': "document.documentElement.setAttribute('data-cover','grid')",
+       'ants': "",
+       'alternate': "try{var k='rioCover',n=localStorage.getItem(k)==='grid'?'ants':'grid';localStorage.setItem(k,n);if(n==='grid')document.documentElement.setAttribute('data-cover','grid')}catch(e){}"}
 for _f in ('index.html', 'en/index.html'):
     _p = os.path.join(ROOT, _f); _s = open(_p, encoding='utf-8').read()
-    _j = "<script>try{var k='rioCover',n=localStorage.getItem(k)==='grid'?'ants':'grid';localStorage.setItem(k,n);if(n==='grid')document.documentElement.setAttribute('data-cover','grid')}catch(e){}</script>\n</head>"
     assert _s.count('</head>') == 1
-    open(_p, 'w', encoding='utf-8').write(_s.replace('</head>', _j))
+    open(_p, 'w', encoding='utf-8').write(_s.replace('</head>', '<script>' + _JS[HOME_COVER] + '</script>\n</head>'))

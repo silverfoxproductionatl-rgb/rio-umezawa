@@ -358,7 +358,7 @@
   function gridCover() {
     var c, craf = 0, closed = false, timer = 0, gl = null;
     var EV = ['click', 'keydown', 'wheel', 'touchmove'];
-    function fallback() { if (c && c.parentNode) c.parentNode.removeChild(c); root.removeAttribute('data-cover'); antsCover(false); }
+    function fallback() { if (c && c.parentNode) c.parentNode.removeChild(c); root.removeAttribute('data-cover'); coverDone(); }
     function finish() {
       if (closed) return; closed = true; clearTimeout(timer);
       c.classList.add('out'); coverDone();
@@ -376,7 +376,7 @@
       var sk = document.createElement('button'); sk.className = 'cover__skip'; sk.type = 'button'; sk.tabIndex = -1; sk.textContent = 'SKIP'; c.appendChild(sk);
       gl = cv.getContext('webgl');
       var hp = gl && gl.getShaderPrecisionFormat(gl.FRAGMENT_SHADER, gl.HIGH_FLOAT);
-      if (!hp || !hp.precision) { antsCover(false); root.removeAttribute('data-cover'); return; }
+      if (!hp || !hp.precision) { coverDone(); return; }
       var VS = 'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}';
       var FS = [
         'precision highp float;',
@@ -425,7 +425,7 @@
         var o = gl.createShader(x[0]); gl.shaderSource(o, x[1]); gl.compileShader(o); gl.attachShader(pr, o);
       });
       gl.linkProgram(pr);
-      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { antsCover(false); root.removeAttribute('data-cover'); return; }
+      if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { coverDone(); return; }
       gl.useProgram(pr);
       gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
       var at = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
@@ -476,7 +476,7 @@
     } catch (e) { fallback(); }
   }
 
-  /* ---------- opening cover: every work crawls in from the edges of the screen, like ants gathering, and together they spell RIO ---------- */
+  /* ---------- opening cover 1 (stored, not shown on the home page since 2026-12-31; see HOME_COVER in _source/build.py): every work crawls in from the edges of the screen, like ants gathering, and together they spell RIO ---------- */
   function antsCover(aw) {
   try {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) { coverDone(); return; }
