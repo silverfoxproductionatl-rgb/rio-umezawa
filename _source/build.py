@@ -293,8 +293,8 @@ def page(L):
     PAGE_SECTION['therapy'][L] = (_th.replace(head('therapy', t['th_h'], t['th_sub']), '<div class="series__head" style="margin-bottom:clamp(20px,3vw,34px)"><h1 id="therapy-h">%s</h1><p class="series__count">%s</p></div>' % (t['th_h'], e(t['th_sub'])))
                                   .replace('href="#contact"', 'href="../#contact"'))
     # the meditation photo behind the Art Therapy page at 25 percent (Revision 26); the whole photo stays on screen while scrolling (Revision 48)
-    PAGE_SECTION['therapy'][L] = ('<div class="thbg"><div class="thbg__layer" aria-hidden="true"><div class="thbg__view"><img src="%s" alt="" width="1600" height="1066"></div></div><div class="thbg__body">%s</div></div>'
-                                  % (img('therapy-bg'), PAGE_SECTION['therapy'][L])).replace('="%sassets/' % A, '="../%sassets/' % A)
+    PAGE_SECTION['therapy'][L] = ('<div class="thbg"><div class="thbg__layer" aria-hidden="true"><div class="thbg__view"><img src="%s" alt="" width="2560" height="1707"></div></div><div class="thbg__body">%s</div></div>'
+                                  % (img('therapy-hd'), PAGE_SECTION['therapy'][L])).replace('="%sassets/' % A, '="../%sassets/' % A)
 
     # ---------- contact ----------
     # small round icons instead of text buttons (Revision 34)

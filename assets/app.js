@@ -759,7 +759,7 @@
         c.classList.add('go');
         clearTimeout(timer); timer = setTimeout(finish, 4200);
       };
-      img.src = document.querySelector('script[src*="app.js"]').src.replace(/app\.js.*$/, 'img/therapy-bg.webp');
+      img.src = document.querySelector('script[src*="app.js"]').src.replace(/app\.js.*$/, 'img/therapy-hd.webp');
     } catch (e) { finish(); }
   }
   /* Voice cover (Revision 48): the ON AIR lamp lights and a voice waveform moves; silent */
